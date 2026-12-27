@@ -1309,3 +1309,201 @@ a {
     width: 100%;
   }
 }
+
+/* ============================================================
+   DOLLOP-STYLE TACTILE & SPRING ANIMATIONS (APPEARANCE PRESERVED)
+   ============================================================ */
+:root {
+  --ease-dollop: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Hero Opening Choreography */
+.hero-img {
+  animation: heroSettle 1.4s var(--ease-dollop) forwards;
+}
+
+@keyframes heroSettle {
+  0% {
+    transform: scale(1.08);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+}
+
+.hero-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.hero-word {
+  display: inline-block;
+  transform: translateY(105%);
+  opacity: 0;
+  animation: wordRise 0.8s var(--ease-dollop) forwards;
+}
+
+@keyframes wordRise {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.hero-kicker,
+.hero-subtitle,
+.hero-cta-row {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeUpSoft 0.7s var(--ease-dollop) forwards;
+}
+
+.hero-kicker { animation-delay: 0.1s; }
+.hero-subtitle { animation-delay: 0.38s; }
+.hero-cta-row { animation-delay: 0.52s; }
+
+@keyframes fadeUpSoft {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scroll-cue {
+  animation: floatBob 2.8s ease-in-out infinite;
+}
+
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* Scroll-triggered section & card entrances */
+.anim-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s var(--ease-dollop), transform 0.65s var(--ease-dollop);
+}
+
+.anim-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.product-card.anim-card,
+.sports-card.anim-card,
+.location-card.anim-card {
+  opacity: 0;
+  transform: translateY(28px) scale(0.97);
+  transition: opacity 0.55s var(--ease-dollop), transform 0.55s var(--ease-spring), box-shadow var(--transition), border-color var(--transition);
+}
+
+.product-card.anim-card.is-visible,
+.sports-card.anim-card.is-visible,
+.location-card.anim-card.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Split For Him / For Her gentle opposing entrance */
+.split-panel.anim-split-left {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.7s var(--ease-dollop), transform 0.7s var(--ease-dollop);
+}
+
+.split-panel.anim-split-right {
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 0.7s var(--ease-dollop), transform 0.7s var(--ease-dollop);
+}
+
+.split-panel.anim-split-left.is-visible,
+.split-panel.anim-split-right.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Tactile button press & playful shoe hover tilt */
+.btn:active,
+.add-bag-btn:active,
+.sports-add-btn:active,
+.slider-arrow:active,
+.location-btn:active {
+  transform: scale(0.96);
+}
+
+.product-card:hover .product-img-wrap img,
+.sports-card:hover .sports-img-wrap img {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+/* Bag Bump & Flying Clone */
+.bag-btn.bump {
+  animation: bagBump 0.42s var(--ease-spring);
+}
+
+@keyframes bagBump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.26); }
+  100% { transform: scale(1); }
+}
+
+.flying-shoe-clone {
+  position: fixed;
+  z-index: 400;
+  border-radius: 10px;
+  object-fit: cover;
+  pointer-events: none;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+  transition: transform 0.62s var(--ease-dollop), opacity 0.62s var(--ease-dollop);
+}
+
+/* Smooth Modal & Bag Drawer entrance */
+.bag-backdrop.open .bag-drawer {
+  animation: drawerSlideIn 0.38s var(--ease-dollop) forwards;
+}
+
+@keyframes drawerSlideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.modal-backdrop.open .collection-modal {
+  animation: modalPopIn 0.34s var(--ease-spring) forwards;
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-img,
+  .hero-word,
+  .hero-kicker,
+  .hero-subtitle,
+  .hero-cta-row,
+  .scroll-cue,
+  .anim-reveal,
+  .product-card.anim-card,
+  .sports-card.anim-card,
+  .location-card.anim-card,
+  .split-panel.anim-split-left,
+  .split-panel.anim-split-right {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: opacity 0.2s ease !important;
+  }
+}

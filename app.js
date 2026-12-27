@@ -74,7 +74,7 @@ const PRODUCTS = [
     price: 265,
     badge: 'FAST MOVING',
     sportsMode: true,
-    image: 'assets/images/sports-1.jpg',
+    image: 'assets/images/runner-1.jpg',
   },
   {
     id: 'sp-2',
@@ -84,7 +84,7 @@ const PRODUCTS = [
     price: 215,
     badge: 'HIGH DEMAND',
     sportsMode: true,
-    image: 'assets/images/sports-2.jpg',
+    image: 'assets/images/runner-2.jpg',
   },
   {
     id: 'sp-3',
@@ -94,7 +94,7 @@ const PRODUCTS = [
     price: 240,
     badge: 'FAST MOVING',
     sportsMode: true,
-    image: 'assets/images/sports-3.jpg',
+    image: 'assets/images/runner-3.jpg',
   },
   {
     id: 'sp-4',
@@ -104,7 +104,7 @@ const PRODUCTS = [
     price: 195,
     badge: 'LOW STOCK',
     sportsMode: true,
-    image: 'assets/images/sports-4.jpg',
+    image: 'assets/images/runner-4.jpg',
   },
 
   // Additional Categories (Kids, Belts, Bags, Supplementary)
@@ -124,7 +124,7 @@ const PRODUCTS = [
     categoryLabel: 'Kids • Athletic',
     price: 110,
     badge: 'Fast Moving',
-    image: 'assets/images/sports-2.jpg',
+    image: 'assets/images/runner-2.jpg',
   },
   {
     id: 'bl-1',
@@ -410,9 +410,48 @@ collectionModal.addEventListener('click', (e) => {
 // ============================================================
 // SHOPPING BAG LOGIC
 // ============================================================
-function addToBag(productId) {
+function flyShoeToBag(sourceEl, imageSrc) {
+  if (!sourceEl || !bagToggleBtn) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const card = sourceEl.closest('.product-card, .sports-card');
+  const imgEl = card ? card.querySelector('img') : null;
+  const startRect = (imgEl || sourceEl).getBoundingClientRect();
+  const bagRect = bagToggleBtn.getBoundingClientRect();
+
+  const clone = document.createElement('img');
+  clone.src = imageSrc;
+  clone.alt = '';
+  clone.className = 'flying-shoe-clone';
+  clone.style.left = `${startRect.left}px`;
+  clone.style.top = `${startRect.top}px`;
+  clone.style.width = `${Math.min(startRect.width, 120)}px`;
+  clone.style.height = `${Math.min(startRect.height, 120)}px`;
+  document.body.appendChild(clone);
+
+  const dx = bagRect.left + bagRect.width / 2 - (startRect.left + Math.min(startRect.width, 120) / 2);
+  const dy = bagRect.top + bagRect.height / 2 - (startRect.top + Math.min(startRect.height, 120) / 2);
+
+  requestAnimationFrame(() => {
+    clone.style.transform = `translate(${dx}px, ${dy}px) scale(0.18) rotate(12deg)`;
+    clone.style.opacity = '0.25';
+  });
+
+  setTimeout(() => {
+    clone.remove();
+    bagToggleBtn.classList.remove('bump');
+    void bagToggleBtn.offsetWidth;
+    bagToggleBtn.classList.add('bump');
+  }, 600);
+}
+
+function addToBag(productId, triggerEl = null) {
   const product = PRODUCTS.find((p) => p.id === productId);
   if (!product) return;
+
+  if (triggerEl) {
+    flyShoeToBag(triggerEl, product.image);
+  }
 
   const existing = bag.find((item) => item.id === productId);
   if (existing) {
@@ -470,7 +509,7 @@ function renderBag() {
 document.addEventListener('click', (e) => {
   const addBtn = e.target.closest('[data-add-id]');
   if (addBtn) {
-    addToBag(addBtn.dataset.addId);
+    addToBag(addBtn.dataset.addId, addBtn);
     return;
   }
   const qtyBtn = e.target.closest('[data-qty-id]');
@@ -528,8 +567,98 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
+// ============================================================
+// DOLLOP-STYLE MOTION CHOREOGRAPHY
+// ============================================================
+function initDollopMotion() {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Masked word-by-word rise on Hero Title (preserving <br>)
+  const heroTitle = document.querySelector('.hero-title');
+  if (heroTitle && !prefersReduced) {
+    let wordIdx = 0;
+    const nodes = Array.from(heroTitle.childNodes);
+    heroTitle.innerHTML = '';
+    nodes.forEach((node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const parts = node.textContent.split(/(\s+)/);
+        parts.forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            heroTitle.appendChild(document.createTextNode(part));
+          } else {
+            const mask = document.createElement('span');
+            mask.className = 'hero-word-mask';
+            const span = document.createElement('span');
+            span.className = 'hero-word';
+            span.textContent = part;
+            span.style.animationDelay = `${0.14 + wordIdx * 0.065}s`;
+            wordIdx += 1;
+            mask.appendChild(span);
+            heroTitle.appendChild(mask);
+          }
+        });
+      } else {
+        heroTitle.appendChild(node.cloneNode(true));
+      }
+    });
+  }
+
+  // 2. Subtle desktop pointer depth on Hero image
+  const heroWrapper = document.querySelector('.hero-wrapper');
+  const heroImg = document.querySelector('.hero-img');
+  if (heroWrapper && heroImg && !prefersReduced) {
+    heroWrapper.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const rect = heroWrapper.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width - 0.5) * -14;
+      const y = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
+      heroImg.style.transform = `scale(1.04) translate(${x}px, ${y}px)`;
+    });
+    heroWrapper.addEventListener('pointerleave', () => {
+      heroImg.style.transform = 'scale(1.02)';
+    });
+  }
+
+  // 3. IntersectionObserver staggered reveals
+  document.querySelectorAll('.section-header').forEach((el) => el.classList.add('anim-reveal'));
+  document.querySelectorAll('#bestSellerTrack .product-card').forEach((el, i) => {
+    el.classList.add('anim-card');
+    el.style.transitionDelay = `${Math.min(i * 65, 390)}ms`;
+  });
+  document.querySelectorAll('#sportsTrack .sports-card').forEach((el, i) => {
+    el.classList.add('anim-card');
+    el.style.transitionDelay = `${Math.min(i * 65, 320)}ms`;
+  });
+  document.querySelectorAll('.location-card').forEach((el, i) => {
+    el.classList.add('anim-card');
+    el.style.transitionDelay = `${i * 75}ms`;
+  });
+
+  const splitHim = document.getElementById('splitForHim');
+  const splitHer = document.getElementById('splitForHer');
+  if (splitHim) splitHim.classList.add('anim-split-left');
+  if (splitHer) splitHer.classList.add('anim-split-right');
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  document
+    .querySelectorAll('.anim-reveal, .anim-card, .anim-split-left, .anim-split-right')
+    .forEach((el) => observer.observe(el));
+}
+
 // Initialize
 renderHomeSliders();
 renderBag();
 setupHorizontalSlider(bestSellerTrack, 'bestSellerPrev', 'bestSellerNext', updateBestSellerProgress);
 setupHorizontalSlider(sportsTrack, 'sportsPrev', 'sportsNext');
+initDollopMotion();
