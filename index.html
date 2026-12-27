@@ -12,93 +12,91 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 </head>
 <body>
-  <!-- ========== OPENING HERO WITH OVERLAID NAVIGATION ========== -->
-  <header class="hero-wrapper hero-stage-snp" id="top">
-    <nav class="navbar navbar-light-hero" id="navbar" aria-label="Primary Navigation">
-      <div class="nav-inner">
-        <a href="#top" class="brand-logo" id="brandLogo">
-          <img src="assets/images/elite-logo.png" alt="ELITE SHOE GALLERY" class="brand-logo-img" />
-        </a>
+  <!-- ========== OPENING 3D SCROLL HERO WITH OVERLAID NAVIGATION ========== -->
+  <div class="hero-scroll-track" id="heroScrollTrack">
+    <header class="hero-wrapper hero-stage-snp" id="top">
+      <nav class="navbar navbar-light-hero" id="navbar" aria-label="Primary Navigation">
+        <div class="nav-inner">
+          <a href="#top" class="brand-logo" id="brandLogo">
+            <img src="assets/images/elite-logo.png" alt="ELITE SHOE GALLERY" class="brand-logo-img" />
+          </a>
 
-        <ul class="nav-links" id="navLinks">
-          <li><a href="category.html?cat=men" class="nav-link" id="nav-men">Men</a></li>
-          <li><a href="category.html?cat=women" class="nav-link" id="nav-women">Women</a></li>
-          <li><a href="category.html?cat=kids" class="nav-link" id="nav-kids">Kids</a></li>
-          <li><a href="category.html?cat=unisex" class="nav-link" id="nav-unisex">Unisex</a></li>
-          <li><a href="category.html?cat=belts" class="nav-link" id="nav-belts">Belts</a></li>
-          <li><a href="category.html?cat=bags" class="nav-link" id="nav-bags">Bags</a></li>
-          <li><a href="category.html?cat=supplementary" class="nav-link" id="nav-supplementary">Supplementary</a></li>
-          <li><a href="#store-locations" class="nav-link" id="nav-locations">Store Locations</a></li>
-        </ul>
+          <ul class="nav-links" id="navLinks">
+            <li><a href="category.html?cat=men" class="nav-link" id="nav-men">Men</a></li>
+            <li><a href="category.html?cat=women" class="nav-link" id="nav-women">Women</a></li>
+            <li><a href="category.html?cat=kids" class="nav-link" id="nav-kids">Kids</a></li>
+            <li><a href="category.html?cat=unisex" class="nav-link" id="nav-unisex">Unisex</a></li>
+            <li><a href="category.html?cat=belts" class="nav-link" id="nav-belts">Belts</a></li>
+            <li><a href="category.html?cat=bags" class="nav-link" id="nav-bags">Bags</a></li>
+            <li><a href="category.html?cat=supplementary" class="nav-link" id="nav-supplementary">Supplementary</a></li>
+            <li><a href="#store-locations" class="nav-link" id="nav-locations">Store Locations</a></li>
+          </ul>
 
-        <div class="nav-actions">
-          <button class="icon-btn" id="searchToggleBtn" aria-label="Search catalog">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          </button>
-          <button class="icon-btn bag-btn" id="bagToggleBtn" aria-label="Open shopping bag">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-            <span class="bag-count" id="bagCount">0</span>
-          </button>
-          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
+          <div class="nav-actions">
+            <button class="icon-btn" id="searchToggleBtn" aria-label="Search catalog">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+            <button class="icon-btn bag-btn" id="bagToggleBtn" aria-label="Open shopping bag">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span class="bag-count" id="bagCount">0</span>
+            </button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
         </div>
-      </div>
 
-      <!-- Mobile Drawer Menu -->
-      <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-        <ul class="mobile-nav-list">
-          <li><a href="category.html?cat=men" class="mobile-nav-link">Men</a></li>
-          <li><a href="category.html?cat=women" class="mobile-nav-link">Women</a></li>
-          <li><a href="category.html?cat=kids" class="mobile-nav-link">Kids</a></li>
-          <li><a href="category.html?cat=unisex" class="mobile-nav-link">Unisex</a></li>
-          <li><a href="category.html?cat=belts" class="mobile-nav-link">Belts</a></li>
-          <li><a href="category.html?cat=bags" class="mobile-nav-link">Bags</a></li>
-          <li><a href="category.html?cat=supplementary" class="mobile-nav-link">Supplementary</a></li>
-          <li><a href="#store-locations" class="mobile-nav-link" id="mobileLocationsLink">Store Locations</a></li>
-        </ul>
-      </div>
-    </nav>
-
-    <!-- Backdrop radial tints per category -->
-    <div class="snp-hero-bg-layer" id="snpHeroBg" aria-hidden="true"></div>
-
-    <!-- ONLY 2 HERO ELEMENTS: Giant Category Word Behind + Real-Life Shoe Photo -->
-    <div class="snp-hero-stage" id="snpHeroStage">
-      <div class="snp-word-layer" aria-hidden="true">
-        <span class="snp-cat-word" data-hero-word="0">FORMALS?</span>
-        <span class="snp-cat-word" data-hero-word="1">KIDS?</span>
-        <span class="snp-cat-word" data-hero-word="2">SPORTS?</span>
-        <span class="snp-cat-word" data-hero-word="3">CASUALS?</span>
-      </div>
-
-      <span class="snp-hero-floor" id="snpHeroFloor" aria-hidden="true"></span>
-
-      <div class="snp-hero-float" id="snpHeroFloat">
-        <div class="snp-hero-tilt" id="snpHeroTilt">
-          <img src="assets/images/bestseller-2.jpg" alt="Formals — Brera Chelsea Boot" class="snp-hero-shoe" data-hero-shoe="0" draggable="false" />
-          <img src="assets/images/runner-2.jpg" alt="Kids — Junior Velocity Runner" class="snp-hero-shoe" data-hero-shoe="1" draggable="false" />
-          <img src="assets/images/runner-1.jpg" alt="Sports — Apex Carbon Marathon" class="snp-hero-shoe" data-hero-shoe="2" draggable="false" />
-          <img src="assets/images/bestseller-1.jpg" alt="Casuals — Milano Court Low" class="snp-hero-shoe" data-hero-shoe="3" draggable="false" />
+        <!-- Mobile Drawer Menu -->
+        <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+          <ul class="mobile-nav-list">
+            <li><a href="category.html?cat=men" class="mobile-nav-link">Men</a></li>
+            <li><a href="category.html?cat=women" class="mobile-nav-link">Women</a></li>
+            <li><a href="category.html?cat=kids" class="mobile-nav-link">Kids</a></li>
+            <li><a href="category.html?cat=unisex" class="mobile-nav-link">Unisex</a></li>
+            <li><a href="category.html?cat=belts" class="mobile-nav-link">Belts</a></li>
+            <li><a href="category.html?cat=bags" class="mobile-nav-link">Bags</a></li>
+            <li><a href="category.html?cat=supplementary" class="mobile-nav-link">Supplementary</a></li>
+            <li><a href="#store-locations" class="mobile-nav-link" id="mobileLocationsLink">Store Locations</a></li>
+          </ul>
         </div>
+      </nav>
+
+      <!-- Backdrop radial tints per category -->
+      <div class="snp-hero-bg-layer" id="snpHeroBg" aria-hidden="true"></div>
+
+      <!-- View-Only 3D Scroll Hero: Category Word in Upper Space + Transparent Cutout Shoe -->
+      <div class="snp-hero-stage" id="snpHeroStage">
+        <p class="snp-hero-aesthetic-kicker">ELITE SHOE GALLERY &middot; CURATED FOOTWEAR</p>
+
+        <div class="snp-word-layer" aria-hidden="true">
+          <span class="snp-cat-word" data-hero-word="0" data-word-tone="sports">SPORTS?</span>
+          <span class="snp-cat-word" data-hero-word="1" data-word-tone="formals">FORMALS?</span>
+          <span class="snp-cat-word" data-hero-word="2" data-word-tone="kids">KIDS?</span>
+        </div>
+
+        <span class="snp-hero-floor" id="snpHeroFloor" aria-hidden="true"></span>
+
+        <div class="snp-hero-float" id="snpHeroFloat">
+          <div class="snp-hero-tilt" id="snpHeroTilt">
+            <img src="assets/images/hero-sports.png" alt="Sports — Apex Carbon Marathon" class="snp-hero-shoe" data-hero-shoe="0" draggable="false" />
+            <img src="assets/images/hero-formals.png" alt="Formals — Brera Chelsea Boot" class="snp-hero-shoe" data-hero-shoe="1" draggable="false" />
+            <img src="assets/images/hero-kids.png" alt="Kids — Junior Velocity Runner" class="snp-hero-shoe" data-hero-shoe="2" draggable="false" />
+          </div>
+        </div>
+
+        <p class="snp-hero-aesthetic-caption">
+          Crafted for every stride &mdash; from track velocity to tailored formals and playful everyday kicks.
+        </p>
       </div>
 
-      <!-- Subtle Category Switcher Dots/Pills -->
-      <div class="snp-hero-switcher" role="tablist" aria-label="Switch shoe category">
-        <button class="snp-switch-btn active" data-hero-pick="0" role="tab" aria-selected="true">Formals</button>
-        <button class="snp-switch-btn" data-hero-pick="1" role="tab" aria-selected="false">Kids</button>
-        <button class="snp-switch-btn" data-hero-pick="2" role="tab" aria-selected="false">Sports</button>
-        <button class="snp-switch-btn" data-hero-pick="3" role="tab" aria-selected="false">Casuals</button>
-      </div>
-    </div>
-
-    <a href="#best-sellers" class="scroll-cue scroll-cue-dark" aria-label="Scroll to Best Sellers">
-      <span>SCROLL</span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-    </a>
-  </header>
+      <a href="#best-sellers" class="scroll-cue scroll-cue-dark" aria-label="Scroll to explore">
+        <span>SCROLL</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </a>
+    </header>
+  </div>
 
   <main>
     <!-- ========== 1. BEST SELLING PRODUCTS (HORIZONTAL SLIDER) ========== -->
@@ -181,33 +179,50 @@
       </div>
     </section>
 
-    <!-- ========== 3. SPORTS MODE ON (FAST MOVING ATHLETICS SHOES) ========== -->
-    <section class="section sports-mode-section" id="sports-mode" aria-labelledby="sportsModeHeading">
+    <!-- ========== 3. SPORTS MODE ON & DYNAMIC SUBCATEGORY SHOWCASE ========== -->
+    <section class="section sports-mode-section" id="sports-mode" data-mode-theme="sports" aria-labelledby="sportsModeHeading">
       <div class="container">
         <div class="section-header sports-header">
           <div>
             <div class="sports-status-row">
               <span class="pulse-indicator" aria-hidden="true"></span>
-              <span class="sports-eyebrow">HIGH VELOCITY &bull; FAST MOVING</span>
+              <span class="sports-eyebrow" id="sportsModeEyebrow">HIGH VELOCITY &bull; FAST MOVING</span>
             </div>
             <h2 class="sports-title" id="sportsModeHeading">SPORTS MODE ON</h2>
-            <p class="sports-subtitle">
+            <p class="sports-subtitle" id="sportsModeSubtitle">
               Our fastest-moving athletic silhouettes — engineered for marathon pace, trail grip, and explosive court agility.
             </p>
           </div>
           <div class="slider-controls sports-controls">
-            <button class="slider-arrow dark-arrow" id="sportsPrev" aria-label="Previous athletic shoes">
+            <button class="slider-arrow dark-arrow" id="sportsPrev" aria-label="Previous shoes in this subcategory">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
-            <button class="slider-arrow dark-arrow" id="sportsNext" aria-label="Next athletic shoes">
+            <button class="slider-arrow dark-arrow" id="sportsNext" aria-label="Next shoes in this subcategory">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
           </div>
         </div>
+
+        <!-- Horizontal Subcategory Switcher (scroll horizontally or click to switch mode, heading & colours) -->
+        <div class="mode-subcat-bar" aria-label="Switch shoe subcategory">
+          <button type="button" class="mode-subcat-nav" id="modePrevSubcat" aria-label="Previous subcategory">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="mode-subcat-rail" id="modeSubcatRail" role="tablist" aria-label="Subcategories">
+            <!-- Populated dynamically by app.js -->
+          </div>
+          <button type="button" class="mode-subcat-nav" id="modeNextSubcat" aria-label="Next subcategory">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <a href="subcategory.html?sub=sports" class="mode-view-all" id="modeViewAllLink">
+            Explore All
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
       </div>
 
       <div class="slider-viewport">
-        <div class="horizontal-slider sports-slider" id="sportsTrack" tabindex="0" role="region" aria-label="Sports Mode On athletic shoes carousel">
+        <div class="horizontal-slider sports-slider" id="sportsTrack" tabindex="0" role="region" aria-label="Subcategory best sellers carousel">
           <!-- Populated dynamically by app.js -->
         </div>
       </div>

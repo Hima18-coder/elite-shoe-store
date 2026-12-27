@@ -100,9 +100,6 @@ function createSportsCard(product) {
 function renderHomeSliders() {
   const bestSellers = PRODUCTS.filter((p) => p.bestSeller);
   bestSellers.forEach((p) => bestSellerTrack.appendChild(createStandardCard(p)));
-
-  const sportsShoes = PRODUCTS.filter((p) => p.sportsMode);
-  sportsShoes.forEach((p) => sportsTrack.appendChild(createSportsCard(p)));
 }
 
 // ============================================================
@@ -507,36 +504,34 @@ function initDollopMotion() {
 }
 
 // ============================================================
-// 2-ELEMENT CATEGORY-SWITCHING HERO (GSAP)
+// VIEW-ONLY 3D SCROLL-DRIVEN HERO (SPORTS? -> FORMALS? -> KIDS?)
 // ============================================================
 function initHeroCategorySwap() {
+  const track = document.getElementById('heroScrollTrack');
   const stage = document.getElementById('snpHeroStage');
-  if (!stage) return;
+  if (!track || !stage) return;
 
   const shoes = Array.from(document.querySelectorAll('[data-hero-shoe]'));
   const words = Array.from(document.querySelectorAll('[data-hero-word]'));
-  const buttons = Array.from(document.querySelectorAll('[data-hero-pick]'));
   const bgLayer = document.getElementById('snpHeroBg');
   const floatEl = document.getElementById('snpHeroFloat');
   const tiltEl = document.getElementById('snpHeroTilt');
   const floorEl = document.getElementById('snpHeroFloor');
 
   const TINTS = [
-    'radial-gradient(55% 65% at 50% 52%, rgba(184, 93, 59, 0.20), transparent 72%)',  // Formals
-    'radial-gradient(55% 65% at 50% 52%, rgba(14, 165, 233, 0.20), transparent 72%)',  // Kids
-    'radial-gradient(55% 65% at 50% 52%, rgba(255, 87, 34, 0.20), transparent 72%)',   // Sports
-    'radial-gradient(55% 65% at 50% 52%, rgba(61, 90, 76, 0.18), transparent 72%)',    // Casuals
+    'radial-gradient(55% 65% at 50% 54%, rgba(255, 87, 34, 0.18), transparent 72%)',   // Sports
+    'radial-gradient(55% 65% at 50% 54%, rgba(164, 78, 46, 0.18), transparent 72%)',  // Formals
+    'radial-gradient(55% 65% at 50% 54%, rgba(14, 165, 233, 0.18), transparent 72%)',  // Kids
   ];
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let current = 0;
-  let autoTimer = null;
 
   if (window.gsap) {
     shoes.forEach((el, i) => window.gsap.set(el, { autoAlpha: i === 0 ? 1 : 0, yPercent: 0, rotation: 0 }));
     words.forEach((el, i) => window.gsap.set(el, { autoAlpha: i === 0 ? 1 : 0, yPercent: 0 }));
 
-    // Slow idle float
+    // Continuous slow 3D float
     if (!prefersReduced && floatEl && floorEl) {
       window.gsap
         .timeline({ repeat: -1, yoyo: true, defaults: { duration: 2.6, ease: 'sine.inOut' } })
@@ -544,24 +539,8 @@ function initHeroCategorySwap() {
         .to(floorEl, { scaleX: 0.88, opacity: 0.62 }, 0);
     }
 
-    // Desktop pointer tilt
-    if (!prefersReduced && tiltEl && window.matchMedia('(pointer: fine)').matches) {
+    if (tiltEl) {
       window.gsap.set(tiltEl, { transformPerspective: 1100 });
-      const ry = window.gsap.quickTo(tiltEl, 'rotationY', { duration: 0.75, ease: 'power3.out' });
-      const rx = window.gsap.quickTo(tiltEl, 'rotationX', { duration: 0.75, ease: 'power3.out' });
-
-      stage.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        const r = stage.getBoundingClientRect();
-        const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
-        const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
-        ry(nx * 12);
-        rx(-ny * 7);
-      });
-      stage.addEventListener('pointerleave', () => {
-        ry(0);
-        rx(0);
-      });
     }
   } else {
     shoes.forEach((el, i) => { el.style.opacity = i === 0 ? '1' : '0'; });
@@ -571,13 +550,8 @@ function initHeroCategorySwap() {
   function swapTo(next) {
     if (next === current) return;
     const prev = current;
+    const dir = next > prev ? 1 : -1;
     current = next;
-
-    buttons.forEach((btn, i) => {
-      const active = i === next;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-selected', String(active));
-    });
 
     if (bgLayer) {
       bgLayer.style.background = TINTS[next] || TINTS[0];
@@ -596,50 +570,215 @@ function initHeroCategorySwap() {
       })
     );
 
-    // Old shoe lifts & tilts out top; new shoe rises from bottom
     if (shoes[prev]) {
-      window.gsap.to(shoes[prev], { yPercent: -130, rotation: -7, autoAlpha: 0, duration: 0.45, ease: 'power2.in' });
+      window.gsap.to(shoes[prev], {
+        yPercent: -130 * dir,
+        rotation: -8 * dir,
+        autoAlpha: 0,
+        duration: 0.42,
+        ease: 'power2.in',
+      });
     }
     if (shoes[next]) {
       window.gsap.fromTo(
         shoes[next],
-        { yPercent: 130, rotation: 9, autoAlpha: 0 },
-        { yPercent: 0, rotation: 0, autoAlpha: 1, duration: 0.7, ease: 'back.out(1.3)', delay: 0.06 }
+        { yPercent: 130 * dir, rotation: 9 * dir, autoAlpha: 0 },
+        { yPercent: 0, rotation: 0, autoAlpha: 1, duration: 0.68, ease: 'back.out(1.3)', delay: 0.05 }
       );
     }
 
-    // Category word behind shoe slides in sync
     if (words[prev]) {
-      window.gsap.to(words[prev], { yPercent: -70, autoAlpha: 0, duration: 0.55, ease: 'power2.in' });
+      window.gsap.to(words[prev], { yPercent: -65 * dir, autoAlpha: 0, duration: 0.48, ease: 'power2.in' });
     }
     if (words[next]) {
       window.gsap.fromTo(
         words[next],
-        { yPercent: 70, autoAlpha: 0 },
-        { yPercent: 0, autoAlpha: 1, duration: 0.9, ease: 'power3.out', delay: 0.1 }
+        { yPercent: 65 * dir, autoAlpha: 0 },
+        { yPercent: 0, autoAlpha: 1, duration: 0.85, ease: 'power3.out', delay: 0.08 }
       );
     }
   }
 
-  function startAutoCycle() {
-    clearInterval(autoTimer);
-    autoTimer = setInterval(() => {
-      swapTo((current + 1) % shoes.length);
-    }, 3200);
+  let rafPending = false;
+  function onScroll() {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(() => {
+      rafPending = false;
+      const rect = track.getBoundingClientRect();
+      const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+
+      const targetIdx = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
+      swapTo(targetIdx);
+
+      // Subtle continuous 3D tilt driven by scroll progress
+      if (window.gsap && tiltEl && !prefersReduced) {
+        const rotY = Math.sin(progress * Math.PI * 2) * 10;
+        const rotX = Math.cos(progress * Math.PI * 2) * 4;
+        window.gsap.to(tiltEl, { rotationY: rotY, rotationX: rotX, duration: 0.35, ease: 'power2.out', overwrite: 'auto' });
+      }
+    });
   }
 
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      swapTo(Number(btn.dataset.heroPick));
-      startAutoCycle();
-    });
+  window.addEventListener('scroll', onScroll, { passive: true });
+}
+
+// ============================================================
+// DYNAMIC SUBCATEGORY MODE SWITCHER (SECTION 3)
+// ============================================================
+function initDynamicSubcategoryMode() {
+  const section = document.getElementById('sports-mode');
+  const rail = document.getElementById('modeSubcatRail');
+  const prevBtn = document.getElementById('modePrevSubcat');
+  const nextBtn = document.getElementById('modeNextSubcat');
+  const eyebrowEl = document.getElementById('sportsModeEyebrow');
+  const headingEl = document.getElementById('sportsModeHeading');
+  const subtitleEl = document.getElementById('sportsModeSubtitle');
+  const viewAllEl = document.getElementById('modeViewAllLink');
+
+  if (!section || !rail || !sportsTrack) return;
+
+  const MODE_META = [
+    {
+      key: 'sports',
+      label: 'Sports',
+      eyebrow: 'HIGH VELOCITY • FAST MOVING',
+      heading: 'SPORTS MODE ON',
+      subtitle: 'Our fastest-moving athletic silhouettes — engineered for marathon pace, trail grip, and explosive court agility.',
+    },
+    {
+      key: 'formal',
+      label: 'Formal',
+      eyebrow: 'BOARDROOM CRAFT • TAILORED',
+      heading: 'FORMAL ATELIER',
+      subtitle: 'Best-selling architectural Chelsea boots, wholecut oxfords, and sculpted heels crafted in full-grain leather.',
+    },
+    {
+      key: 'casual',
+      label: 'Casual',
+      eyebrow: 'RELAXED FORM • WEEKEND',
+      heading: 'CASUAL STUDIO',
+      subtitle: 'Best-selling minimalist court sneakers and supple suede lows designed for effortless everyday polish.',
+    },
+    {
+      key: 'ergonomic',
+      label: 'Ergonomic',
+      eyebrow: 'CONTOURED ARCH • ZERO FATIGUE',
+      heading: 'ERGONOMIC LAB',
+      subtitle: 'Best-selling anatomical silhouettes with cloud-density cushioning and all-day arch alignment.',
+    },
+    {
+      key: 'semi-formal',
+      label: 'Semi Formal',
+      eyebrow: 'SUEDE & SMART • VERSATILE',
+      heading: 'SEMI FORMAL EDIT',
+      subtitle: 'Best-selling unlined suede loafers and transitional pairs that bridge gallery evenings and smart tailoring.',
+    },
+    {
+      key: 'daily-use',
+      label: 'Daily Use',
+      eyebrow: 'ALL-WEATHER • LIGHTWEIGHT',
+      heading: 'DAILY USE',
+      subtitle: 'Best-selling breathable daily staples built to handle long commutes with enduring comfort.',
+    },
+  ];
+
+  let activeIndex = 0;
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Build horizontal subcategory pills
+  rail.innerHTML = '';
+  MODE_META.forEach((item, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mode-subcat-pill' + (idx === 0 ? ' active' : '');
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+    btn.dataset.subKey = item.key;
+    btn.textContent = item.label;
+    btn.addEventListener('click', () => setMode(idx));
+    rail.appendChild(btn);
   });
 
-  startAutoCycle();
+  function setMode(idx, animate = true) {
+    const safeIdx = ((idx % MODE_META.length) + MODE_META.length) % MODE_META.length;
+    activeIndex = safeIdx;
+    const meta = MODE_META[safeIdx];
+
+    // 1. Update section colour theme
+    section.setAttribute('data-mode-theme', meta.key);
+
+    // 2. Update active pill & center it horizontally in the rail
+    const pills = rail.querySelectorAll('.mode-subcat-pill');
+    pills.forEach((pill, i) => {
+      const isActive = i === safeIdx;
+      pill.classList.toggle('active', isActive);
+      pill.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      if (isActive && animate) {
+        pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    });
+
+    // 3. Update heading, eyebrow, subtitle & explore link
+    if (eyebrowEl) eyebrowEl.textContent = meta.eyebrow;
+    if (headingEl) headingEl.textContent = meta.heading;
+    if (subtitleEl) subtitleEl.textContent = meta.subtitle;
+    if (viewAllEl) viewAllEl.href = `subcategory.html?sub=${encodeURIComponent(meta.key)}`;
+
+    if (animate && window.gsap && !prefersReduced) {
+      window.gsap.fromTo(
+        [eyebrowEl, headingEl, subtitleEl].filter(Boolean),
+        { y: 12, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.42, stagger: 0.04, ease: 'power3.out', overwrite: 'auto' }
+      );
+    }
+
+    // 4. Filter & sort best sellers for the selected subcategory
+    const items = PRODUCTS
+      .filter((p) => p.subcategory === meta.key)
+      .sort((a, b) => {
+        if (meta.key === 'sports' && a.sportsMode !== b.sportsMode) return a.sportsMode ? -1 : 1;
+        if (a.bestSeller !== b.bestSeller) return a.bestSeller ? -1 : 1;
+        return 0;
+      });
+
+    sportsTrack.innerHTML = '';
+    items.forEach((p) => sportsTrack.appendChild(createSportsCard(p)));
+    sportsTrack.scrollLeft = 0;
+
+    if (animate && window.gsap && !prefersReduced) {
+      const cards = sportsTrack.querySelectorAll('.sports-card');
+      window.gsap.fromTo(
+        cards,
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.45, stagger: 0.055, ease: 'power3.out', overwrite: 'auto' }
+      );
+    }
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => setMode(activeIndex - 1));
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => setMode(activeIndex + 1));
+  }
+
+  // Allow mouse-wheel horizontal scrolling on the subcategory rail
+  rail.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      rail.scrollLeft += e.deltaY;
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  // Initial render (Sports Mode On) without entrance flicker
+  setMode(0, false);
 }
 
 // Initialize
 renderHomeSliders();
+initDynamicSubcategoryMode();
 renderBag();
 setupHorizontalSlider(bestSellerTrack, 'bestSellerPrev', 'bestSellerNext', updateBestSellerProgress);
 setupHorizontalSlider(sportsTrack, 'sportsPrev', 'sportsNext');
