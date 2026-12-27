@@ -205,34 +205,48 @@
     heroImg.alt = catInfo.headline;
 
     const subSection = document.getElementById('subcategoriesSection');
-    const subGrid = document.getElementById('subcategoryGrid');
+    const bubblesTrack = document.getElementById('subcategoryBubblesTrack');
 
     if (catInfo.hasSubcategories) {
-      document.getElementById('subcategoriesHeading').textContent = `${catInfo.title}'s Subcategories`;
+      document.getElementById('subcategoriesHeading').textContent = `${catInfo.title.endsWith('s') ? `${catInfo.title}'` : `${catInfo.title}'s`} Subcategories`;
       SUBCATEGORIES.forEach((sub, idx) => {
         const a = document.createElement('a');
         a.href = `subcategory.html?cat=${catKey}&sub=${sub.key}`;
-        a.className = 'subcategory-card anim-card';
-        a.style.transitionDelay = `${idx * 60}ms`;
+        a.className = 'subcategory-bubble anim-card';
+        a.style.transitionDelay = `${idx * 45}ms`;
         a.innerHTML = `
-          <div class="subcat-img-wrap">
+          <span class="bubble-thumb">
             <img src="${sub.image}" alt="${catInfo.title} ${sub.title}" loading="lazy" />
-          </div>
-          <div class="subcat-card-body">
-            <h3>${sub.title}</h3>
-            <p>${sub.tagline}</p>
-            <span class="subcat-link-arrow">Explore ${sub.title} &rarr;</span>
-          </div>
+          </span>
+          <span class="bubble-label">${sub.title}</span>
         `;
-        subGrid.appendChild(a);
+        bubblesTrack.appendChild(a);
       });
+
+      const prevBtn = document.getElementById('bubblePrevBtn');
+      const nextBtn = document.getElementById('bubbleNextBtn');
+      if (prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', () => bubblesTrack.scrollBy({ left: -240, behavior: 'smooth' }));
+        nextBtn.addEventListener('click', () => bubblesTrack.scrollBy({ left: 240, behavior: 'smooth' }));
+      }
     } else {
       subSection.style.display = 'none';
     }
 
-    document.getElementById('catProductsHeading').textContent = `Featured in ${catInfo.title}`;
-    const catGrid = document.getElementById('categoryProductGrid');
     const catProducts = PRODUCTS.filter((p) => p.category === catKey);
+    const bestSellersSection = document.getElementById('catBestSellersSection');
+    const bestSellersGrid = document.getElementById('catBestSellersGrid');
+    const bestSellers = catProducts.filter((p) => p.bestSeller);
+
+    if (bestSellers.length > 0) {
+      document.getElementById('catBestSellersHeading').textContent = `Best Sellers in ${catInfo.title}`;
+      bestSellers.forEach((p, idx) => bestSellersGrid.appendChild(createProductCard(p, idx)));
+    } else {
+      bestSellersSection.style.display = 'none';
+    }
+
+    document.getElementById('catProductsHeading').textContent = `All ${catInfo.title} Pieces`;
+    const catGrid = document.getElementById('categoryProductGrid');
     catProducts.forEach((p, idx) => catGrid.appendChild(createProductCard(p, idx)));
   }
 
