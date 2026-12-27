@@ -84,7 +84,7 @@
     const totalItems = bag.reduce((sum, item) => sum + item.qty, 0);
     const subtotal = bag.reduce((sum, item) => sum + item.price * item.qty, 0);
     bagCountEl.textContent = String(totalItems);
-    bagSubtotalEl.textContent = `$${subtotal.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+    bagSubtotalEl.textContent = formatINR(subtotal);
 
     if (bag.length === 0) {
       bagItemsContainer.innerHTML =
@@ -99,8 +99,8 @@
       row.innerHTML = `
         <img src="${item.image}" alt="${item.name}" />
         <div>
-          <div class="bag-item-title">${item.name}</div>
-          <div class="bag-item-price">$${item.price}</div>
+          <div class="bag-item-title">${item.name}${item.size ? ` (${item.size})` : ''}</div>
+          <div class="bag-item-price">${formatINR(item.price)}</div>
         </div>
         <div class="bag-qty-controls">
           <button class="qty-btn" data-qty-id="${item.id}" data-delta="-1" aria-label="Decrease quantity">&minus;</button>
@@ -176,16 +176,19 @@
     const card = document.createElement('article');
     card.className = 'product-card anim-card';
     card.style.transitionDelay = `${Math.min(idx * 65, 390)}ms`;
+    const href = `product.html?id=${encodeURIComponent(product.id)}`;
     card.innerHTML = `
-      <div class="product-img-wrap">
-        <img src="${product.image}" alt="${product.name}" loading="lazy" />
-        ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
-      </div>
+      <a href="${href}" class="product-img-link">
+        <div class="product-img-wrap">
+          <img src="${product.image}" alt="${product.name}" loading="lazy" />
+          ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
+        </div>
+      </a>
       <div class="product-body">
-        <span class="product-category">${product.categoryLabel}</span>
-        <h3 class="product-name">${product.name}</h3>
+        <span class="product-category">${product.brand ? `${product.brand} &bull; ` : ''}${product.categoryLabel}</span>
+        <a href="${href}" class="product-name-link"><h3 class="product-name">${product.name}</h3></a>
         <div class="product-meta-row">
-          <span class="product-price">$${product.price}</span>
+          <span class="product-price">${formatINR(product.price)}</span>
           <button class="add-bag-btn" data-add-id="${product.id}">Add to Bag</button>
         </div>
       </div>

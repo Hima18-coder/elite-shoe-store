@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details | ELITE SHOE GALLERY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="product-detail-page">
+  <nav class="navbar scrolled" id="navbar" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/images/elite-logo.png" alt="Elite Shoe Gallery" class="brand-logo-img" />
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="category.html?cat=men" class="nav-link" data-nav-cat="men">Men</a></li>
+        <li><a href="category.html?cat=women" class="nav-link" data-nav-cat="women">Women</a></li>
+        <li><a href="category.html?cat=kids" class="nav-link" data-nav-cat="kids">Kids</a></li>
+        <li><a href="category.html?cat=unisex" class="nav-link" data-nav-cat="unisex">Unisex</a></li>
+        <li><a href="category.html?cat=belts" class="nav-link" data-nav-cat="belts">Belts</a></li>
+        <li><a href="category.html?cat=bags" class="nav-link" data-nav-cat="bags">Bags</a></li>
+        <li><a href="category.html?cat=supplementary" class="nav-link" data-nav-cat="supplementary">Supplementary</a></li>
+        <li><a href="index.html#store-locations" class="nav-link">Store Locations</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn bag-btn" id="bagToggleBtn" aria-label="Open shopping bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="bag-count" id="bagCount">0</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <ul class="mobile-nav-list">
+        <li><a href="category.html?cat=men" class="mobile-nav-link">Men</a></li>
+        <li><a href="category.html?cat=women" class="mobile-nav-link">Women</a></li>
+        <li><a href="category.html?cat=kids" class="mobile-nav-link">Kids</a></li>
+        <li><a href="category.html?cat=unisex" class="mobile-nav-link">Unisex</a></li>
+        <li><a href="category.html?cat=belts" class="mobile-nav-link">Belts</a></li>
+        <li><a href="category.html?cat=bags" class="mobile-nav-link">Bags</a></li>
+        <li><a href="category.html?cat=supplementary" class="mobile-nav-link">Supplementary</a></li>
+        <li><a href="index.html#store-locations" class="mobile-nav-link">Store Locations</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="pd-main">
+    <div class="container">
+      <nav class="breadcrumb pd-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a id="pdCatLink" href="category.html?cat=men">Men</a>
+        <span>/</span>
+        <a id="pdSubLink" href="subcategory.html?cat=men&sub=formal">Formal</a>
+        <span>/</span>
+        <span id="pdBreadcrumbName">Product</span>
+      </nav>
+
+      <div class="pd-layout">
+        <!-- Left Column: Horizontal Scrollable Photo Gallery + UK Size Bubbles Below -->
+        <div class="pd-media-col">
+          <div class="pd-gallery-header">
+            <span class="pd-gallery-hint">Scroll or swipe horizontally to view all angles</span>
+            <div class="pd-gallery-controls">
+              <span class="pd-photo-counter" id="pdPhotoCounter">1 / 5</span>
+              <button type="button" class="slider-arrow" id="pdGalleryPrev" aria-label="Previous photo">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button type="button" class="slider-arrow" id="pdGalleryNext" aria-label="Next photo">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="pd-photo-rail" id="pdPhotoRail" tabindex="0" aria-label="Product photo gallery">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="pd-thumb-strip" id="pdThumbStrip" aria-label="Photo thumbnails">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Size Selection in Bubbles Below Photos -->
+          <div class="pd-size-section">
+            <div class="pd-size-header">
+              <span class="pd-size-label">SELECT SIZE (UK)</span>
+              <span class="pd-size-stock" id="pdSizeStock">In stock</span>
+            </div>
+            <div class="pd-size-bubbles" id="pdSizeBubbles" role="group" aria-label="UK Shoe Sizes">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Pricing, Action & Full Excel Specifications -->
+        <div class="pd-info-col">
+          <div class="pd-brand-row">
+            <span class="pd-brand-pill" id="pdBrand">Bata</span>
+            <span class="pd-sku-chip" id="pdSkuChip">SKU: MFO-BATA-001</span>
+          </div>
+
+          <h1 class="pd-title" id="pdTitle">Product Name</h1>
+
+          <div class="pd-price-block">
+            <span class="pd-selling-price" id="pdSellingPrice">₹2,499</span>
+            <span class="pd-mrp" id="pdMrp">₹2,999</span>
+            <span class="pd-discount-badge" id="pdDiscount">17% OFF</span>
+          </div>
+          <p class="pd-tax-note" id="pdTaxNote">Inclusive of 18% GST &bull; Easy returns available</p>
+
+          <div class="pd-quick-meta">
+            <div class="pd-meta-pill">
+              <span class="pd-color-dot" id="pdColorDot"></span>
+              <span>Colour: <strong id="pdColorName">Black</strong></span>
+            </div>
+            <div class="pd-meta-pill">
+              <span>Material: <strong id="pdMaterial">Genuine Leather</strong></span>
+            </div>
+          </div>
+
+          <p class="pd-store-desc" id="pdStoreDesc"></p>
+
+          <div class="pd-cta-row">
+            <button type="button" class="btn btn-primary pd-add-btn" id="pdAddToBagBtn">
+              Add to Bag &mdash; <span id="pdCtaSize">UK 6</span>
+            </button>
+            <a id="pdBackSubBtn" href="subcategory.html?cat=men&sub=formal" class="btn btn-outline-dark">
+              Back to Collection
+            </a>
+          </div>
+
+          <div class="pd-long-desc-box">
+            <h2 class="pd-section-heading">About This Pair</h2>
+            <p class="pd-long-desc" id="pdLongDesc"></p>
+          </div>
+
+          <div class="pd-specs-box">
+            <h2 class="pd-section-heading">Product Specifications</h2>
+            <dl class="pd-specs-grid" id="pdSpecsGrid">
+              <!-- Populated dynamically with all Excel fields -->
+            </dl>
+          </div>
+
+          <div class="pd-tags-row" id="pdTagsRow"></div>
+        </div>
+      </div>
+
+      <!-- Related Pairs -->
+      <section class="pd-related-section" aria-labelledby="pdRelatedHeading">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">MORE IN THIS COLLECTION</span>
+            <h2 class="section-title" id="pdRelatedHeading">You May Also Like</h2>
+          </div>
+        </div>
+        <div class="category-product-grid" id="pdRelatedGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="padding-top: 0;">
+      <span>&copy; 2026 ELITE SHOE GALLERY. All rights reserved.</span>
+      <a href="index.html" class="footer-link">Back to Home Gallery</a>
+    </div>
+  </footer>
+
+  <!-- Shopping Bag Drawer -->
+  <div class="bag-backdrop" id="bagDrawerBackdrop" aria-hidden="true">
+    <aside class="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="bagDrawerTitle">
+      <div class="bag-header">
+        <h3 id="bagDrawerTitle">Your Gallery Bag</h3>
+        <button class="close-btn" id="closeBagBtn" aria-label="Close bag">&times;</button>
+      </div>
+      <div class="bag-items" id="bagItemsContainer"></div>
+      <div class="bag-footer">
+        <div class="bag-subtotal-row">
+          <span>Subtotal</span>
+          <strong id="bagSubtotal">₹0</strong>
+        </div>
+        <p class="bag-shipping-note">Complimentary express shipping &amp; dust bags included.</p>
+        <button class="btn btn-primary full-width" id="checkoutBtn">Proceed to Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="product-page.js"></script>
+</body>
+</html>
