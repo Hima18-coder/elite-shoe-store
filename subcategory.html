@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subcategory | ELITE SHOE GALLERY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="subcategory-page">
+  <nav class="navbar scrolled" id="navbar" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-mark">ESG</span>
+        <span class="brand-text">ELITE SHOE GALLERY</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="category.html?cat=men" class="nav-link" data-nav-cat="men">Men</a></li>
+        <li><a href="category.html?cat=women" class="nav-link" data-nav-cat="women">Women</a></li>
+        <li><a href="category.html?cat=kids" class="nav-link" data-nav-cat="kids">Kids</a></li>
+        <li><a href="category.html?cat=unisex" class="nav-link" data-nav-cat="unisex">Unisex</a></li>
+        <li><a href="category.html?cat=belts" class="nav-link" data-nav-cat="belts">Belts</a></li>
+        <li><a href="category.html?cat=bags" class="nav-link" data-nav-cat="bags">Bags</a></li>
+        <li><a href="category.html?cat=supplementary" class="nav-link" data-nav-cat="supplementary">Supplementary</a></li>
+        <li><a href="index.html#store-locations" class="nav-link">Store Locations</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn bag-btn" id="bagToggleBtn" aria-label="Open shopping bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="bag-count" id="bagCount">0</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <ul class="mobile-nav-list">
+        <li><a href="category.html?cat=men" class="mobile-nav-link">Men</a></li>
+        <li><a href="category.html?cat=women" class="mobile-nav-link">Women</a></li>
+        <li><a href="category.html?cat=kids" class="mobile-nav-link">Kids</a></li>
+        <li><a href="category.html?cat=unisex" class="mobile-nav-link">Unisex</a></li>
+        <li><a href="category.html?cat=belts" class="mobile-nav-link">Belts</a></li>
+        <li><a href="category.html?cat=bags" class="mobile-nav-link">Bags</a></li>
+        <li><a href="category.html?cat=supplementary" class="mobile-nav-link">Supplementary</a></li>
+        <li><a href="index.html#store-locations" class="mobile-nav-link">Store Locations</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Subcategory Banner -->
+  <header class="subcat-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a id="breadcrumbCatLink" href="category.html?cat=men">Men</a>
+        <span>/</span>
+        <span id="breadcrumbSub">Sports</span>
+      </nav>
+
+      <div class="subcat-title-row">
+        <div>
+          <span class="cat-eyebrow" id="subcatEyebrow">MEN COLLECTION</span>
+          <h1 class="cat-hero-title" id="subcatTitle">Sports</h1>
+          <p class="cat-hero-sub" id="subcatTagline">High-velocity running, court, and agility footwear.</p>
+        </div>
+        <a id="backToCatBtn" href="category.html?cat=men" class="btn btn-outline-dark">All Categories</a>
+      </div>
+
+      <!-- Sibling Subcategory Page Links -->
+      <nav class="subcat-switcher" id="subcatSwitcher" aria-label="Subcategories"></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="category-product-grid" id="subcategoryProductGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="padding-top: 0;">
+      <span>&copy; 2026 ELITE SHOE GALLERY. All rights reserved.</span>
+      <a href="index.html" class="footer-link">Back to Home Gallery</a>
+    </div>
+  </footer>
+
+  <!-- Shopping Bag Drawer -->
+  <div class="bag-backdrop" id="bagDrawerBackdrop" aria-hidden="true">
+    <aside class="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="bagDrawerTitle">
+      <div class="bag-header">
+        <h3 id="bagDrawerTitle">Your Gallery Bag</h3>
+        <button class="close-btn" id="closeBagBtn" aria-label="Close bag">&times;</button>
+      </div>
+      <div class="bag-items" id="bagItemsContainer"></div>
+      <div class="bag-footer">
+        <div class="bag-subtotal-row">
+          <span>Subtotal</span>
+          <strong id="bagSubtotal">$0.00</strong>
+        </div>
+        <p class="bag-shipping-note">Complimentary express shipping &amp; dust bags included.</p>
+        <button class="btn btn-primary full-width" id="checkoutBtn">Proceed to Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="category-pages.js"></script>
+</body>
+</html>

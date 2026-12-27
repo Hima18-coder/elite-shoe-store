@@ -2,161 +2,8 @@
    ELITE SHOE GALLERY — Interactive Storefront Logic
    ============================================================ */
 
-const PRODUCTS = [
-  // Best Sellers (6 featured in horizontal slider)
-  {
-    id: 'bs-1',
-    name: 'Milano Court Low',
-    category: 'unisex',
-    categoryLabel: 'Unisex Sneakers',
-    price: 295,
-    badge: 'Best Seller',
-    bestSeller: true,
-    image: 'assets/images/bestseller-1.jpg',
-  },
-  {
-    id: 'bs-2',
-    name: 'Brera Chelsea Boot',
-    category: 'men',
-    categoryLabel: 'Men • Leather Boots',
-    price: 420,
-    badge: 'Best Seller',
-    bestSeller: true,
-    image: 'assets/images/bestseller-2.jpg',
-  },
-  {
-    id: 'bs-3',
-    name: 'Siena Suede Loafer',
-    category: 'men',
-    categoryLabel: 'Men • Loafers',
-    price: 340,
-    badge: 'Top Rated',
-    bestSeller: true,
-    image: 'assets/images/bestseller-3.jpg',
-  },
-  {
-    id: 'bs-4',
-    name: 'Verona Sculpt Runner',
-    category: 'unisex',
-    categoryLabel: 'Unisex • Lifestyle',
-    price: 315,
-    badge: 'Best Seller',
-    bestSeller: true,
-    image: 'assets/images/bestseller-4.jpg',
-  },
-  {
-    id: 'bs-5',
-    name: 'Amalfi Block Mule',
-    category: 'women',
-    categoryLabel: 'Women • Heels & Mules',
-    price: 360,
-    badge: 'Editor Pick',
-    bestSeller: true,
-    image: 'assets/images/bestseller-5.jpg',
-  },
-  {
-    id: 'bs-6',
-    name: 'Torino Cognac Low',
-    category: 'men',
-    categoryLabel: 'Men • Sneakers',
-    price: 285,
-    badge: 'Best Seller',
-    bestSeller: true,
-    image: 'assets/images/bestseller-6.jpg',
-  },
-
-  // Sports Mode On (Fast-Moving Athletic Shoes)
-  {
-    id: 'sp-1',
-    name: 'Apex Carbon Marathon',
-    category: 'unisex',
-    categoryLabel: 'Road Racing • 188g • 8mm Drop',
-    price: 265,
-    badge: 'FAST MOVING',
-    sportsMode: true,
-    image: 'assets/images/runner-1.jpg',
-  },
-  {
-    id: 'sp-2',
-    name: 'AeroKnit Velocity 2.0',
-    category: 'women',
-    categoryLabel: 'Speed Training • 210g • Knit',
-    price: 215,
-    badge: 'HIGH DEMAND',
-    sportsMode: true,
-    image: 'assets/images/runner-2.jpg',
-  },
-  {
-    id: 'sp-3',
-    name: 'TerraGrip Ridge GTX',
-    category: 'men',
-    categoryLabel: 'All-Terrain Trail • Vibram Lug',
-    price: 240,
-    badge: 'FAST MOVING',
-    sportsMode: true,
-    image: 'assets/images/runner-3.jpg',
-  },
-  {
-    id: 'sp-4',
-    name: 'Pulse Court Agility',
-    category: 'unisex',
-    categoryLabel: 'Indoor Court • Lateral Lock',
-    price: 195,
-    badge: 'LOW STOCK',
-    sportsMode: true,
-    image: 'assets/images/runner-4.jpg',
-  },
-
-  // Additional Categories (Kids, Belts, Bags, Supplementary)
-  {
-    id: 'kd-1',
-    name: 'Junior Court Classic',
-    category: 'kids',
-    categoryLabel: 'Kids • Ages 4–12',
-    price: 125,
-    badge: 'New Arrival',
-    image: 'assets/images/bestseller-1.jpg',
-  },
-  {
-    id: 'kd-2',
-    name: 'Junior Velocity Runner',
-    category: 'kids',
-    categoryLabel: 'Kids • Athletic',
-    price: 110,
-    badge: 'Fast Moving',
-    image: 'assets/images/runner-2.jpg',
-  },
-  {
-    id: 'bl-1',
-    name: 'Full-Grain Espresso Belt',
-    category: 'belts',
-    categoryLabel: 'Belts • Italian Calfskin',
-    price: 145,
-    badge: 'Signature',
-    image: 'assets/images/bestseller-2.jpg',
-  },
-  {
-    id: 'bg-1',
-    name: 'Atelier Weekender Holdall',
-    category: 'bags',
-    categoryLabel: 'Bags • Travel & Gym',
-    price: 540,
-    badge: 'Limited',
-    image: 'assets/images/hero-gallery.jpg',
-  },
-  {
-    id: 'sup-1',
-    name: 'Cedar Shoe Trees & Care Kit',
-    category: 'supplementary',
-    categoryLabel: 'Supplementary • Shoe Care',
-    price: 75,
-    badge: 'Essential',
-    image: 'assets/images/bestseller-3.jpg',
-  },
-];
-
-// State
-const bag = [];
+// State (loaded from shared data.js localStorage)
+let bag = loadSharedBag();
 
 // DOM Elements
 const navbar = document.getElementById('navbar');
@@ -459,6 +306,7 @@ function addToBag(productId, triggerEl = null) {
   } else {
     bag.push({ ...product, qty: 1 });
   }
+  saveSharedBag(bag);
   renderBag();
   showToast(`Added "${product.name}" to your bag`);
 }
@@ -470,6 +318,7 @@ function updateBagQty(productId, delta) {
   if (bag[idx].qty <= 0) {
     bag.splice(idx, 1);
   }
+  saveSharedBag(bag);
   renderBag();
 }
 
@@ -541,6 +390,7 @@ checkoutBtn.addEventListener('click', () => {
     return;
   }
   bag.length = 0;
+  saveSharedBag(bag);
   renderBag();
   bagDrawerBackdrop.classList.remove('open');
   showToast('Thank you! Your ELITE SHOE GALLERY order request has been placed.');
