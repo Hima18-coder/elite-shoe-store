@@ -16,11 +16,12 @@
   <div id="ssHeaderMount"></div>
 
   <main>
-    <!-- 3. Wide Hero Banner Slider (max 3 slides, one headline + Shop now) -->
-    <section class="mall-hero" aria-label="Featured collections">
+    <!-- 3. Wide Hero Banner Slider (all categories, touch-swipe & arrows) -->
+    <section class="mall-hero" id="mallHero" aria-label="Featured collections">
       <div class="mall-hero-track" id="mallHeroTrack">
         <div class="mall-hero-slide">
           <div class="mall-hero-copy">
+            <span class="mall-hero-eyebrow">Sports &amp; Athletic</span>
             <h1>Everyday pace, refined</h1>
             <a href="shop.html?sub=sports" class="btn btn-primary">Shop now</a>
           </div>
@@ -32,6 +33,7 @@
 
         <div class="mall-hero-slide">
           <div class="mall-hero-copy">
+            <span class="mall-hero-eyebrow">Formal &amp; Office</span>
             <h1>Crafted for formal hours</h1>
             <a href="shop.html?sub=formal" class="btn btn-primary">Shop now</a>
           </div>
@@ -43,6 +45,7 @@
 
         <div class="mall-hero-slide">
           <div class="mall-hero-copy">
+            <span class="mall-hero-eyebrow">Kids</span>
             <h1>Made for growing feet</h1>
             <a href="shop.html?cat=kids" class="btn btn-primary">Shop now</a>
           </div>
@@ -51,13 +54,104 @@
             <div class="mall-floor-reflection" aria-hidden="true"></div>
           </div>
         </div>
+
+        <div class="mall-hero-slide">
+          <div class="mall-hero-copy">
+            <span class="mall-hero-eyebrow">Women</span>
+            <h1>Sculptural elegance for her</h1>
+            <a href="shop.html?cat=women" class="btn btn-primary">Shop now</a>
+          </div>
+          <div class="mall-hero-visual">
+            <img src="assets/images/for-her.jpg" alt="Women's footwear collection" class="mall-hero-photo" />
+          </div>
+        </div>
+
+        <div class="mall-hero-slide">
+          <div class="mall-hero-copy">
+            <span class="mall-hero-eyebrow">Men</span>
+            <h1>Tailored craft for him</h1>
+            <a href="shop.html?cat=men" class="btn btn-primary">Shop now</a>
+          </div>
+          <div class="mall-hero-visual">
+            <img src="assets/images/for-him.jpg" alt="Men's footwear collection" class="mall-hero-photo" />
+          </div>
+        </div>
+
+        <div class="mall-hero-slide">
+          <div class="mall-hero-copy">
+            <span class="mall-hero-eyebrow">Casual</span>
+            <h1>Relaxed weekend essentials</h1>
+            <a href="shop.html?sub=casual" class="btn btn-primary">Shop now</a>
+          </div>
+          <div class="mall-hero-visual">
+            <img src="assets/images/bestseller-1.jpg" alt="Casual minimalist sneakers" class="mall-hero-photo" />
+          </div>
+        </div>
+
+        <div class="mall-hero-slide">
+          <div class="mall-hero-copy">
+            <span class="mall-hero-eyebrow">Daily Use</span>
+            <h1>Comfort built for every day</h1>
+            <a href="shop.html?sub=daily-use" class="btn btn-primary">Shop now</a>
+          </div>
+          <div class="mall-hero-visual">
+            <img src="assets/images/bestseller-6.jpg" alt="Daily use sandals and slip-ons" class="mall-hero-photo" />
+          </div>
+        </div>
+
+        <div class="mall-hero-slide">
+          <div class="mall-hero-copy">
+            <span class="mall-hero-eyebrow">Festive &amp; Wedding</span>
+            <h1>Dressed for every celebration</h1>
+            <a href="shop.html?sub=semi-formal" class="btn btn-primary">Shop now</a>
+          </div>
+          <div class="mall-hero-visual">
+            <img src="assets/images/bestseller-3.jpg" alt="Festive and wedding footwear" class="mall-hero-photo" />
+          </div>
+        </div>
+
+        <div class="mall-hero-slide">
+          <div class="mall-hero-copy">
+            <span class="mall-hero-eyebrow">Ergonomic</span>
+            <h1>Support that moves with you</h1>
+            <a href="shop.html?sub=ergonomic" class="btn btn-primary">Shop now</a>
+          </div>
+          <div class="mall-hero-visual">
+            <img src="assets/images/bestseller-4.jpg" alt="Ergonomic cushioned footwear" class="mall-hero-photo" />
+          </div>
+        </div>
+
+        <div class="mall-hero-slide">
+          <div class="mall-hero-copy">
+            <span class="mall-hero-eyebrow">Unisex</span>
+            <h1>Balanced forms for everyone</h1>
+            <a href="shop.html?cat=unisex" class="btn btn-primary">Shop now</a>
+          </div>
+          <div class="mall-hero-visual">
+            <img src="assets/images/runner-3.jpg" alt="Unisex footwear silhouettes" class="mall-hero-photo" />
+          </div>
+        </div>
+
+        <div class="mall-hero-slide">
+          <div class="mall-hero-copy">
+            <span class="mall-hero-eyebrow">Accessories</span>
+            <h1>Belts, bags &amp; shoe care</h1>
+            <a href="shop.html?cat=accessories" class="btn btn-primary">Shop now</a>
+          </div>
+          <div class="mall-hero-visual">
+            <img src="assets/images/hero-gallery.jpg" alt="Leather belts, bags and shoe care accessories" class="mall-hero-photo" />
+          </div>
+        </div>
       </div>
 
-      <div class="mall-hero-dots" id="mallHeroDots" aria-label="Hero slides">
-        <button type="button" class="mall-hero-dot active" data-slide="0" aria-label="Slide 1"></button>
-        <button type="button" class="mall-hero-dot" data-slide="1" aria-label="Slide 2"></button>
-        <button type="button" class="mall-hero-dot" data-slide="2" aria-label="Slide 3"></button>
-      </div>
+      <button type="button" class="mall-hero-arrow mall-hero-prev" id="mallHeroPrev" aria-label="Previous slide">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button type="button" class="mall-hero-arrow mall-hero-next" id="mallHeroNext" aria-label="Next slide">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
+      <div class="mall-hero-dots" id="mallHeroDots" aria-label="Hero slides"></div>
     </section>
 
     <!-- 4. Round Category Shortcuts -->
@@ -117,7 +211,7 @@
             </div>
           </a>
           <a href="shop.html?cat=kids" class="mall-arch-card">
-            <div class="mall-arch-media"><img src="assets/images/runner-2.jpg" alt="Kids footwear storefront" loading="lazy" /></div>
+            <div class="mall-arch-media"><img src="assets/images/for-kids.jpg" alt="Kids footwear storefront" loading="lazy" /></div>
             <div class="mall-arch-body">
               <h3>Kids</h3>
               <span>Explore collection</span>
@@ -159,13 +253,17 @@
             <img src="assets/images/bestseller-1.jpg" alt="Casual footwear" loading="lazy" />
             <span class="mall-occ-label">Casual</span>
           </a>
-          <a href="shop.html?sub=semi-formal" class="mall-occ-card">
-            <img src="assets/images/bestseller-3.jpg" alt="Festive footwear" loading="lazy" />
-            <span class="mall-occ-label">Festive</span>
+          <a href="shop.html?sub=daily-use" class="mall-occ-card">
+            <img src="assets/images/bestseller-6.jpg" alt="Daily use footwear" loading="lazy" />
+            <span class="mall-occ-label">Daily Use</span>
           </a>
-          <a href="shop.html?sub=formal" class="mall-occ-card">
-            <img src="assets/images/bestseller-4.jpg" alt="Wedding footwear" loading="lazy" />
-            <span class="mall-occ-label">Wedding</span>
+          <a href="shop.html?sub=semi-formal" class="mall-occ-card">
+            <img src="assets/images/bestseller-3.jpg" alt="Festive and wedding footwear" loading="lazy" />
+            <span class="mall-occ-label">Festive &amp; Wedding</span>
+          </a>
+          <a href="shop.html?sub=sports" class="mall-occ-card">
+            <img src="assets/images/runner-1.jpg" alt="Athletic footwear" loading="lazy" />
+            <span class="mall-occ-label">Athletic</span>
           </a>
         </div>
       </div>
@@ -264,20 +362,132 @@
     (function () {
       const cfg = window.SHOP_CONFIG;
 
-      // Hero Slider (gentle, reduced-motion safe)
+      // Hero Slider (all categories, arrows, touch swipe & drag, reduced-motion safe)
+      const hero = document.getElementById('mallHero');
       const track = document.getElementById('mallHeroTrack');
-      const dots = document.querySelectorAll('#mallHeroDots .mall-hero-dot');
+      const dotsWrap = document.getElementById('mallHeroDots');
+      const prevBtn = document.getElementById('mallHeroPrev');
+      const nextBtn = document.getElementById('mallHeroNext');
+      const slideCount = track ? track.children.length : 0;
       let slide = 0;
+      let autoTimer = null;
       const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Build indicator dots to match slide count
+      let dots = [];
+      if (dotsWrap && slideCount > 0) {
+        dotsWrap.innerHTML = '';
+        for (let i = 0; i < slideCount; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mall-hero-dot' + (i === 0 ? ' active' : '');
+          btn.dataset.slide = String(i);
+          btn.setAttribute('aria-label', `Slide ${i + 1}`);
+          btn.addEventListener('click', () => {
+            goSlide(i);
+            restartAuto();
+          });
+          dotsWrap.appendChild(btn);
+        }
+        dots = Array.from(dotsWrap.querySelectorAll('.mall-hero-dot'));
+      }
+
       function goSlide(idx) {
-        slide = ((idx % 3) + 3) % 3;
+        if (!slideCount) return;
+        slide = ((idx % slideCount) + slideCount) % slideCount;
         if (track) track.style.transform = `translateX(-${slide * 100}%)`;
         dots.forEach((d, i) => d.classList.toggle('active', i === slide));
       }
-      dots.forEach((d) => d.addEventListener('click', () => goSlide(Number(d.dataset.slide))));
-      if (!prefersReduced) {
-        setInterval(() => goSlide(slide + 1), 5500);
+
+      function restartAuto() {
+        if (prefersReduced || slideCount <= 1) return;
+        clearInterval(autoTimer);
+        autoTimer = setInterval(() => goSlide(slide + 1), 5500);
       }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          goSlide(slide - 1);
+          restartAuto();
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          goSlide(slide + 1);
+          restartAuto();
+        });
+      }
+
+      // Touch swipe & mouse drag support (mobile + desktop)
+      if (hero && track && slideCount > 1) {
+        let startX = 0;
+        let startY = 0;
+        let deltaX = 0;
+        let isDragging = false;
+        let isHorizontal = null;
+
+        function onStart(clientX, clientY) {
+          startX = clientX;
+          startY = clientY;
+          deltaX = 0;
+          isDragging = true;
+          isHorizontal = null;
+          track.classList.add('is-dragging');
+          clearInterval(autoTimer);
+        }
+
+        function onMove(clientX, clientY, e) {
+          if (!isDragging) return;
+          const dx = clientX - startX;
+          const dy = clientY - startY;
+          if (isHorizontal === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+            isHorizontal = Math.abs(dx) >= Math.abs(dy);
+          }
+          if (isHorizontal) {
+            if (e && e.cancelable) e.preventDefault();
+            deltaX = dx;
+            const width = hero.clientWidth || 1;
+            const pct = -(slide * 100) + (deltaX / width) * 100;
+            track.style.transform = `translateX(${pct}%)`;
+          }
+        }
+
+        function onEnd() {
+          if (!isDragging) return;
+          isDragging = false;
+          track.classList.remove('is-dragging');
+          const threshold = Math.min(80, (hero.clientWidth || 320) * 0.16);
+          if (isHorizontal && Math.abs(deltaX) > threshold) {
+            goSlide(deltaX < 0 ? slide + 1 : slide - 1);
+          } else {
+            goSlide(slide);
+          }
+          deltaX = 0;
+          isHorizontal = null;
+          restartAuto();
+        }
+
+        hero.addEventListener('touchstart', (e) => {
+          if (e.target.closest('button, a')) return;
+          const t = e.touches[0];
+          onStart(t.clientX, t.clientY);
+        }, { passive: true });
+        hero.addEventListener('touchmove', (e) => {
+          const t = e.touches[0];
+          onMove(t.clientX, t.clientY, e);
+        }, { passive: false });
+        hero.addEventListener('touchend', onEnd);
+        hero.addEventListener('touchcancel', onEnd);
+
+        hero.addEventListener('mousedown', (e) => {
+          if (e.target.closest('button, a')) return;
+          onStart(e.clientX, e.clientY);
+        });
+        window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY, e));
+        window.addEventListener('mouseup', onEnd);
+      }
+
+      restartAuto();
 
       // Best Sellers Carousel
       const bs = document.getElementById('mallBestSellers');

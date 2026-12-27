@@ -30,7 +30,7 @@ const CATEGORY_CONFIG = {
     eyebrow: 'JUNIOR PLAY & MOTION',
     headline: 'Bright, Bouncy & Built for Play',
     subtitle: 'Vibrant colourways, cushioned ergonomic soles, and easy-on everyday kicks for growing feet.',
-    heroImage: 'assets/images/runner-2.jpg',
+    heroImage: 'assets/images/for-kids.jpg',
     themeClass: 'theme-kids',
     hasSubcategories: true,
   },

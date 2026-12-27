@@ -76,11 +76,11 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  height: 78px;
+  height: 84px;
 }
 
 .ss-logo { display: inline-flex; align-items: center; flex-shrink: 0; }
-.ss-logo img { height: 52px; width: auto; object-fit: contain; }
+.ss-logo img { height: 50px; width: auto; object-fit: contain; mix-blend-mode: multiply; }
 
 .ss-header-nav {
   list-style: none;
@@ -227,8 +227,12 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   background: radial-gradient(60% 70% at 68% 48%, rgba(255, 255, 255, 0.9), transparent 72%), var(--beige);
   border-bottom: 1px solid var(--border);
   overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
-.mall-hero-track { display: flex; transition: transform 560ms var(--ease); }
+.mall-hero-track { display: flex; transition: transform 560ms var(--ease); will-change: transform; }
+.mall-hero-track.is-dragging { transition: none; }
 .mall-hero-slide {
   min-width: 100%;
   display: grid;
@@ -237,7 +241,16 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   gap: 32px;
   padding: 56px 0 48px;
 }
-.mall-hero-copy { padding-left: 4vw; max-width: 540px; }
+.mall-hero-copy { padding-left: 5vw; max-width: 540px; }
+.mall-hero-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tan-dark);
+  margin-bottom: 10px;
+}
 .mall-hero-copy h1 { font-family: var(--font-serif); font-size: clamp(38px, 4.8vw, 64px); font-weight: 600; line-height: 1.06; margin-bottom: 20px; }
 .mall-hero-visual {
   position: relative;
@@ -245,7 +258,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding-right: 4vw;
+  padding-right: 5vw;
 }
 .mall-hero-visual img {
   width: min(560px, 92%);
@@ -253,6 +266,17 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   object-fit: contain;
   position: relative;
   z-index: 2;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.mall-hero-visual img.mall-hero-photo {
+  width: min(460px, 88%);
+  aspect-ratio: 4 / 3;
+  max-height: 350px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 42px rgba(30, 28, 26, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.7);
 }
 .mall-floor-reflection {
   width: min(440px, 76%);
@@ -261,11 +285,36 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(30, 28, 26, 0.16), transparent);
 }
+.mall-hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(30, 28, 26, 0.08);
+  transition: background-color 180ms var(--ease), transform 180ms var(--ease), border-color 180ms var(--ease);
+}
+.mall-hero-arrow:hover {
+  background: #ffffff;
+  border-color: var(--tan);
+  transform: translateY(-50%) scale(1.05);
+}
+.mall-hero-prev { left: 16px; }
+.mall-hero-next { right: 16px; }
 .mall-hero-dots {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 8px;
-  padding-bottom: 20px;
+  padding: 0 20px 20px;
 }
 .mall-hero-dot {
   width: 8px;
@@ -347,8 +396,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 /* 7. Shop by Occasion */
 .mall-occasions {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
 }
 .mall-occ-card {
   position: relative;
@@ -363,11 +412,12 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .mall-occ-label {
   position: absolute;
   inset: auto 0 0 0;
-  padding: 20px 18px;
-  background: linear-gradient(transparent, rgba(30, 28, 26, 0.72));
+  padding: 20px 16px;
+  background: linear-gradient(transparent, rgba(30, 28, 26, 0.76));
   color: #fff;
   font-family: var(--font-serif);
-  font-size: 26px;
+  font-size: 24px;
+  line-height: 1.15;
   font-weight: 600;
 }
 
@@ -576,6 +626,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 @media (max-width: 1024px) {
   .ss-product-grid, .ss-new-grid { grid-template-columns: repeat(3, 1fr); }
   .mall-rounds { grid-template-columns: repeat(3, 1fr); }
+  .mall-occasions { grid-template-columns: repeat(3, 1fr); }
   .mall-brands { grid-template-columns: repeat(4, 1fr); }
   .ss-footer-grid { grid-template-columns: repeat(2, 1fr); }
   .ss-shop-layout, .ss-two-col, .mall-visit-grid, .ss-reviews-grid { grid-template-columns: 1fr; }
@@ -584,13 +635,20 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 
 @media (max-width: 720px) {
+  .ss-header-inner { height: 74px; }
+  .ss-logo img { height: 42px; }
   .ss-header-nav { display: none; }
   .ss-mobile-btn { display: inline-flex; }
-  .mall-hero-slide { grid-template-columns: 1fr; padding: 32px 0; text-align: center; }
-  .mall-hero-copy { padding: 0 20px; margin-inline: auto; }
-  .mall-hero-visual { padding: 0 20px; }
+  .mall-hero-slide { grid-template-columns: 1fr; padding: 28px 0 24px; gap: 20px; text-align: center; }
+  .mall-hero-copy { padding: 0 44px; margin-inline: auto; }
+  .mall-hero-visual { padding: 0 24px; }
+  .mall-hero-visual img.mall-hero-photo { width: min(340px, 92%); max-height: 250px; }
+  .mall-hero-arrow { width: 34px; height: 34px; }
+  .mall-hero-prev { left: 8px; }
+  .mall-hero-next { right: 8px; }
   .mall-storefronts { grid-template-columns: 1fr; gap: 20px; }
-  .mall-occasions { grid-template-columns: repeat(2, 1fr); }
+  .mall-occasions { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .mall-occ-card:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 2 / 1.1; }
   .ss-product-grid, .ss-new-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .mall-brands { grid-template-columns: repeat(2, 1fr); }
   .mall-trust { grid-template-columns: 1fr; }
