@@ -1,16 +1,361 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ELITE SHOE GALLERY | T. Nagar, Chennai — Footwear Store</title>
-    <meta name="description" content="ELITE SHOE GALLERY in T. Nagar, Chennai. Sneakers, formals, sandals, and kids footwear with interactive fit check and local delivery." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  </head>
-  <body class="bg-chalk text-ink antialiased selection:bg-signal selection:text-ink">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELITE SHOE GALLERY — Luxury Footwear, Leather Goods & Athletic Performance</title>
+  <meta name="description" content="ELITE SHOE GALLERY curates handcrafted footwear for Men, Women, Kids, and Unisex, alongside Italian leather Belts, Bags, Supplementary care, and Sports Mode On athletic shoes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ========== OPENING HERO WITH OVERLAID NAVIGATION ========== -->
+  <header class="hero-wrapper" id="top">
+    <nav class="navbar" id="navbar" aria-label="Primary Navigation">
+      <div class="nav-inner">
+        <a href="#top" class="brand-logo" id="brandLogo">
+          <span class="brand-mark">ESG</span>
+          <span class="brand-text">ELITE SHOE GALLERY</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><button class="nav-link" data-category="men" id="nav-men">Men</button></li>
+          <li><button class="nav-link" data-category="women" id="nav-women">Women</button></li>
+          <li><button class="nav-link" data-category="kids" id="nav-kids">Kids</button></li>
+          <li><button class="nav-link" data-category="unisex" id="nav-unisex">Unisex</button></li>
+          <li><button class="nav-link" data-category="belts" id="nav-belts">Belts</button></li>
+          <li><button class="nav-link" data-category="bags" id="nav-bags">Bags</button></li>
+          <li><button class="nav-link" data-category="supplementary" id="nav-supplementary">Supplementary</button></li>
+          <li><a href="#store-locations" class="nav-link" id="nav-locations">Store Locations</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="searchToggleBtn" aria-label="Search catalog">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+          <button class="icon-btn bag-btn" id="bagToggleBtn" aria-label="Open shopping bag">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="bag-count" id="bagCount">0</span>
+          </button>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer Menu -->
+      <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+        <ul class="mobile-nav-list">
+          <li><button class="mobile-nav-link" data-category="men">Men</button></li>
+          <li><button class="mobile-nav-link" data-category="women">Women</button></li>
+          <li><button class="mobile-nav-link" data-category="kids">Kids</button></li>
+          <li><button class="mobile-nav-link" data-category="unisex">Unisex</button></li>
+          <li><button class="mobile-nav-link" data-category="belts">Belts</button></li>
+          <li><button class="mobile-nav-link" data-category="bags">Bags</button></li>
+          <li><button class="mobile-nav-link" data-category="supplementary">Supplementary</button></li>
+          <li><a href="#store-locations" class="mobile-nav-link" id="mobileLocationsLink">Store Locations</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Image & Editorial Copy -->
+    <div class="hero-media">
+      <img
+        src="assets/images/hero-gallery.jpg"
+        alt="ELITE SHOE GALLERY flagship interior with handcrafted leather shoes on travertine pedestals"
+        class="hero-img"
+      />
+      <div class="hero-scrim"></div>
+    </div>
+
+    <div class="hero-content container">
+      <p class="hero-kicker">AUTUMN / WINTER GALLERY EDITION</p>
+      <h1 class="hero-title">Curated Footwear,<br />Crafted for Every Stride.</h1>
+      <p class="hero-subtitle">
+        Architectural silhouettes, Italian full-grain leathers, and high-velocity athletic engineering — housed under one roof.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#best-sellers" class="btn btn-primary" id="heroShopBtn">Explore Best Sellers</a>
+        <a href="#sports-mode" class="btn btn-outline-light" id="heroSportsBtn">Sports Mode On</a>
+      </div>
+    </div>
+
+    <a href="#best-sellers" class="scroll-cue" aria-label="Scroll to Best Sellers">
+      <span>SCROLL</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </a>
+  </header>
+
+  <main>
+    <!-- ========== 1. BEST SELLING PRODUCTS (HORIZONTAL SLIDER) ========== -->
+    <section class="section best-sellers-section" id="best-sellers" aria-labelledby="bestSellersHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">MOST COVETED</span>
+            <h2 class="section-title" id="bestSellersHeading">Best Selling Products</h2>
+          </div>
+          <div class="slider-controls">
+            <span class="slider-counter" id="bestSellerCounter">01 / 06</span>
+            <button class="slider-arrow" id="bestSellerPrev" aria-label="Previous best sellers">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button class="slider-arrow" id="bestSellerNext" aria-label="Next best sellers">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-viewport">
+        <div class="horizontal-slider" id="bestSellerTrack" tabindex="0" role="region" aria-label="Best selling products carousel">
+          <!-- Populated dynamically by app.js for clean data-driven interaction -->
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="slider-progress-track" aria-hidden="true">
+          <div class="slider-progress-fill" id="bestSellerProgress"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 2. PICTURED RECTANGLE: FOR HIM / FOR HER ========== -->
+    <section class="section split-gender-section" id="for-him-her" aria-label="For Him and For Her Collections">
+      <div class="container">
+        <div class="split-rectangle">
+          <!-- Left Side: FOR HIM -->
+          <div class="split-panel split-him" role="button" tabindex="0" data-category="men" id="splitForHim">
+            <img
+              src="assets/images/for-him.jpg"
+              alt="For Him — tailored charcoal trousers paired with cognac leather minimalist sneakers"
+              class="split-img"
+              loading="lazy"
+            />
+            <div class="split-overlay"></div>
+            <div class="split-caption">
+              <span class="split-tag">MENSWEAR EDIT</span>
+              <h2 class="split-heading">For Him</h2>
+              <p class="split-desc">Hand-burnished boots, suede loafers &amp; court icons.</p>
+              <span class="split-cta">
+                Shop Men's Collection
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Side: FOR HER -->
+          <div class="split-panel split-her" role="button" tabindex="0" data-category="women" id="splitForHer">
+            <img
+              src="assets/images/for-her.jpg"
+              alt="For Her — ivory linen trousers with sculptural cream leather mules and trainers"
+              class="split-img"
+              loading="lazy"
+            />
+            <div class="split-overlay"></div>
+            <div class="split-caption">
+              <span class="split-tag">WOMENSWEAR EDIT</span>
+              <h2 class="split-heading">For Her</h2>
+              <p class="split-desc">Sculptural heels, supple mules &amp; refined runners.</p>
+              <span class="split-cta">
+                Shop Women's Collection
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 3. SPORTS MODE ON (FAST MOVING ATHLETICS SHOES) ========== -->
+    <section class="section sports-mode-section" id="sports-mode" aria-labelledby="sportsModeHeading">
+      <div class="container">
+        <div class="section-header sports-header">
+          <div>
+            <div class="sports-status-row">
+              <span class="pulse-indicator" aria-hidden="true"></span>
+              <span class="sports-eyebrow">HIGH VELOCITY &bull; FAST MOVING</span>
+            </div>
+            <h2 class="sports-title" id="sportsModeHeading">SPORTS MODE ON</h2>
+            <p class="sports-subtitle">
+              Our fastest-moving athletic silhouettes — engineered for marathon pace, trail grip, and explosive court agility.
+            </p>
+          </div>
+          <div class="slider-controls sports-controls">
+            <button class="slider-arrow dark-arrow" id="sportsPrev" aria-label="Previous athletic shoes">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button class="slider-arrow dark-arrow" id="sportsNext" aria-label="Next athletic shoes">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-viewport">
+        <div class="horizontal-slider sports-slider" id="sportsTrack" tabindex="0" role="region" aria-label="Sports Mode On athletic shoes carousel">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 4. STORE LOCATIONS ========== -->
+    <section class="section locations-section" id="store-locations" aria-labelledby="locationsHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">VISIT OUR GALLERIES</span>
+            <h2 class="section-title" id="locationsHeading">Store Locations</h2>
+          </div>
+          <p class="locations-note">Complimentary bespoke fitting &amp; leather conditioning at every flagship.</p>
+        </div>
+
+        <div class="locations-grid">
+          <article class="location-card">
+            <div class="location-city">NEW YORK &bull; SOHO</div>
+            <h3 class="location-name">142 Mercer Street Gallery</h3>
+            <p class="location-address">142 Mercer St, New York, NY 10012</p>
+            <p class="location-hours">Mon–Sat 10:00–20:00 &middot; Sun 11:00–18:00</p>
+            <button class="location-btn" data-store="New York SoHo — 142 Mercer St">Book Private Fitting</button>
+          </article>
+
+          <article class="location-card">
+            <div class="location-city">LONDON &bull; MAYFAIR</div>
+            <h3 class="location-name">28 Mount Street Salon</h3>
+            <p class="location-address">28 Mount St, Mayfair, London W1K 2TH</p>
+            <p class="location-hours">Mon–Sat 10:00–19:30 &middot; Sun 12:00–17:30</p>
+            <button class="location-btn" data-store="London Mayfair — 28 Mount St">Book Private Fitting</button>
+          </article>
+
+          <article class="location-card">
+            <div class="location-city">MUMBAI &bull; KALA GHODA</div>
+            <h3 class="location-name">Heritage Arch Flagship</h3>
+            <p class="location-address">19 Rope Walk Lane, Fort, Mumbai 400001</p>
+            <p class="location-hours">Daily 10:30–21:00</p>
+            <button class="location-btn" data-store="Mumbai Kala Ghoda — 19 Rope Walk Lane">Book Private Fitting</button>
+          </article>
+
+          <article class="location-card">
+            <div class="location-city">MILAN &bull; BRERA</div>
+            <h3 class="location-name">Via Solferino Atelier</h3>
+            <p class="location-address">Via Solferino 18, 20121 Milano MI</p>
+            <p class="location-hours">Tue–Sun 10:30–19:30</p>
+            <button class="location-btn" data-store="Milan Brera — Via Solferino 18">Book Private Fitting</button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-logo footer-logo">
+          <span class="brand-mark">ESG</span>
+          <span class="brand-text">ELITE SHOE GALLERY</span>
+        </div>
+        <p class="footer-tagline">
+          Curated footwear, architectural leather goods, and high-performance athletic silhouettes.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><button class="footer-link" data-category="men">Men</button></li>
+          <li><button class="footer-link" data-category="women">Women</button></li>
+          <li><button class="footer-link" data-category="kids">Kids</button></li>
+          <li><button class="footer-link" data-category="unisex">Unisex</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Accessories &amp; Care</h4>
+        <ul>
+          <li><button class="footer-link" data-category="belts">Belts</button></li>
+          <li><button class="footer-link" data-category="bags">Bags</button></li>
+          <li><button class="footer-link" data-category="supplementary">Supplementary</button></li>
+          <li><a href="#sports-mode" class="footer-link">Sports Mode On</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Client Services</h4>
+        <ul>
+          <li><a href="#store-locations" class="footer-link">Store Locations</a></li>
+          <li><a href="#best-sellers" class="footer-link">Best Sellers</a></li>
+          <li><a href="#for-him-her" class="footer-link">For Him &amp; For Her</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 ELITE SHOE GALLERY. All rights reserved.</span>
+      <span>Crafted with precision.</span>
+    </div>
+  </footer>
+
+  <!-- ========== CATEGORY / SEARCH MODAL ========== -->
+  <div class="modal-backdrop" id="collectionModal" aria-hidden="true">
+    <div class="collection-modal" role="dialog" aria-modal="true" aria-labelledby="modalCategoryTitle">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow" id="modalCategoryEyebrow">CURATED COLLECTION</span>
+          <h3 class="modal-title" id="modalCategoryTitle">Collection</h3>
+        </div>
+        <div class="modal-header-right">
+          <input
+            type="search"
+            id="modalSearchInput"
+            class="modal-search-input"
+            placeholder="Search shoes, belts, bags..."
+            aria-label="Search products"
+          />
+          <button class="close-btn" id="closeCollectionModal" aria-label="Close collection">&times;</button>
+        </div>
+      </div>
+
+      <div class="modal-filter-pills" id="modalFilterPills">
+        <button class="filter-pill" data-category="all">All</button>
+        <button class="filter-pill" data-category="men">Men</button>
+        <button class="filter-pill" data-category="women">Women</button>
+        <button class="filter-pill" data-category="kids">Kids</button>
+        <button class="filter-pill" data-category="unisex">Unisex</button>
+        <button class="filter-pill" data-category="belts">Belts</button>
+        <button class="filter-pill" data-category="bags">Bags</button>
+        <button class="filter-pill" data-category="supplementary">Supplementary</button>
+      </div>
+
+      <div class="modal-product-grid" id="modalProductGrid"></div>
+    </div>
+  </div>
+
+  <!-- ========== SHOPPING BAG SLIDE-OVER DRAWER ========== -->
+  <div class="bag-backdrop" id="bagDrawerBackdrop" aria-hidden="true">
+    <aside class="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="bagDrawerTitle">
+      <div class="bag-header">
+        <h3 id="bagDrawerTitle">Your Gallery Bag</h3>
+        <button class="close-btn" id="closeBagBtn" aria-label="Close bag">&times;</button>
+      </div>
+      <div class="bag-items" id="bagItemsContainer"></div>
+      <div class="bag-footer">
+        <div class="bag-subtotal-row">
+          <span>Subtotal</span>
+          <strong id="bagSubtotal">$0.00</strong>
+        </div>
+        <p class="bag-shipping-note">Complimentary express shipping &amp; dust bags included.</p>
+        <button class="btn btn-primary full-width" id="checkoutBtn">Proceed to Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ========== TOAST NOTIFICATION ========== -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
 </html>
