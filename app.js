@@ -1,5 +1,5 @@
 /* ============================================================
-   ELITE SHOE GALLERY — Interactive Storefront Logic
+   ELITE SHOE GALLERY - Interactive Storefront & Motion Engine
    ============================================================ */
 
 const PRODUCTS = [
@@ -9,7 +9,7 @@ const PRODUCTS = [
     name: 'Milano Court Low',
     category: 'unisex',
     categoryLabel: 'Unisex Sneakers',
-    price: 295,
+    price: 288,
     badge: 'Best Seller',
     bestSeller: true,
     image: 'assets/images/bestseller-1.jpg',
@@ -18,28 +18,30 @@ const PRODUCTS = [
     id: 'bs-2',
     name: 'Brera Chelsea Boot',
     category: 'men',
-    categoryLabel: 'Men • Leather Boots',
-    price: 420,
+    categoryLabel: 'Men Leather Boots',
+    price: 415,
     badge: 'Best Seller',
     bestSeller: true,
+    officeWear: true,
     image: 'assets/images/bestseller-2.jpg',
   },
   {
     id: 'bs-3',
     name: 'Siena Suede Loafer',
     category: 'men',
-    categoryLabel: 'Men • Loafers',
-    price: 340,
+    categoryLabel: 'Men Suede Loafers',
+    price: 336,
     badge: 'Top Rated',
     bestSeller: true,
+    officeWear: true,
     image: 'assets/images/bestseller-3.jpg',
   },
   {
     id: 'bs-4',
     name: 'Verona Sculpt Runner',
     category: 'unisex',
-    categoryLabel: 'Unisex • Lifestyle',
-    price: 315,
+    categoryLabel: 'Unisex Lifestyle',
+    price: 312,
     badge: 'Best Seller',
     bestSeller: true,
     image: 'assets/images/bestseller-4.jpg',
@@ -48,63 +50,64 @@ const PRODUCTS = [
     id: 'bs-5',
     name: 'Amalfi Block Mule',
     category: 'women',
-    categoryLabel: 'Women • Heels & Mules',
-    price: 360,
+    categoryLabel: 'Women Heels and Mules',
+    price: 358,
     badge: 'Editor Pick',
     bestSeller: true,
+    officeWear: true,
     image: 'assets/images/bestseller-5.jpg',
   },
   {
     id: 'bs-6',
     name: 'Torino Cognac Low',
     category: 'men',
-    categoryLabel: 'Men • Sneakers',
-    price: 285,
+    categoryLabel: 'Men Sneakers',
+    price: 276,
     badge: 'Best Seller',
     bestSeller: true,
     image: 'assets/images/bestseller-6.jpg',
   },
 
-  // Sports Mode On (Fast-Moving Athletic Shoes)
+  // Sports Mode On (Fast Moving Athletic Shoes)
   {
     id: 'sp-1',
     name: 'Apex Carbon Marathon',
     category: 'unisex',
-    categoryLabel: 'Road Racing • 188g • 8mm Drop',
-    price: 265,
-    badge: 'FAST MOVING',
+    categoryLabel: 'Road Racing / 188g',
+    price: 264,
+    badge: 'Fast Moving',
     sportsMode: true,
-    image: 'assets/images/sports-1.jpg',
+    image: 'assets/images/runner-1.jpg',
   },
   {
     id: 'sp-2',
-    name: 'AeroKnit Velocity 2.0',
+    name: 'AeroKnit Velocity',
     category: 'women',
-    categoryLabel: 'Speed Training • 210g • Knit',
-    price: 215,
-    badge: 'HIGH DEMAND',
+    categoryLabel: 'Speed Training / 210g',
+    price: 214,
+    badge: 'High Demand',
     sportsMode: true,
-    image: 'assets/images/sports-2.jpg',
+    image: 'assets/images/runner-2.jpg',
   },
   {
     id: 'sp-3',
-    name: 'TerraGrip Ridge GTX',
+    name: 'TerraGrip Ridge',
     category: 'men',
-    categoryLabel: 'All-Terrain Trail • Vibram Lug',
-    price: 240,
-    badge: 'FAST MOVING',
+    categoryLabel: 'Trail Running / Lug Sole',
+    price: 238,
+    badge: 'Fast Moving',
     sportsMode: true,
-    image: 'assets/images/sports-3.jpg',
+    image: 'assets/images/runner-3.jpg',
   },
   {
     id: 'sp-4',
     name: 'Pulse Court Agility',
     category: 'unisex',
-    categoryLabel: 'Indoor Court • Lateral Lock',
-    price: 195,
-    badge: 'LOW STOCK',
+    categoryLabel: 'Indoor Court / Lateral Lock',
+    price: 196,
+    badge: 'Low Stock',
     sportsMode: true,
-    image: 'assets/images/sports-4.jpg',
+    image: 'assets/images/runner-4.jpg',
   },
 
   // Additional Categories (Kids, Belts, Bags, Supplementary)
@@ -112,8 +115,8 @@ const PRODUCTS = [
     id: 'kd-1',
     name: 'Junior Court Classic',
     category: 'kids',
-    categoryLabel: 'Kids • Ages 4–12',
-    price: 125,
+    categoryLabel: 'Kids Ages 4 to 12',
+    price: 124,
     badge: 'New Arrival',
     image: 'assets/images/bestseller-1.jpg',
   },
@@ -121,51 +124,50 @@ const PRODUCTS = [
     id: 'kd-2',
     name: 'Junior Velocity Runner',
     category: 'kids',
-    categoryLabel: 'Kids • Athletic',
-    price: 110,
+    categoryLabel: 'Kids Athletic',
+    price: 108,
     badge: 'Fast Moving',
-    image: 'assets/images/sports-2.jpg',
+    image: 'assets/images/runner-2.jpg',
   },
   {
     id: 'bl-1',
-    name: 'Full-Grain Espresso Belt',
+    name: 'Tuscan Calfskin Belt',
     category: 'belts',
-    categoryLabel: 'Belts • Italian Calfskin',
-    price: 145,
+    categoryLabel: 'Belts Italian Leather',
+    price: 142,
     badge: 'Signature',
     image: 'assets/images/bestseller-2.jpg',
   },
   {
     id: 'bg-1',
-    name: 'Atelier Weekender Holdall',
+    name: 'Atelier Weekender Bag',
     category: 'bags',
-    categoryLabel: 'Bags • Travel & Gym',
-    price: 540,
+    categoryLabel: 'Bags Travel and Carry',
+    price: 536,
     badge: 'Limited',
     image: 'assets/images/hero-gallery.jpg',
   },
   {
     id: 'sup-1',
-    name: 'Cedar Shoe Trees & Care Kit',
+    name: 'Cedar Shoe Trees Kit',
     category: 'supplementary',
-    categoryLabel: 'Supplementary • Shoe Care',
-    price: 75,
+    categoryLabel: 'Supplementary Shoe Care',
+    price: 74,
     badge: 'Essential',
     image: 'assets/images/bestseller-3.jpg',
   },
 ];
 
-// State
 const bag = [];
 
-// DOM Elements
-const navbar = document.getElementById('navbar');
+// DOM References
 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
 const mobileDrawer = document.getElementById('mobileDrawer');
 const bestSellerTrack = document.getElementById('bestSellerTrack');
 const bestSellerProgress = document.getElementById('bestSellerProgress');
 const bestSellerCounter = document.getElementById('bestSellerCounter');
 const sportsTrack = document.getElementById('sportsTrack');
+const officeGrid = document.getElementById('officeGrid');
 
 const collectionModal = document.getElementById('collectionModal');
 const modalCategoryTitle = document.getElementById('modalCategoryTitle');
@@ -180,9 +182,15 @@ const bagItemsContainer = document.getElementById('bagItemsContainer');
 const bagCountEl = document.getElementById('bagCount');
 const bagSubtotalEl = document.getElementById('bagSubtotal');
 const checkoutBtn = document.getElementById('checkoutBtn');
-const toastEl = document.getElementById('toast');
 
+const legalModal = document.getElementById('legalModal');
+const legalModalTitle = document.getElementById('legalModalTitle');
+const legalModalBody = document.getElementById('legalModalBody');
+const closeLegalModalBtn = document.getElementById('closeLegalModal');
+
+const toastEl = document.getElementById('toast');
 let toastTimer = null;
+
 function showToast(message) {
   toastEl.textContent = message;
   toastEl.classList.add('show');
@@ -191,80 +199,66 @@ function showToast(message) {
 }
 
 // ============================================================
-// NAVBAR SCROLL & MOBILE MENU
+// MOBILE MENU WITH STAGGERED ENTRANCE (Capped at 400ms)
 // ============================================================
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 40) {
-    navbar.classList.add('scrolled');
-  } else {
-    navbar.classList.remove('scrolled');
-  }
-});
-
-mobileMenuBtn.addEventListener('click', () => {
-  const isOpen = mobileDrawer.classList.toggle('open');
+function toggleMobileDrawer(forceClose = false) {
+  const isOpen = forceClose ? false : !mobileDrawer.classList.contains('open');
+  mobileDrawer.classList.toggle('open', isOpen);
+  mobileMenuBtn.classList.toggle('open', isOpen);
   mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
   mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
-});
+
+  const links = mobileDrawer.querySelectorAll('.mobile-nav-link');
+  links.forEach((link, idx) => {
+    const delay = Math.min(idx * 50, 350);
+    link.style.transitionDelay = isOpen ? `${delay}ms` : '0ms';
+  });
+}
+
+mobileMenuBtn.addEventListener('click', () => toggleMobileDrawer());
 
 // ============================================================
-// RENDER HORIZONTAL SLIDERS
+// PRODUCT CARD BUILDERS
 // ============================================================
-function createStandardCard(product) {
+function createProductCard(product, index = 0) {
   const card = document.createElement('article');
   card.className = 'product-card';
+  card.style.transitionDelay = `${Math.min(index * 60, 360)}ms`;
   card.innerHTML = `
     <div class="product-img-wrap">
       <img src="${product.image}" alt="${product.name}" loading="lazy" />
-      ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
+      ${product.badge ? `<span class="product-badge caption-3">${product.badge}</span>` : ''}
     </div>
     <div class="product-body">
-      <span class="product-category">${product.categoryLabel}</span>
-      <h3 class="product-name">${product.name}</h3>
+      <span class="product-category caption-4">${product.categoryLabel}</span>
+      <h3 class="product-name title-1">${product.name}</h3>
       <div class="product-meta-row">
-        <span class="product-price">$${product.price}</span>
-        <button class="add-bag-btn" data-add-id="${product.id}">Add to Bag</button>
+        <span class="body-1">$${product.price}</span>
+        <button class="btn-primary button-xsm" data-add-id="${product.id}">Add to Bag</button>
       </div>
     </div>
   `;
   return card;
 }
 
-function createSportsCard(product) {
-  const card = document.createElement('article');
-  card.className = 'sports-card';
-  card.innerHTML = `
-    <div class="sports-img-wrap">
-      <img src="${product.image}" alt="${product.name}" loading="lazy" />
-      <span class="sports-badge">${product.badge}</span>
-    </div>
-    <div class="sports-body">
-      <span class="sports-spec">${product.categoryLabel}</span>
-      <h3 class="sports-name">${product.name}</h3>
-      <div class="product-meta-row">
-        <span class="product-price">$${product.price}</span>
-        <button class="sports-add-btn" data-add-id="${product.id}">Quick Add</button>
-      </div>
-    </div>
-  `;
-  return card;
-}
-
-function renderHomeSliders() {
+function renderCatalogSections() {
   const bestSellers = PRODUCTS.filter((p) => p.bestSeller);
-  bestSellers.forEach((p) => bestSellerTrack.appendChild(createStandardCard(p)));
+  bestSellers.forEach((p, idx) => bestSellerTrack.appendChild(createProductCard(p, idx)));
 
   const sportsShoes = PRODUCTS.filter((p) => p.sportsMode);
-  sportsShoes.forEach((p) => sportsTrack.appendChild(createSportsCard(p)));
+  sportsShoes.forEach((p, idx) => sportsTrack.appendChild(createProductCard(p, idx)));
+
+  const officeShoes = PRODUCTS.filter((p) => p.officeWear);
+  officeShoes.forEach((p, idx) => officeGrid.appendChild(createProductCard(p, idx)));
 }
 
 // ============================================================
-// SLIDER NAVIGATION (ARROWS + DRAG TO SCROLL + PROGRESS)
+// HORIZONTAL SLIDERS (ARROWS + DRAG TO SCROLL + PROGRESS)
 // ============================================================
 function setupHorizontalSlider(trackEl, prevBtnId, nextBtnId, onScrollUpdate) {
   const prevBtn = document.getElementById(prevBtnId);
   const nextBtn = document.getElementById(nextBtnId);
-  const stepAmount = 325;
+  const stepAmount = 320;
 
   prevBtn.addEventListener('click', () => {
     trackEl.scrollBy({ left: -stepAmount, behavior: 'smooth' });
@@ -274,7 +268,6 @@ function setupHorizontalSlider(trackEl, prevBtnId, nextBtnId, onScrollUpdate) {
     trackEl.scrollBy({ left: stepAmount, behavior: 'smooth' });
   });
 
-  // Mouse drag-to-scroll
   let isDown = false;
   let startX = 0;
   let scrollStart = 0;
@@ -296,12 +289,19 @@ function setupHorizontalSlider(trackEl, prevBtnId, nextBtnId, onScrollUpdate) {
     if (!isDown) return;
     e.preventDefault();
     const x = e.pageX - trackEl.offsetLeft;
-    const walk = (x - startX) * 1.4;
-    trackEl.scrollLeft = scrollStart - walk;
+    trackEl.scrollLeft = scrollStart - (x - startX) * 1.3;
   });
 
   if (onScrollUpdate) {
-    trackEl.addEventListener('scroll', onScrollUpdate, { passive: true });
+    let rafPending = false;
+    trackEl.addEventListener('scroll', () => {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        onScrollUpdate();
+        rafPending = false;
+      });
+    }, { passive: true });
     onScrollUpdate();
   }
 }
@@ -309,12 +309,12 @@ function setupHorizontalSlider(trackEl, prevBtnId, nextBtnId, onScrollUpdate) {
 function updateBestSellerProgress() {
   const maxScroll = bestSellerTrack.scrollWidth - bestSellerTrack.clientWidth;
   if (maxScroll <= 0) {
-    bestSellerProgress.style.width = '100%';
+    bestSellerProgress.style.transform = 'scaleX(1)';
     return;
   }
   const ratio = Math.min(1, Math.max(0, bestSellerTrack.scrollLeft / maxScroll));
-  const widthPct = 25 + ratio * 75;
-  bestSellerProgress.style.width = `${widthPct}%`;
+  const scaleX = 0.28 + ratio * 0.72;
+  bestSellerProgress.style.transform = `scaleX(${scaleX})`;
 
   const total = PRODUCTS.filter((p) => p.bestSeller).length;
   const activeIdx = Math.min(total, Math.max(1, Math.round(ratio * (total - 1)) + 1));
@@ -322,17 +322,97 @@ function updateBestSellerProgress() {
 }
 
 // ============================================================
-// COLLECTION MODAL (NAVBAR CATEGORIES & FOR HIM / FOR HER)
+// INTERSECTION OBSERVER SCROLL REVEALS & WORD TAGLINE REVEAL
+// ============================================================
+function setupScrollReveals() {
+  const sectionObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('revealed');
+        entry.target.querySelectorAll('.product-card').forEach((card) => {
+          card.classList.add('card-visible');
+        });
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  document.querySelectorAll('.reveal-section').forEach((section) => {
+    sectionObserver.observe(section);
+  });
+}
+
+function setupTaglineWordReveal() {
+  const container = document.getElementById('taglineRevealText');
+  if (!container) return;
+
+  const words = container.textContent.trim().split(/\s+/);
+  container.innerHTML = '';
+  const wordSpans = words.map((word) => {
+    const span = document.createElement('span');
+    span.className = 'reveal-word';
+    span.textContent = word;
+    container.appendChild(span);
+    return span;
+  });
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    wordSpans.forEach((s) => s.classList.add('active'));
+    return;
+  }
+
+  let ticking = false;
+  function updateWordsOnFrame() {
+    ticking = false;
+    const vh = window.innerHeight;
+    const triggerY = vh * 0.78;
+    wordSpans.forEach((span, idx) => {
+      const rect = span.getBoundingClientRect();
+      if (rect.top <= triggerY - (idx % 3) * 6) {
+        span.classList.add('active');
+      }
+    });
+  }
+
+  const taglineObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          requestAnimationFrame(updateWordsOnFrame);
+        }
+      });
+    },
+    { threshold: Array.from({ length: 11 }, (_, i) => i / 10) }
+  );
+
+  taglineObserver.observe(container);
+  window.addEventListener(
+    'scroll',
+    () => {
+      const rect = container.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0 && !ticking) {
+        ticking = true;
+        requestAnimationFrame(updateWordsOnFrame);
+      }
+    },
+    { passive: true }
+  );
+}
+
+// ============================================================
+// COLLECTION MODAL & CATEGORY FILTERING
 // ============================================================
 const CATEGORY_TITLES = {
   all: 'All Gallery Pieces',
-  men: "Men's Collection",
-  women: "Women's Collection",
-  kids: "Kids' Footwear",
+  men: 'Men Collection',
+  women: 'Women Collection',
+  kids: 'Kids Footwear',
   unisex: 'Unisex Silhouettes',
   belts: 'Italian Leather Belts',
-  bags: 'Travel & Carry Bags',
-  supplementary: 'Supplementary Care & Accessories',
+  bags: 'Travel and Carry Bags',
+  supplementary: 'Supplementary Care and Accessories',
 };
 
 let activeCategory = 'all';
@@ -349,7 +429,7 @@ function openCollectionModal(category = 'all', focusSearch = false) {
   renderModalProducts();
   collectionModal.classList.add('open');
   collectionModal.setAttribute('aria-hidden', 'false');
-  mobileDrawer.classList.remove('open');
+  toggleMobileDrawer(true);
 
   if (focusSearch) {
     setTimeout(() => modalSearchInput.focus(), 80);
@@ -375,10 +455,10 @@ function renderModalProducts() {
   modalProductGrid.innerHTML = '';
   if (filtered.length === 0) {
     modalProductGrid.innerHTML =
-      '<p style="color: var(--text-secondary); grid-column: 1 / -1; padding: 2rem 0;">No pieces matched your search. Try another category.</p>';
+      '<p class="body-5" style="grid-column: 1 / -1; padding: 24px 0;">No pieces matched your search. Select another category above.</p>';
     return;
   }
-  filtered.forEach((p) => modalProductGrid.appendChild(createStandardCard(p)));
+  filtered.forEach((p, idx) => modalProductGrid.appendChild(createProductCard(p, idx)));
 }
 
 document.querySelectorAll('[data-category]').forEach((el) => {
@@ -408,7 +488,7 @@ collectionModal.addEventListener('click', (e) => {
 });
 
 // ============================================================
-// SHOPPING BAG LOGIC
+// SHOPPING BAG DRAWER
 // ============================================================
 function addToBag(productId) {
   const product = PRODUCTS.find((p) => p.id === productId);
@@ -421,7 +501,7 @@ function addToBag(productId) {
     bag.push({ ...product, qty: 1 });
   }
   renderBag();
-  showToast(`Added "${product.name}" to your bag`);
+  showToast(`${product.name} added to your bag.`);
 }
 
 function updateBagQty(productId, delta) {
@@ -443,7 +523,7 @@ function renderBag() {
 
   if (bag.length === 0) {
     bagItemsContainer.innerHTML =
-      '<p class="bag-empty">Your gallery bag is currently empty.<br/>Explore our Best Sellers or Sports Mode On.</p>';
+      '<p class="bag-empty body-5">Your gallery bag is empty. Select a pair from Best Sellers or Sports Mode On to begin.</p>';
     return;
   }
 
@@ -454,13 +534,13 @@ function renderBag() {
     row.innerHTML = `
       <img src="${item.image}" alt="${item.name}" />
       <div>
-        <div class="bag-item-title">${item.name}</div>
-        <div class="bag-item-price">$${item.price}</div>
+        <div class="title-4">${item.name}</div>
+        <div class="caption-2">$${item.price}</div>
       </div>
       <div class="bag-qty-controls">
-        <button class="qty-btn" data-qty-id="${item.id}" data-delta="-1" aria-label="Decrease quantity">&minus;</button>
-        <span>${item.qty}</span>
-        <button class="qty-btn" data-qty-id="${item.id}" data-delta="1" aria-label="Increase quantity">+</button>
+        <button class="qty-btn caption-3" data-qty-id="${item.id}" data-delta="-1" aria-label="Decrease quantity">-</button>
+        <span class="caption-1">${item.qty}</span>
+        <button class="qty-btn caption-3" data-qty-id="${item.id}" data-delta="1" aria-label="Increase quantity">+</button>
       </div>
     `;
     bagItemsContainer.appendChild(row);
@@ -504,32 +584,107 @@ checkoutBtn.addEventListener('click', () => {
   bag.length = 0;
   renderBag();
   bagDrawerBackdrop.classList.remove('open');
-  showToast('Thank you! Your ELITE SHOE GALLERY order request has been placed.');
+  showToast('Order request recorded. Confirmation details are ready.');
 });
 
-// Store Locations booking interaction
-document.querySelectorAll('.location-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    showToast(`Private fitting request noted for ${btn.dataset.store}`);
+// ============================================================
+// FAQ ACCORDION & CLIENT SIDE FORM VALIDATION
+// ============================================================
+document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+  trigger.addEventListener('click', () => {
+    const item = trigger.closest('.faq-item');
+    const isOpen = item.classList.toggle('open');
+    trigger.setAttribute('aria-expanded', String(isOpen));
   });
 });
 
-// Close mobile drawer on Store Locations click
-document.getElementById('mobileLocationsLink').addEventListener('click', () => {
-  mobileDrawer.classList.remove('open');
+document.querySelectorAll('.location-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const storeSelect = document.getElementById('fittingStore');
+    storeSelect.value = btn.dataset.store;
+    document.getElementById('fittingFormCard').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('fittingEmail').focus();
+  });
 });
 
-// Keyboard Escape closes modals
+const fittingForm = document.getElementById('fittingForm');
+const fittingEmail = document.getElementById('fittingEmail');
+const fittingStore = document.getElementById('fittingStore');
+const fittingEmailError = document.getElementById('fittingEmailError');
+const fittingStoreError = document.getElementById('fittingStoreError');
+const fittingStatus = document.getElementById('fittingStatus');
+
+fittingForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  fittingEmailError.textContent = '';
+  fittingStoreError.textContent = '';
+  fittingStatus.textContent = '';
+
+  const emailVal = fittingEmail.value.trim();
+  const storeVal = fittingStore.value;
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+
+  let valid = true;
+  if (!emailValid) {
+    fittingEmailError.textContent = 'Enter a valid email address.';
+    valid = false;
+  }
+  if (!storeVal) {
+    fittingStoreError.textContent = 'Select a gallery location.';
+    valid = false;
+  }
+  if (!valid) return;
+
+  fittingStatus.textContent = `Fitting pass reserved for ${storeVal}. Check ${emailVal}.`;
+  fittingForm.reset();
+});
+
+// ============================================================
+// LEGAL MODALS & KEYBOARD ESCAPE
+// ============================================================
+function openLegalModal(title, text) {
+  legalModalTitle.textContent = title;
+  legalModalBody.textContent = text;
+  legalModal.classList.add('open');
+  legalModal.setAttribute('aria-hidden', 'false');
+}
+
+document.getElementById('privacyPolicyBtn').addEventListener('click', () => {
+  openLegalModal(
+    'Privacy Policy',
+    'ELITE SHOE GALLERY collects only the email address and gallery preference you provide when reserving a fitting or requesting order updates. We never sell or share client data with third parties.'
+  );
+});
+
+document.getElementById('termsBtn').addEventListener('click', () => {
+  openLegalModal(
+    'Terms of Service',
+    'All footwear purchases include a 30 day wear guarantee and complimentary size exchanges. In store fittings are scheduled in 30 minute intervals at our New York, London, Mumbai, and Milan galleries.'
+  );
+});
+
+closeLegalModalBtn.addEventListener('click', () => {
+  legalModal.classList.remove('open');
+  legalModal.setAttribute('aria-hidden', 'true');
+});
+
+document.getElementById('mobileLocationsLink').addEventListener('click', () => {
+  toggleMobileDrawer(true);
+});
+
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     closeCollectionModal();
     bagDrawerBackdrop.classList.remove('open');
-    mobileDrawer.classList.remove('open');
+    legalModal.classList.remove('open');
+    toggleMobileDrawer(true);
   }
 });
 
 // Initialize
-renderHomeSliders();
+renderCatalogSections();
 renderBag();
 setupHorizontalSlider(bestSellerTrack, 'bestSellerPrev', 'bestSellerNext', updateBestSellerProgress);
 setupHorizontalSlider(sportsTrack, 'sportsPrev', 'sportsNext');
+setupScrollReveals();
+setupTaglineWordReveal();
