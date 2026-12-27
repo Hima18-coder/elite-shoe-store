@@ -506,9 +506,142 @@ function initDollopMotion() {
     .forEach((el) => observer.observe(el));
 }
 
+// ============================================================
+// 2-ELEMENT CATEGORY-SWITCHING HERO (GSAP)
+// ============================================================
+function initHeroCategorySwap() {
+  const stage = document.getElementById('snpHeroStage');
+  if (!stage) return;
+
+  const shoes = Array.from(document.querySelectorAll('[data-hero-shoe]'));
+  const words = Array.from(document.querySelectorAll('[data-hero-word]'));
+  const buttons = Array.from(document.querySelectorAll('[data-hero-pick]'));
+  const bgLayer = document.getElementById('snpHeroBg');
+  const floatEl = document.getElementById('snpHeroFloat');
+  const tiltEl = document.getElementById('snpHeroTilt');
+  const floorEl = document.getElementById('snpHeroFloor');
+
+  const TINTS = [
+    'radial-gradient(55% 65% at 50% 52%, rgba(184, 93, 59, 0.20), transparent 72%)',  // Formals
+    'radial-gradient(55% 65% at 50% 52%, rgba(14, 165, 233, 0.20), transparent 72%)',  // Kids
+    'radial-gradient(55% 65% at 50% 52%, rgba(255, 87, 34, 0.20), transparent 72%)',   // Sports
+    'radial-gradient(55% 65% at 50% 52%, rgba(61, 90, 76, 0.18), transparent 72%)',    // Casuals
+  ];
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = 0;
+  let autoTimer = null;
+
+  if (window.gsap) {
+    shoes.forEach((el, i) => window.gsap.set(el, { autoAlpha: i === 0 ? 1 : 0, yPercent: 0, rotation: 0 }));
+    words.forEach((el, i) => window.gsap.set(el, { autoAlpha: i === 0 ? 1 : 0, yPercent: 0 }));
+
+    // Slow idle float
+    if (!prefersReduced && floatEl && floorEl) {
+      window.gsap
+        .timeline({ repeat: -1, yoyo: true, defaults: { duration: 2.6, ease: 'sine.inOut' } })
+        .to(floatEl, { y: -14 }, 0)
+        .to(floorEl, { scaleX: 0.88, opacity: 0.62 }, 0);
+    }
+
+    // Desktop pointer tilt
+    if (!prefersReduced && tiltEl && window.matchMedia('(pointer: fine)').matches) {
+      window.gsap.set(tiltEl, { transformPerspective: 1100 });
+      const ry = window.gsap.quickTo(tiltEl, 'rotationY', { duration: 0.75, ease: 'power3.out' });
+      const rx = window.gsap.quickTo(tiltEl, 'rotationX', { duration: 0.75, ease: 'power3.out' });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const r = stage.getBoundingClientRect();
+        const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+        const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+        ry(nx * 12);
+        rx(-ny * 7);
+      });
+      stage.addEventListener('pointerleave', () => {
+        ry(0);
+        rx(0);
+      });
+    }
+  } else {
+    shoes.forEach((el, i) => { el.style.opacity = i === 0 ? '1' : '0'; });
+    words.forEach((el, i) => { el.style.opacity = i === 0 ? '1' : '0'; });
+  }
+
+  function swapTo(next) {
+    if (next === current) return;
+    const prev = current;
+    current = next;
+
+    buttons.forEach((btn, i) => {
+      const active = i === next;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    if (bgLayer) {
+      bgLayer.style.background = TINTS[next] || TINTS[0];
+    }
+
+    if (!window.gsap || prefersReduced) {
+      shoes.forEach((el, i) => { el.style.opacity = i === next ? '1' : '0'; el.style.visibility = i === next ? 'visible' : 'hidden'; });
+      words.forEach((el, i) => { el.style.opacity = i === next ? '1' : '0'; el.style.visibility = i === next ? 'visible' : 'hidden'; });
+      return;
+    }
+
+    [shoes, words].forEach((list) =>
+      list.forEach((el, i) => {
+        window.gsap.killTweensOf(el);
+        if (i !== prev && i !== next) window.gsap.set(el, { autoAlpha: 0, yPercent: 0, rotation: 0 });
+      })
+    );
+
+    // Old shoe lifts & tilts out top; new shoe rises from bottom
+    if (shoes[prev]) {
+      window.gsap.to(shoes[prev], { yPercent: -130, rotation: -7, autoAlpha: 0, duration: 0.45, ease: 'power2.in' });
+    }
+    if (shoes[next]) {
+      window.gsap.fromTo(
+        shoes[next],
+        { yPercent: 130, rotation: 9, autoAlpha: 0 },
+        { yPercent: 0, rotation: 0, autoAlpha: 1, duration: 0.7, ease: 'back.out(1.3)', delay: 0.06 }
+      );
+    }
+
+    // Category word behind shoe slides in sync
+    if (words[prev]) {
+      window.gsap.to(words[prev], { yPercent: -70, autoAlpha: 0, duration: 0.55, ease: 'power2.in' });
+    }
+    if (words[next]) {
+      window.gsap.fromTo(
+        words[next],
+        { yPercent: 70, autoAlpha: 0 },
+        { yPercent: 0, autoAlpha: 1, duration: 0.9, ease: 'power3.out', delay: 0.1 }
+      );
+    }
+  }
+
+  function startAutoCycle() {
+    clearInterval(autoTimer);
+    autoTimer = setInterval(() => {
+      swapTo((current + 1) % shoes.length);
+    }, 3200);
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      swapTo(Number(btn.dataset.heroPick));
+      startAutoCycle();
+    });
+  });
+
+  startAutoCycle();
+}
+
 // Initialize
 renderHomeSliders();
 renderBag();
 setupHorizontalSlider(bestSellerTrack, 'bestSellerPrev', 'bestSellerNext', updateBestSellerProgress);
 setupHorizontalSlider(sportsTrack, 'sportsPrev', 'sportsNext');
 initDollopMotion();
+initHeroCategorySwap();

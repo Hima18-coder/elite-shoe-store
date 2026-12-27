@@ -9,15 +9,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 </head>
 <body>
   <!-- ========== OPENING HERO WITH OVERLAID NAVIGATION ========== -->
-  <header class="hero-wrapper" id="top">
-    <nav class="navbar" id="navbar" aria-label="Primary Navigation">
+  <header class="hero-wrapper hero-stage-snp" id="top">
+    <nav class="navbar navbar-light-hero" id="navbar" aria-label="Primary Navigation">
       <div class="nav-inner">
         <a href="#top" class="brand-logo" id="brandLogo">
-          <span class="brand-mark">ESG</span>
-          <span class="brand-text">ELITE SHOE GALLERY</span>
+          <img src="assets/images/elite-logo.png" alt="ELITE SHOE GALLERY" class="brand-logo-img" />
         </a>
 
         <ul class="nav-links" id="navLinks">
@@ -62,29 +62,39 @@
       </div>
     </nav>
 
-    <!-- Hero Image & Editorial Copy -->
-    <div class="hero-media">
-      <img
-        src="assets/images/hero-gallery.jpg"
-        alt="ELITE SHOE GALLERY flagship interior with handcrafted leather shoes on travertine pedestals"
-        class="hero-img"
-      />
-      <div class="hero-scrim"></div>
-    </div>
+    <!-- Backdrop radial tints per category -->
+    <div class="snp-hero-bg-layer" id="snpHeroBg" aria-hidden="true"></div>
 
-    <div class="hero-content container">
-      <p class="hero-kicker">AUTUMN / WINTER GALLERY EDITION</p>
-      <h1 class="hero-title">Curated Footwear,<br />Crafted for Every Stride.</h1>
-      <p class="hero-subtitle">
-        Architectural silhouettes, Italian full-grain leathers, and high-velocity athletic engineering — housed under one roof.
-      </p>
-      <div class="hero-cta-row">
-        <a href="#best-sellers" class="btn btn-primary" id="heroShopBtn">Explore Best Sellers</a>
-        <a href="#sports-mode" class="btn btn-outline-light" id="heroSportsBtn">Sports Mode On</a>
+    <!-- ONLY 2 HERO ELEMENTS: Giant Category Word Behind + Real-Life Shoe Photo -->
+    <div class="snp-hero-stage" id="snpHeroStage">
+      <div class="snp-word-layer" aria-hidden="true">
+        <span class="snp-cat-word" data-hero-word="0">FORMALS?</span>
+        <span class="snp-cat-word" data-hero-word="1">KIDS?</span>
+        <span class="snp-cat-word" data-hero-word="2">SPORTS?</span>
+        <span class="snp-cat-word" data-hero-word="3">CASUALS?</span>
+      </div>
+
+      <span class="snp-hero-floor" id="snpHeroFloor" aria-hidden="true"></span>
+
+      <div class="snp-hero-float" id="snpHeroFloat">
+        <div class="snp-hero-tilt" id="snpHeroTilt">
+          <img src="assets/images/bestseller-2.jpg" alt="Formals — Brera Chelsea Boot" class="snp-hero-shoe" data-hero-shoe="0" draggable="false" />
+          <img src="assets/images/runner-2.jpg" alt="Kids — Junior Velocity Runner" class="snp-hero-shoe" data-hero-shoe="1" draggable="false" />
+          <img src="assets/images/runner-1.jpg" alt="Sports — Apex Carbon Marathon" class="snp-hero-shoe" data-hero-shoe="2" draggable="false" />
+          <img src="assets/images/bestseller-1.jpg" alt="Casuals — Milano Court Low" class="snp-hero-shoe" data-hero-shoe="3" draggable="false" />
+        </div>
+      </div>
+
+      <!-- Subtle Category Switcher Dots/Pills -->
+      <div class="snp-hero-switcher" role="tablist" aria-label="Switch shoe category">
+        <button class="snp-switch-btn active" data-hero-pick="0" role="tab" aria-selected="true">Formals</button>
+        <button class="snp-switch-btn" data-hero-pick="1" role="tab" aria-selected="false">Kids</button>
+        <button class="snp-switch-btn" data-hero-pick="2" role="tab" aria-selected="false">Sports</button>
+        <button class="snp-switch-btn" data-hero-pick="3" role="tab" aria-selected="false">Casuals</button>
       </div>
     </div>
 
-    <a href="#best-sellers" class="scroll-cue" aria-label="Scroll to Best Sellers">
+    <a href="#best-sellers" class="scroll-cue scroll-cue-dark" aria-label="Scroll to Best Sellers">
       <span>SCROLL</span>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
     </a>
