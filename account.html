@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Account | StepStyle · ELITE SHOE GALLERY</title>
+  <title>Account &amp; Orders | Elite Shoe Gallery</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="store-ui.css" />
 </head>
@@ -17,152 +17,96 @@
     <header class="ss-page-hero">
       <div class="container">
         <nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Account</span></nav>
-        <h1 id="accountHeading">My Account</h1>
-        <p id="accountSub">Manage your profile, track orders, view your wishlist, and save delivery addresses.</p>
+        <h1>Account &amp; Orders</h1>
+        <p>Track your orders, manage saved items and update your details.</p>
       </div>
     </header>
-
     <div class="container" id="accountRoot"></div>
   </main>
 
   <div id="ssFooterMount"></div>
   <script src="data.js"></script>
+  <script src="store-config.js"></script>
   <script src="store-core.js"></script>
   <script>
     (function () {
       const root = document.getElementById('accountRoot');
-      let activeTab = 'orders';
+      let tab = 'orders';
 
-      function renderAuthView() {
-        document.getElementById('accountHeading').textContent = 'Sign In or Create Account';
-        root.innerHTML = `
-          <div style="max-width:480px;margin:0 auto;" class="ss-panel">
-            <h2 id="authModeTitle">Welcome back to StepStyle</h2>
-            <form id="authForm" style="display:flex;flex-direction:column;gap:0.85rem;">
-              <div class="ss-field" id="authNameField" style="display:none;"><label>Full Name</label><input class="ss-input" id="authName" placeholder="Alex Morgan" /></div>
-              <div class="ss-field"><label>Email or Phone *</label><input class="ss-input" id="authEmail" required placeholder="alex@stepstyle.com" /></div>
-              <div class="ss-field"><label>Password *</label><input class="ss-input" type="password" id="authPassword" required placeholder="••••••••" /></div>
-              <button type="submit" class="btn btn-primary full-width" id="authSubmitBtn">Sign In</button>
-            </form>
-            <div style="text-align:center;margin:1rem 0;font-size:0.8rem;color:var(--ss-ink-muted);">OR CONTINUE WITH</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
-              <button type="button" class="btn btn-outline-dark" data-social="Google">Google</button>
-              <button type="button" class="btn btn-outline-dark" data-social="Apple">Apple</button>
-            </div>
-            <p style="text-align:center;font-size:0.86rem;margin-top:1.1rem;color:var(--ss-ink-soft);">
-              <span id="authToggleLabel">New here?</span>
-              <button type="button" id="authToggleBtn" style="color:var(--ss-accent);font-weight:700;margin-left:0.25rem;">Create an account</button>
-            </p>
-          </div>`;
+      function render() {
+        const user = StepStore.getUser();
+        const orders = StepStore.getOrders();
+        const wish = StepStore.getWishlist().map((id) => StepStore.getProductById(id)).filter(Boolean);
 
-        let isSignup = false;
-        document.getElementById('authToggleBtn').addEventListener('click', () => {
-          isSignup = !isSignup;
-          document.getElementById('authModeTitle').textContent = isSignup ? 'Create your StepStyle account' : 'Welcome back to StepStyle';
-          document.getElementById('authNameField').style.display = isSignup ? 'block' : 'none';
-          document.getElementById('authSubmitBtn').textContent = isSignup ? 'Create Account' : 'Sign In';
-          document.getElementById('authToggleLabel').textContent = isSignup ? 'Already have an account?' : 'New here?';
-          document.getElementById('authToggleBtn').textContent = isSignup ? 'Sign in' : 'Create an account';
-        });
-
-        document.getElementById('authForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const email = document.getElementById('authEmail').value.trim();
-          const name = document.getElementById('authName').value.trim() || email.split('@')[0];
-          StepStore.signIn({ name, email, provider: 'email' });
-          StepStore.showToast(`Signed in as ${name}`, 'success');
-          render();
-        });
-
-        root.querySelectorAll('[data-social]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            StepStore.signIn({ name: 'Alex Morgan', email: 'alex@stepstyle.com', provider: btn.dataset.social });
-            StepStore.showToast(`Signed in with ${btn.dataset.social}`, 'success');
+        if (!user) {
+          root.innerHTML = `
+            <div class="ss-two-col">
+              <div class="ss-panel">
+                <h2>Sign in</h2>
+                <form id="loginForm" style="display:flex;flex-direction:column;gap:12px;">
+                  <div class="ss-field"><label>Name</label><input class="ss-input" id="lName" required placeholder="Your full name" /></div>
+                  <div class="ss-field"><label>Email or phone *</label><input class="ss-input" id="lEmail" required /></div>
+                  <button type="submit" class="btn btn-primary">Continue</button>
+                </form>
+              </div>
+              <div class="ss-panel">
+                <h2>Orders placed on this device (${orders.length})</h2>
+                ${orders.length === 0 ? '<p style="font-size:14px;color:var(--ink-muted);">No orders placed yet</p>' : orders.map((o) => `
+                  <div style="padding:12px 0;border-bottom:1px solid var(--border);">
+                    <strong>${o.id}</strong> · <span style="font-size:13px;color:var(--green);">${o.status}</span>
+                    <div style="font-size:13px;color:var(--ink-muted);margin-top:2px;">${StepStore.fmtINR(o.total)} · Est. ${o.estimatedDelivery}</div>
+                    ${o.shipment ? `<div style="font-size:12px;color:var(--ink-soft);">AWB: ${o.shipment.awb} (${o.shipment.mode})</div>` : ''}
+                  </div>`).join('')}
+              </div>
+            </div>`;
+          document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            StepStore.signIn({ name: document.getElementById('lName').value.trim(), email: document.getElementById('lEmail').value.trim() });
             render();
           });
-        });
-      }
+          return;
+        }
 
-      function renderDashboard(user) {
-        document.getElementById('accountHeading').textContent = 'Account';
-        document.getElementById('accountSub').textContent = user.email;
-
-        const orders = StepStore.getOrders();
-        const wishlistItems = StepStore.getWishlist().map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
-        const addresses = StepStore.getAddresses();
-
-        let tabHTML = '';
-        if (activeTab === 'orders') {
-          tabHTML = orders.length === 0
-            ? `<div class="ss-empty-state"><div class="ss-empty-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><h3>No orders yet</h3><p style="color:var(--ss-ink-muted);margin:8px 0 16px;">Placed orders and tracking timelines appear here</p><a href="shop.html" class="btn btn-primary">Shop footwear</a></div>`
+        let body = '';
+        if (tab === 'orders') {
+          body = orders.length === 0
+            ? `<div class="ss-empty-state"><h3>No orders yet</h3><a href="shop.html" class="btn btn-primary" style="margin-top:12px;">Shop now</a></div>`
             : orders.map((o) => `
               <div class="ss-panel">
-                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.6rem;">
+                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
                   <strong>Order ${o.id}</strong>
-                  <span style="color:var(--ss-green);font-weight:700;font-size:0.85rem;">● ${o.status}</span>
+                  <span style="font-size:13px;color:var(--green);font-weight:500;">${o.status}</span>
                 </div>
-                <div style="font-size:0.84rem;color:var(--ss-ink-muted);margin-bottom:0.75rem;">${o.items.length} item(s) &bull; Total: <strong>${formatUSD(o.total)}</strong> &bull; Est. Delivery: ${o.estimatedDelivery}</div>
-                <div class="ss-tracker" style="margin:0.75rem 0 0;">
-                  <div class="ss-step done"><div class="ss-step-dot">✓</div>Confirmed</div>
-                  <div class="ss-step ${o.statusStep >= 2 ? 'done' : ''}"><div class="ss-step-dot">2</div>Packed</div>
+                <div style="font-size:13px;color:var(--ink-muted);margin-top:4px;">${o.items.length} item(s) · ${StepStore.fmtINR(o.total)} · ${o.paymentMethod} (${o.paymentMode})</div>
+                ${o.shipment ? `<div style="font-size:12px;color:var(--ink-soft);margin-top:4px;">Shipment AWB: <strong>${o.shipment.awb}</strong> · ${o.shipment.partner} (${o.shipment.mode})</div>` : ''}
+                <div class="ss-tracker">
+                  <div class="ss-step done"><div class="ss-step-dot">1</div>Placed</div>
+                  <div class="ss-step ${o.statusStep >= 2 ? 'done' : ''}"><div class="ss-step-dot">2</div>Confirmed</div>
                   <div class="ss-step ${o.statusStep >= 3 ? 'done' : ''}"><div class="ss-step-dot">3</div>Shipped</div>
                   <div class="ss-step ${o.statusStep >= 4 ? 'done' : ''}"><div class="ss-step-dot">4</div>Delivered</div>
                 </div>
               </div>`).join('');
-        } else if (activeTab === 'wishlist') {
-          tabHTML = wishlistItems.length === 0
-            ? `<div class="ss-empty-state"><div class="ss-empty-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><h3>Wishlist is empty</h3><a href="shop.html" class="btn btn-primary" style="margin-top:12px;">Browse shoes</a></div>`
-            : `<div class="ss-new-grid" id="acctWishGrid"></div>`;
-        } else if (activeTab === 'addresses') {
-          tabHTML = `
-            <div class="ss-panel">
-              <h2>Saved Addresses</h2>
-              ${addresses.map((a) => `
-                <div style="padding:0.9rem;border:1px solid var(--ss-border);border-radius:10px;margin-bottom:0.75rem;">
-                  <strong>${a.label} ${a.isDefault ? '· Default' : ''}</strong>
-                  <div style="font-size:0.88rem;color:var(--ss-ink-soft);margin-top:0.25rem;">${a.name} — ${a.street}, ${a.city}, ${a.state} ${a.zip}, ${a.country}</div>
-                  <div style="font-size:0.8rem;color:var(--ss-ink-muted);">${a.phone}</div>
-                </div>`).join('')}
-            </div>`;
+        } else if (tab === 'wishlist') {
+          body = wish.length === 0
+            ? `<div class="ss-empty-state"><h3>Wishlist is empty</h3><a href="shop.html" class="btn btn-primary" style="margin-top:12px;">Explore</a></div>`
+            : `<div class="ss-product-grid" id="acctWish"></div>`;
         } else {
-          tabHTML = `
-            <div class="ss-panel" style="max-width:560px;">
-              <h2>Profile Details</h2>
-              <div class="ss-summary-line"><span>Name</span><strong>${user.name}</strong></div>
-              <div class="ss-summary-line"><span>Email</span><strong>${user.email}</strong></div>
-              <div class="ss-summary-line"><span>Phone</span><strong>${user.phone}</strong></div>
-              <div class="ss-summary-line"><span>Sign-in Method</span><strong style="text-transform:capitalize;">${user.provider}</strong></div>
-              <button type="button" id="signOutBtn" class="btn btn-outline-dark" style="margin-top:1.25rem;">Sign Out</button>
-            </div>`;
+          body = `<div class="ss-panel" style="max-width:480px;"><h2>Profile</h2><div class="ss-summary-line"><span>Name</span><strong>${user.name}</strong></div><div class="ss-summary-line"><span>Email / phone</span><strong>${user.email}</strong></div><button type="button" class="btn btn-outline-dark" id="signOutBtn" style="margin-top:16px;">Sign out</button></div>`;
         }
 
         root.innerHTML = `
           <div class="ss-tabs">
-            <button type="button" class="ss-tab-btn ${activeTab === 'orders' ? 'active' : ''}" data-tab="orders">Order History (${orders.length})</button>
-            <button type="button" class="ss-tab-btn ${activeTab === 'wishlist' ? 'active' : ''}" data-tab="wishlist">Wishlist (${wishlistItems.length})</button>
-            <button type="button" class="ss-tab-btn ${activeTab === 'addresses' ? 'active' : ''}" data-tab="addresses">Saved Addresses</button>
-            <button type="button" class="ss-tab-btn ${activeTab === 'profile' ? 'active' : ''}" data-tab="profile">Profile</button>
-          </div>
-          ${tabHTML}
-        `;
+            <button type="button" class="ss-tab-btn ${tab === 'orders' ? 'active' : ''}" data-tab="orders">Orders (${orders.length})</button>
+            <button type="button" class="ss-tab-btn ${tab === 'wishlist' ? 'active' : ''}" data-tab="wishlist">Wishlist (${wish.length})</button>
+            <button type="button" class="ss-tab-btn ${tab === 'profile' ? 'active' : ''}" data-tab="profile">Profile</button>
+          </div>${body}`;
 
-        if (activeTab === 'wishlist' && wishlistItems.length) {
-          const g = document.getElementById('acctWishGrid');
-          wishlistItems.forEach((p) => g.appendChild(StepStore.createStoreProductCard(p)));
+        if (tab === 'wishlist' && wish.length) {
+          const g = document.getElementById('acctWish');
+          wish.forEach((p) => g.appendChild(StepStore.createStoreProductCard(p)));
         }
-        root.querySelectorAll('[data-tab]').forEach((b) => {
-          b.addEventListener('click', () => { activeTab = b.dataset.tab; render(); });
-        });
-        document.getElementById('signOutBtn')?.addEventListener('click', () => {
-          StepStore.signOut();
-          render();
-        });
-      }
-
-      function render() {
-        const user = StepStore.getUser();
-        if (!user) renderAuthView();
-        else renderDashboard(user);
+        root.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; render(); }));
+        document.getElementById('signOutBtn')?.addEventListener('click', () => { StepStore.signOut(); render(); });
       }
       render();
     })();

@@ -3,250 +3,229 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Product Details | ELITE SHOE GALLERY</title>
+  <title>Product Details | Elite Shoe Gallery</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="store-ui.css" />
+  <style>
+    .pd-v2-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: start; padding-top: 24px; }
+    .pd-v2-main-img { position: relative; border-radius: 14px; overflow: hidden; background: var(--beige); border: 1px solid var(--border); aspect-ratio: 4 / 4.1; cursor: zoom-in; }
+    .pd-v2-main-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 320ms var(--ease); transform-origin: center; }
+    .pd-v2-main-img.zoomed img { transform: scale(1.75); }
+    .pd-v2-thumbs { display: flex; gap: 10px; margin-top: 12px; overflow-x: auto; padding-bottom: 4px; }
+    .pd-v2-thumb { width: 72px; height: 72px; border-radius: 8px; overflow: hidden; border: 1.5px solid var(--border); flex-shrink: 0; background: var(--beige); }
+    .pd-v2-thumb.active { border-color: var(--ink); }
+    .pd-v2-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .pd-v2-sizes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .pd-v2-size { min-width: 62px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 8px; font-size: 13px; font-weight: 500; background: var(--surface); }
+    .pd-v2-size.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .pd-v2-size:disabled { opacity: 0.4; cursor: not-allowed; text-decoration: line-through; }
+    .pd-modal-bg { position: fixed; inset: 0; background: rgba(30,28,26,0.5); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 400; }
+    .pd-modal-bg.open { display: flex; }
+    .pd-modal { background: #fff; border-radius: 14px; padding: 24px; width: min(520px, 96vw); max-height: 85vh; overflow-y: auto; }
+    .pd-guide-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    .pd-guide-table th, .pd-guide-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; font-variant-numeric: tabular-nums; }
+    @media (max-width: 860px) { .pd-v2-grid { grid-template-columns: 1fr; gap: 24px; } }
+  </style>
 </head>
-<body class="product-detail-page">
-  <nav class="navbar scrolled" id="navbar" aria-label="Primary Navigation">
-    <div class="nav-inner">
-      <a href="index.html" class="brand-logo">
-        <img src="assets/images/elite-logo.png" alt="Elite Shoe Gallery" class="brand-logo-img" />
-      </a>
+<body data-page="product">
+  <div id="ssHeaderMount"></div>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="category.html?cat=men" class="nav-link" data-nav-cat="men">Men</a></li>
-        <li><a href="category.html?cat=women" class="nav-link" data-nav-cat="women">Women</a></li>
-        <li><a href="category.html?cat=kids" class="nav-link" data-nav-cat="kids">Kids</a></li>
-        <li><a href="category.html?cat=unisex" class="nav-link" data-nav-cat="unisex">Unisex</a></li>
-        <li><a href="category.html?cat=belts" class="nav-link" data-nav-cat="belts">Belts</a></li>
-        <li><a href="category.html?cat=bags" class="nav-link" data-nav-cat="bags">Bags</a></li>
-        <li><a href="category.html?cat=supplementary" class="nav-link" data-nav-cat="supplementary">Supplementary</a></li>
-        <li><a href="index.html#store-locations" class="nav-link">Store Locations</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <button class="icon-btn bag-btn" id="bagToggleBtn" aria-label="Open shopping bag">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          <span class="bag-count" id="bagCount">0</span>
-        </button>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </div>
-
-    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-      <ul class="mobile-nav-list">
-        <li><a href="category.html?cat=men" class="mobile-nav-link">Men</a></li>
-        <li><a href="category.html?cat=women" class="mobile-nav-link">Women</a></li>
-        <li><a href="category.html?cat=kids" class="mobile-nav-link">Kids</a></li>
-        <li><a href="category.html?cat=unisex" class="mobile-nav-link">Unisex</a></li>
-        <li><a href="category.html?cat=belts" class="mobile-nav-link">Belts</a></li>
-        <li><a href="category.html?cat=bags" class="mobile-nav-link">Bags</a></li>
-        <li><a href="category.html?cat=supplementary" class="mobile-nav-link">Supplementary</a></li>
-        <li><a href="index.html#store-locations" class="mobile-nav-link">Store Locations</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <main class="pd-main">
+  <main class="ss-page-main">
     <div class="container">
-      <nav class="breadcrumb pd-breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html">Home</a>
-        <span>/</span>
-        <a id="pdCatLink" href="category.html?cat=men">Men</a>
-        <span>/</span>
-        <a id="pdSubLink" href="subcategory.html?cat=men&sub=formal">Formal</a>
-        <span>/</span>
-        <span id="pdBreadcrumbName">Product</span>
-      </nav>
+      <nav class="breadcrumb" id="pdBread"></nav>
+      <div class="pd-v2-grid" id="pdRoot"></div>
 
-      <div class="pd-layout">
-        <!-- Left Column: Horizontal Scrollable Photo Gallery + UK Size Bubbles Below -->
-        <div class="pd-media-col">
-          <div class="pd-gallery-header">
-            <span class="pd-gallery-hint">Scroll or swipe horizontally to view all angles</span>
-            <div class="pd-gallery-controls">
-              <span class="pd-photo-counter" id="pdPhotoCounter">1 / 5</span>
-              <button type="button" class="slider-arrow" id="pdGalleryPrev" aria-label="Previous photo">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-              </button>
-              <button type="button" class="slider-arrow" id="pdGalleryNext" aria-label="Next photo">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-              </button>
-            </div>
-          </div>
+      <section class="ss-reviews-section" id="pdReviewsSection"></section>
 
-          <div class="pd-photo-rail" id="pdPhotoRail" tabindex="0" aria-label="Product photo gallery">
-            <!-- Populated dynamically -->
-          </div>
-
-          <div class="pd-thumb-strip" id="pdThumbStrip" aria-label="Photo thumbnails">
-            <!-- Populated dynamically -->
-          </div>
-
-          <!-- Size Selection in Bubbles Below Photos -->
-          <div class="pd-size-section">
-            <div class="pd-size-header">
-              <span class="pd-size-label">SELECT SIZE (US)</span>
-              <span class="pd-size-stock" id="pdSizeStock">In stock</span>
-            </div>
-            <div class="pd-size-bubbles" id="pdSizeBubbles" role="group" aria-label="UK Shoe Sizes">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Column: Pricing, Action & Full Excel Specifications -->
-        <div class="pd-info-col">
-          <div class="pd-brand-row">
-            <span class="pd-brand-pill" id="pdBrand">Bata</span>
-            <span class="pd-sku-chip" id="pdSkuChip">SKU: MFO-BATA-001</span>
-          </div>
-
-          <h1 class="pd-title" id="pdTitle">Product Name</h1>
-
-          <div class="pd-price-block">
-            <span class="pd-selling-price" id="pdSellingPrice">$139</span>
-            <span class="pd-mrp" id="pdMrp">$167</span>
-            <span class="pd-discount-badge" id="pdDiscount">17% OFF</span>
-          </div>
-          <p class="pd-tax-note" id="pdTaxNote">Free express shipping on orders $100+ &bull; 30-day easy returns &bull; Prices in USD</p>
-
-          <div class="pd-quick-meta">
-            <div class="pd-meta-pill">
-              <span class="pd-color-dot" id="pdColorDot"></span>
-              <span>Colour: <strong id="pdColorName">Black</strong></span>
-            </div>
-            <div class="pd-meta-pill">
-              <span>Material: <strong id="pdMaterial">Genuine Leather</strong></span>
-            </div>
-          </div>
-
-          <p class="pd-store-desc" id="pdStoreDesc"></p>
-
-          <div class="pd-cta-row" style="flex-wrap: wrap;">
-            <div class="bag-qty-controls" style="border:1.5px solid var(--border-subtle); border-radius:10px; padding:0.35rem 0.65rem; gap:0.75rem;">
-              <button type="button" class="qty-btn" id="pdQtyDec" aria-label="Decrease quantity">&minus;</button>
-              <strong id="pdQtyVal">1</strong>
-              <button type="button" class="qty-btn" id="pdQtyInc" aria-label="Increase quantity">+</button>
-            </div>
-            <button type="button" class="btn btn-primary pd-add-btn" id="pdAddToBagBtn">
-              Add to Cart &mdash; <span id="pdCtaSize">US 6</span>
-            </button>
-            <button type="button" class="btn btn-outline-dark" id="pdBuyNowBtn">Buy Now</button>
-            <button type="button" class="btn btn-outline-dark" id="pdWishlistBtn" aria-label="Save to wishlist">Save</button>
-            <a id="pdBackSubBtn" href="subcategory.html?cat=men&sub=formal" class="btn btn-outline-dark">
-              Back to Collection
-            </a>
-          </div>
-
-          <div class="pd-long-desc-box">
-            <h2 class="pd-section-heading">About This Pair</h2>
-            <p class="pd-long-desc" id="pdLongDesc"></p>
-          </div>
-
-          <div class="pd-specs-box">
-            <h2 class="pd-section-heading">Product Specifications</h2>
-            <dl class="pd-specs-grid" id="pdSpecsGrid">
-              <!-- Populated dynamically with all Excel fields -->
-            </dl>
-          </div>
-
-          <div class="pd-tags-row" id="pdTagsRow"></div>
-
-          <div class="pd-long-desc-box" style="margin-top: 1.25rem;">
-            <h2 class="pd-section-heading">Care Instructions</h2>
-            <p class="pd-long-desc">Wipe gently with a soft dry cloth after each wear. Store away from direct sunlight using cedar shoe trees to preserve shape and breathability. Use a water-repellent spray for suede or nubuck uppers.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Customer Reviews & Ratings -->
-      <section class="ss-reviews-section" aria-labelledby="pdReviewsHeading">
-        <div class="section-header">
+      <section style="margin-top:52px;">
+        <div class="mall-head">
           <div>
-            <span class="section-eyebrow">VERIFIED FEEDBACK</span>
-            <h2 class="section-title" id="pdReviewsHeading">Customer Reviews</h2>
+            <span class="mall-eyebrow">You may also like</span>
+            <h2 class="mall-title">Similar products</h2>
           </div>
         </div>
-        <div class="ss-reviews-grid">
-          <div class="ss-panel">
-            <div style="font-size:2.75rem; font-weight:800; line-height:1;" id="pdAvgRating">4.7</div>
-            <div id="pdAvgStars" style="margin:0.4rem 0;"></div>
-            <p style="font-size:0.86rem; color:var(--ss-ink-muted);" id="pdReviewCountText">Based on 120 verified reviews</p>
-            <div id="pdRatingBars" style="margin-top:1rem;"></div>
-            <form id="pdReviewForm" style="margin-top:1.4rem; padding-top:1rem; border-top:1px solid var(--ss-border); display:flex; flex-direction:column; gap:0.65rem;">
-              <strong style="font-size:0.9rem;">Write a Review</strong>
-              <input class="ss-input" type="text" id="revAuthor" placeholder="Your name" required />
-              <select class="ss-select" id="revRating">
-                <option value="5">5 Stars — Excellent</option>
-                <option value="4">4 Stars — Great</option>
-                <option value="3">3 Stars — Good</option>
-                <option value="2">2 Stars — Fair</option>
-                <option value="1">1 Star — Poor</option>
-              </select>
-              <input class="ss-input" type="text" id="revTitle" placeholder="Headline" required />
-              <textarea class="ss-textarea" id="revBody" rows="3" placeholder="Share comfort, fit, and quality..." required></textarea>
-              <button type="submit" class="btn btn-primary">Submit Review</button>
-            </form>
-          </div>
-          <div id="pdReviewsList"></div>
-        </div>
-      </section>
-
-      <!-- Related Pairs -->
-      <section class="pd-related-section" aria-labelledby="pdRelatedHeading">
-        <div class="section-header">
-          <div>
-            <span class="section-eyebrow">MORE IN THIS COLLECTION</span>
-            <h2 class="section-title" id="pdRelatedHeading">You May Also Like</h2>
-          </div>
-        </div>
-        <div class="category-product-grid" id="pdRelatedGrid"></div>
+        <div class="ss-product-grid" id="pdSimilar"></div>
       </section>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-bottom" style="padding-top: 0;">
-      <span>&copy; 2026 ELITE SHOE GALLERY. All rights reserved.</span>
-      <a href="index.html" class="footer-link">Back to Home Gallery</a>
+  <div class="pd-modal-bg" id="sizeGuideModal" role="dialog" aria-modal="true" aria-label="UK / India Size Guide">
+    <div class="pd-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="font-family:var(--font-serif);font-size:26px;font-weight:600;">UK / India Size Guide</h2>
+        <button type="button" id="closeSizeGuide" style="font-size:24px;padding:4px 8px;" aria-label="Close">&times;</button>
+      </div>
+      <p style="font-size:13px;color:var(--ink-muted);margin-top:4px;">Measure your foot length from heel to longest toe.</p>
+      <table class="pd-guide-table">
+        <thead><tr><th>UK / India</th><th>EU</th><th>Foot length (cm)</th></tr></thead>
+        <tbody>
+          <tr><td>UK 4</td><td>37</td><td>23.5 cm</td></tr>
+          <tr><td>UK 5</td><td>38</td><td>24.1 cm</td></tr>
+          <tr><td>UK 6</td><td>39–40</td><td>24.8 cm</td></tr>
+          <tr><td>UK 7</td><td>41</td><td>25.7 cm</td></tr>
+          <tr><td>UK 8</td><td>42</td><td>26.4 cm</td></tr>
+          <tr><td>UK 9</td><td>43</td><td>27.3 cm</td></tr>
+          <tr><td>UK 10</td><td>44</td><td>27.9 cm</td></tr>
+          <tr><td>UK 11</td><td>45</td><td>28.9 cm</td></tr>
+        </tbody>
+      </table>
     </div>
-  </footer>
-
-  <!-- Shopping Bag Drawer -->
-  <div class="bag-backdrop" id="bagDrawerBackdrop" aria-hidden="true">
-    <aside class="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="bagDrawerTitle">
-      <div class="bag-header">
-        <h3 id="bagDrawerTitle">Your Gallery Bag</h3>
-        <button class="close-btn" id="closeBagBtn" aria-label="Close bag">&times;</button>
-      </div>
-      <div class="bag-items" id="bagItemsContainer"></div>
-      <div class="bag-footer">
-        <div class="bag-subtotal-row">
-          <span>Subtotal</span>
-          <strong id="bagSubtotal">$0</strong>
-        </div>
-        <p class="bag-shipping-note">Complimentary express shipping on orders $100+ &bull; Prices in USD.</p>
-        <div class="ss-drawer-btns">
-          <a href="cart.html" class="btn btn-outline-dark full-width">View Cart</a>
-          <a href="checkout.html" class="btn btn-primary full-width" id="checkoutBtn">Checkout</a>
-        </div>
-      </div>
-    </aside>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+  <div id="ssFooterMount"></div>
   <script src="data.js"></script>
+  <script src="store-config.js"></script>
   <script src="store-core.js"></script>
-  <script src="product-page.js"></script>
+  <script>
+    (function () {
+      const id = new URLSearchParams(window.location.search).get('id');
+      const prod = StepStore.getProductById(id) || PRODUCTS[0];
+      if (!prod) return;
+
+      document.title = `${prod.name} | ${StepStore.CFG.name}`;
+      document.getElementById('pdBread').innerHTML = `<a href="index.html">Home</a><span>/</span><a href="shop.html?cat=${encodeURIComponent(prod.category)}">${prod.category}</a><span>/</span><span>${prod.name}</span>`;
+
+      const photos = (prod.gallery && prod.gallery.length ? prod.gallery : [{ label: 'View', src: prod.image }]);
+      const sizes = prod.ukSizes || [{ displayLabel: 'UK 8', stock: prod.totalStock || 5 }];
+      let selectedSize = sizes.find((s) => s.stock > 0) || sizes[0];
+      let wished = StepStore.isWishlisted(prod.id);
+
+      const root = document.getElementById('pdRoot');
+      root.innerHTML = `
+        <div>
+          <div class="pd-v2-main-img" id="pdMainWrap" title="Click or move cursor to zoom">
+            <img id="pdMainImg" src="${photos[0].src}" alt="${prod.name}" />
+          </div>
+          <div class="pd-v2-thumbs" id="pdThumbs">
+            ${photos.map((ph, i) => `<button type="button" class="pd-v2-thumb ${i === 0 ? 'active' : ''}" data-src="${ph.src}" aria-label="${ph.label || 'Photo ' + (i+1)}"><img src="${ph.src}" alt="" /></button>`).join('')}
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="font-size:12px;color:var(--tan-dark);font-weight:600;">${prod.brand || StepStore.CFG.name} · ${prod.categoryLabel || ''}</div>
+          <h1 style="font-family:var(--font-serif);font-size:clamp(28px,3.2vw,40px);font-weight:600;line-height:1.12;">${prod.name}</h1>
+          <div style="font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;">${StepStore.fmtINR(prod.priceINR)} <span style="font-size:12px;font-weight:400;color:var(--ink-muted);">Inclusive of all taxes</span></div>
+          <p style="font-size:14px;color:var(--ink-soft);line-height:1.6;">${prod.storeDescription || prod.longDescription || ''}</p>
+
+          <div style="padding-top:8px;border-top:1px solid var(--border);">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:13px;">Select size (UK/India)</strong>
+              <button type="button" id="openSizeGuide" style="font-size:12px;color:var(--tan-dark);border-bottom:1px solid var(--tan);">Size guide</button>
+            </div>
+            <div class="pd-v2-sizes" id="pdSizes">
+              ${sizes.map((s) => `<button type="button" class="pd-v2-size ${s.displayLabel === selectedSize.displayLabel ? 'active' : ''}" data-size="${s.displayLabel}" ${s.stock <= 0 ? 'disabled' : ''}>${s.displayLabel}</button>`).join('')}
+            </div>
+            <div id="pdStockMsg" style="font-size:12px;margin-top:8px;color:${selectedSize.stock > 0 ? 'var(--green)' : 'var(--red)'};">
+              ${selectedSize.stock > 0 ? `${selectedSize.stock} in stock` : 'Out of stock in this size'}
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+            <button type="button" class="btn btn-primary" id="pdAddBtn" ${selectedSize.stock <= 0 ? 'disabled' : ''}>Add to cart</button>
+            <button type="button" class="btn btn-tan" id="pdBuyBtn" ${selectedSize.stock <= 0 ? 'disabled' : ''}>Buy now</button>
+            <button type="button" class="btn btn-outline-dark" id="pdWishBtn">${wished ? 'Saved' : 'Save'}</button>
+          </div>
+
+          <div style="padding:14px;background:var(--beige);border-radius:10px;border:1px solid var(--border);margin-top:6px;">
+            <label for="pinInput" style="display:block;font-size:12px;font-weight:600;margin-bottom:6px;">Check delivery by PIN code</label>
+            <div style="display:flex;gap:8px;">
+              <input id="pinInput" class="ss-input" maxlength="6" placeholder="Enter 6-digit PIN code" style="max-width:210px;" />
+              <button type="button" class="btn btn-outline-dark" id="pinCheckBtn">Check</button>
+            </div>
+            <div id="pinMsg" style="font-size:12px;margin-top:8px;color:var(--ink-soft);"></div>
+          </div>
+
+          ${prod.material || prod.color ? `<div style="font-size:13px;color:var(--ink-soft);border-top:1px solid var(--border);padding-top:12px;">${prod.color ? `<strong>Colour:</strong> ${prod.color} &nbsp;·&nbsp; ` : ''}${prod.material ? `<strong>Material:</strong> ${prod.material}` : ''}</div>` : ''}
+        </div>
+      `;
+
+      // Zoom interaction
+      const mainWrap = document.getElementById('pdMainWrap');
+      const mainImg = document.getElementById('pdMainImg');
+      mainWrap.addEventListener('click', () => mainWrap.classList.toggle('zoomed'));
+      mainWrap.addEventListener('mousemove', (e) => {
+        if (!mainWrap.classList.contains('zoomed')) return;
+        const r = mainWrap.getBoundingClientRect();
+        mainImg.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+      });
+
+      document.getElementById('pdThumbs').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-src]'); if (!b) return;
+        mainImg.src = b.dataset.src;
+        mainWrap.classList.remove('zoomed');
+        document.querySelectorAll('.pd-v2-thumb').forEach((t) => t.classList.toggle('active', t === b));
+      });
+
+      document.getElementById('pdSizes').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-size]'); if (!b || b.disabled) return;
+        selectedSize = sizes.find((s) => s.displayLabel === b.dataset.size) || selectedSize;
+        document.querySelectorAll('.pd-v2-size').forEach((x) => x.classList.toggle('active', x === b));
+        document.getElementById('pdStockMsg').textContent = selectedSize.stock > 0 ? `${selectedSize.stock} in stock` : 'Out of stock';
+      });
+
+      document.getElementById('pdAddBtn').addEventListener('click', () => {
+        StepStore.addToCart(prod.id, { size: selectedSize.displayLabel, color: prod.color });
+        StepStore.openGlobalBagDrawer();
+      });
+      document.getElementById('pdBuyBtn').addEventListener('click', () => {
+        StepStore.addToCart(prod.id, { size: selectedSize.displayLabel, color: prod.color, silent: true });
+        window.location.href = 'checkout.html';
+      });
+      document.getElementById('pdWishBtn').addEventListener('click', (e) => {
+        const saved = StepStore.toggleWishlist(prod.id);
+        e.target.textContent = saved ? 'Saved' : 'Save';
+      });
+
+      document.getElementById('pinCheckBtn').addEventListener('click', () => {
+        const res = StepStore.checkPinCode(document.getElementById('pinInput').value);
+        const msg = document.getElementById('pinMsg');
+        msg.textContent = res.message;
+        msg.style.color = res.ok ? 'var(--green)' : 'var(--red)';
+      });
+
+      // Size guide modal
+      const sg = document.getElementById('sizeGuideModal');
+      document.getElementById('openSizeGuide').addEventListener('click', () => sg.classList.add('open'));
+      document.getElementById('closeSizeGuide').addEventListener('click', () => sg.classList.remove('open'));
+      sg.addEventListener('click', (e) => { if (e.target === sg) sg.classList.remove('open'); });
+
+      // Genuine-only reviews (zero fake defaults)
+      function renderReviews() {
+        const list = StepStore.getReviews(prod.id);
+        document.getElementById('pdReviewsSection').innerHTML = `
+          <div class="mall-head"><div><span class="mall-eyebrow">Customer feedback</span><h2 class="mall-title">Reviews (${list.length})</h2></div></div>
+          <div class="ss-reviews-grid">
+            <form class="ss-panel" id="revForm" style="display:flex;flex-direction:column;gap:10px;">
+              <h2 style="font-size:20px;">Write a review</h2>
+              <input class="ss-input" id="rName" placeholder="Your name" required />
+              <select class="ss-select" id="rRate" style="width:100%;">
+                <option value="5">5 — Excellent</option><option value="4">4 — Good</option>
+                <option value="3">3 — Fair</option><option value="2">2 — Below average</option><option value="1">1 — Poor</option>
+              </select>
+              <textarea class="ss-textarea" id="rBody" rows="3" placeholder="Share fit and comfort" required></textarea>
+              <button type="submit" class="btn btn-primary">Post review</button>
+            </form>
+            <div>
+              ${list.length === 0 ? '<div class="ss-empty-state"><p style="color:var(--ink-muted);">No reviews yet. Be the first customer to review this pair.</p></div>' : list.map((r) => `<article class="ss-review-card"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><strong>${r.author}</strong><span style="font-size:12px;color:var(--ink-muted);">${r.date}</span></div><div>${StepStore.renderStarsHTML(r.rating)}</div><p style="font-size:14px;color:var(--ink-soft);margin-top:6px;">${r.body}</p></article>`).join('')}
+            </div>
+          </div>`;
+        document.getElementById('revForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          StepStore.addReview(prod.id, { author: document.getElementById('rName').value.trim(), rating: document.getElementById('rRate').value, body: document.getElementById('rBody').value.trim() });
+          StepStore.showToast('Review added', 'success');
+          renderReviews();
+        });
+      }
+      renderReviews();
+
+      // Similar products
+      const sim = PRODUCTS.filter((p) => p.id !== prod.id && (p.category === prod.category || p.subcategory === prod.subcategory)).slice(0, 4);
+      const simGrid = document.getElementById('pdSimilar');
+      sim.forEach((p) => simGrid.appendChild(StepStore.createStoreProductCard(p)));
+    })();
+  </script>
 </body>
 </html>

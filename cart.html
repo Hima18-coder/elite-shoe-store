@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shopping Cart | StepStyle · ELITE SHOE GALLERY</title>
+  <title>Cart | Elite Shoe Gallery</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="store-ui.css" />
 </head>
@@ -16,56 +16,47 @@
   <main class="ss-page-main">
     <header class="ss-page-hero">
       <div class="container">
-        <nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Shopping Cart</span></nav>
+        <nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Cart</span></nav>
         <h1>Shopping Cart</h1>
-        <p>Free express shipping on orders over $100. All prices in USD ($).</p>
+        <p>Prices shown in ₹ (INR). Free delivery on orders above ₹1,499.</p>
       </div>
     </header>
-
     <div class="container" id="cartRoot"></div>
   </main>
 
   <div id="ssFooterMount"></div>
   <script src="data.js"></script>
+  <script src="store-config.js"></script>
   <script src="store-core.js"></script>
   <script>
     (function () {
       const root = document.getElementById('cartRoot');
-
       function render() {
-        const totals = StepStore.computeCartTotals();
-        if (totals.bag.length === 0) {
-          root.innerHTML = `
-            <div class="ss-empty-state">
-              <div class="ss-empty-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
-              <h2>Your cart is empty</h2>
-              <p style="color:var(--ss-ink-muted);margin:0.5rem 0 1.25rem;">Looks like you haven't added any pairs yet.</p>
-              <a href="shop.html" class="btn btn-primary">Start Shopping</a>
-            </div>`;
+        const t = StepStore.computeCartTotals();
+        if (t.bag.length === 0) {
+          root.innerHTML = `<div class="ss-empty-state"><h3>Your cart is empty</h3><p style="color:var(--ink-muted);margin:8px 0 18px;">Browse Women, Men, Kids and Accessories</p><a href="shop.html" class="btn btn-primary">Shop now</a></div>`;
           return;
         }
-
-        const freeShipLeft = Math.max(0, 100 - totals.subtotal);
+        const left = Math.max(0, StepStore.CFG.freeShippingThreshold - t.subtotal);
         root.innerHTML = `
           <div class="ss-two-col">
             <div class="ss-panel">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
-                <h2 style="margin:0;border:none;padding:0;">Items (${totals.itemCount})</h2>
-                <span style="font-size:0.82rem;color:${freeShipLeft === 0 ? 'var(--ss-green)' : 'var(--ss-ink-muted)'};font-weight:700;">
-                  ${freeShipLeft === 0 ? 'Free shipping applied' : `Add ${formatUSD(freeShipLeft)} more for free shipping`}
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+                <h2 style="margin:0;border:none;padding:0;">Items (${t.itemCount})</h2>
+                <span style="font-size:13px;color:${left === 0 ? 'var(--green)' : 'var(--ink-muted)'};font-weight:500;">
+                  ${left === 0 ? 'Free delivery applied' : `Add ${StepStore.fmtINR(left)} more for free delivery`}
                 </span>
               </div>
-              ${totals.bag.map((item) => `
+              ${t.bag.map((item) => `
                 <div class="ss-cart-row">
                   <a href="product.html?id=${encodeURIComponent(item.id)}"><img src="${item.image}" alt="${item.name}" /></a>
                   <div>
-                    <div class="ss-card-brand">${item.brand || 'StepStyle'}</div>
-                    <a href="product.html?id=${encodeURIComponent(item.id)}" style="font-weight:700;font-size:0.98rem;">${item.name}</a>
-                    <div style="font-size:0.82rem;color:var(--ss-ink-muted);margin:0.2rem 0;">Size: ${item.size} ${item.color ? `• Color: ${item.color}` : ''}</div>
-                    <button type="button" data-remove="${item.id}" data-size="${item.size}" style="font-size:0.78rem;color:#b91c1c;font-weight:700;margin-top:0.25rem;">Remove</button>
+                    <a href="product.html?id=${encodeURIComponent(item.id)}" style="font-weight:500;">${item.name}</a>
+                    <div style="font-size:12px;color:var(--ink-muted);margin:4px 0;">${item.size}${item.color ? ` · ${item.color}` : ''}</div>
+                    <button type="button" data-remove="${item.id}" data-size="${item.size}" style="font-size:12px;color:var(--red);font-weight:500;">Remove</button>
                   </div>
                   <div style="text-align:right;">
-                    <div style="font-weight:800;font-size:1.05rem;margin-bottom:0.5rem;">${formatUSD(item.priceUSD * item.qty)}</div>
+                    <div style="font-weight:600;margin-bottom:8px;font-variant-numeric:tabular-nums;">${StepStore.fmtINR(item.priceINR * item.qty)}</div>
                     <div class="bag-qty-controls">
                       <button type="button" class="qty-btn" data-qty="${item.id}" data-size="${item.size}" data-delta="-1">&minus;</button>
                       <span>${item.qty}</span>
@@ -77,44 +68,17 @@
             </div>
 
             <div class="ss-panel">
-              <h2>Order Summary</h2>
-              <div class="ss-summary-line"><span>Subtotal</span><strong>${formatUSD(totals.subtotal)}</strong></div>
-              <div class="ss-summary-line"><span>Shipping</span><strong>${totals.shipping === 0 ? 'FREE' : formatUSD(totals.shipping)}</strong></div>
-              ${totals.discount > 0 ? `<div class="ss-summary-line" style="color:var(--ss-green);"><span>Discount (${totals.promo.code})</span><strong>-${formatUSD(totals.discount)}</strong></div>` : ''}
-              <div class="ss-summary-line ss-summary-total"><span>Total (USD)</span><span>${formatUSD(totals.total)}</span></div>
-
-              <div class="ss-promo-row">
-                <input type="text" id="promoInput" class="ss-input" placeholder="Promo code (e.g. STEP10)" value="${totals.promo ? totals.promo.code : ''}" />
-                <button type="button" id="applyPromoBtn" class="btn btn-outline-dark" style="white-space:nowrap;">Apply</button>
-              </div>
-              <div style="font-size:0.76rem;color:var(--ss-ink-muted);margin-bottom:1.1rem;">Try: <strong>STEP10</strong>, <strong>WELCOME20</strong>, <strong>FREESHIP</strong>, <strong>ELITE25</strong></div>
-
-              <a href="checkout.html" class="btn btn-primary full-width" style="text-align:center;display:block;">Proceed to Checkout →</a>
-              <a href="shop.html" class="btn btn-outline-dark full-width" style="text-align:center;display:block;margin-top:0.65rem;">Continue Shopping</a>
+              <h2>Order summary</h2>
+              <div class="ss-summary-line"><span>Subtotal</span><strong>${StepStore.fmtINR(t.subtotal)}</strong></div>
+              <div class="ss-summary-line"><span>Delivery</span><strong>${t.shipping === 0 ? 'Free' : StepStore.fmtINR(t.shipping)}</strong></div>
+              <div class="ss-summary-line ss-summary-total"><span>Total</span><span>${StepStore.fmtINR(t.total)}</span></div>
+              <a href="checkout.html" class="btn btn-primary full-width" style="margin-top:16px;">Proceed to checkout</a>
+              <a href="shop.html" class="btn btn-outline-dark full-width" style="margin-top:8px;">Continue shopping</a>
             </div>
-          </div>
-        `;
-
-        root.querySelectorAll('[data-qty]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            StepStore.updateCartQty(btn.dataset.qty, btn.dataset.size, Number(btn.dataset.delta));
-            render();
-          });
-        });
-        root.querySelectorAll('[data-remove]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            StepStore.removeFromCart(btn.dataset.remove, btn.dataset.size);
-            render();
-          });
-        });
-        document.getElementById('applyPromoBtn')?.addEventListener('click', () => {
-          const code = document.getElementById('promoInput').value;
-          const res = StepStore.applyPromo(code);
-          StepStore.showToast(res.message, res.ok ? 'success' : 'error');
-          render();
-        });
+          </div>`;
+        root.querySelectorAll('[data-qty]').forEach((b) => b.addEventListener('click', () => { StepStore.updateCartQty(b.dataset.qty, b.dataset.size, Number(b.dataset.delta)); render(); }));
+        root.querySelectorAll('[data-remove]').forEach((b) => b.addEventListener('click', () => { StepStore.removeFromCart(b.dataset.remove, b.dataset.size); render(); }));
       }
-
       document.addEventListener('store:bag-updated', render);
       render();
     })();

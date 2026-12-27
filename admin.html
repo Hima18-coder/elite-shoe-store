@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Dashboard | Elite Shoe Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="store-ui.css" />
+  <style>
+    .adm-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .adm-table th, .adm-table td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    .adm-table th { color: var(--ink-muted); font-weight: 600; }
+    .adm-table-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body data-page="admin">
+  <div id="ssHeaderMount"></div>
+
+  <main class="ss-page-main">
+    <header class="ss-page-hero">
+      <div class="container">
+        <nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Owner dashboard</span></nav>
+        <h1>Owner Dashboard</h1>
+        <p>Add products, update stock and confirm orders. Confirming an order creates a shipment in <strong>test mode</strong> until your live delivery partner API key is added.</p>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="ss-tabs">
+        <button type="button" class="ss-tab-btn active" data-tab="orders">Orders</button>
+        <button type="button" class="ss-tab-btn" data-tab="stock">Update stock</button>
+        <button type="button" class="ss-tab-btn" data-tab="add">Add product</button>
+      </div>
+      <div id="adminRoot"></div>
+    </div>
+  </main>
+
+  <div id="ssFooterMount"></div>
+  <script src="data.js"></script>
+  <script src="store-config.js"></script>
+  <script src="store-core.js"></script>
+  <script>
+    (function () {
+      const root = document.getElementById('adminRoot');
+      let tab = 'orders';
+
+      function render() {
+        document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+
+        if (tab === 'orders') {
+          const orders = StepStore.getOrders();
+          if (orders.length === 0) {
+            root.innerHTML = `<div class="ss-empty-state"><h3>No orders yet</h3><p style="color:var(--ink-muted);margin-top:6px;">Place a test order from checkout to test confirming and shipment creation.</p><a href="shop.html" class="btn btn-primary" style="margin-top:14px;">Go to shop</a></div>`;
+            return;
+          }
+          root.innerHTML = `
+            <div class="ss-panel adm-table-wrap">
+              <h2>Orders (${orders.length})</h2>
+              <table class="adm-table">
+                <thead><tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status / Shipment</th><th>Action</th></tr></thead>
+                <tbody>
+                  ${orders.map((o) => `
+                    <tr>
+                      <td><strong>${o.id}</strong></td>
+                      <td>${o.shippingAddress ? o.shippingAddress.name : '—'}<br><span style="color:var(--ink-muted);font-size:12px;">${o.shippingAddress ? o.shippingAddress.city + ' ' + o.shippingAddress.pin : ''}</span></td>
+                      <td style="font-variant-numeric:tabular-nums;">${StepStore.fmtINR(o.total)}</td>
+                      <td>${o.paymentMethod}</td>
+                      <td>${o.status}${o.shipment ? `<br><span style="font-size:12px;color:var(--green);">AWB: ${o.shipment.awb} (${o.shipment.mode})</span>` : ''}</td>
+                      <td>
+                        ${o.statusStep < 2
+                          ? `<button type="button" class="btn btn-tan" style="padding:6px 12px;font-size:12px;" data-confirm="${o.id}">Confirm &amp; create shipment</button>`
+                          : `<button type="button" class="btn btn-outline-dark" style="padding:6px 12px;font-size:12px;" data-ship="${o.id}">Mark delivered</button>`}
+                      </td>
+                    </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>`;
+          root.querySelectorAll('[data-confirm]').forEach((b) => b.addEventListener('click', () => {
+            const updated = StepStore.confirmOrderAndCreateShipment(b.dataset.confirm);
+            StepStore.showToast(`Confirmed. Shipment ${updated.shipment.awb} created (${updated.shipment.mode})`, 'success');
+            render();
+          }));
+          root.querySelectorAll('[data-ship]').forEach((b) => b.addEventListener('click', () => {
+            StepStore.updateOrderStatusStep(b.dataset.ship, 4, 'Delivered');
+            StepStore.showToast('Order marked delivered', 'success');
+            render();
+          }));
+        } else if (tab === 'stock') {
+          root.innerHTML = `
+            <div class="ss-panel adm-table-wrap">
+              <h2>Inventory stock (first 30 items)</h2>
+              <table class="adm-table">
+                <thead><tr><th>ID</th><th>Product</th><th>Price</th><th>Stock</th><th>Update</th></tr></thead>
+                <tbody>
+                  ${PRODUCTS.slice(0, 30).map((p) => `
+                    <tr>
+                      <td>${p.id}</td>
+                      <td><strong>${p.name}</strong><br><span style="font-size:12px;color:var(--ink-muted);">${p.categoryLabel || p.category}</span></td>
+                      <td style="font-variant-numeric:tabular-nums;">${StepStore.fmtINR(p.priceINR)}</td>
+                      <td><input type="number" min="0" class="ss-input" style="width:84px;padding:6px 8px;" id="stk-${p.id}" value="${p.totalStock ?? 10}" /></td>
+                      <td><button type="button" class="btn btn-outline-dark" style="padding:6px 12px;font-size:12px;" data-save-stock="${p.id}">Save</button></td>
+                    </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>`;
+          root.querySelectorAll('[data-save-stock]').forEach((b) => b.addEventListener('click', () => {
+            const val = document.getElementById('stk-' + b.dataset.saveStock).value;
+            StepStore.updateOwnerStock(b.dataset.saveStock, val);
+            StepStore.showToast(`Updated stock for ${b.dataset.saveStock}`, 'success');
+          }));
+        } else {
+          root.innerHTML = `
+            <form class="ss-panel" id="addProdForm" style="max-width:680px;">
+              <h2>Add new product</h2>
+              <div class="ss-form-grid">
+                <div class="ss-field ss-form-full"><label>Product name *</label><input class="ss-input" id="npName" required placeholder="e.g. Tan Block Heel Sandal" /></div>
+                <div class="ss-field"><label>Brand *</label><input class="ss-input" id="npBrand" required placeholder="e.g. Bata" /></div>
+                <div class="ss-field"><label>Department</label><select class="ss-select" id="npCat" style="width:100%;"><option value="women">Women</option><option value="men">Men</option><option value="kids">Kids</option><option value="unisex">Unisex</option><option value="belts">Belts</option><option value="bags">Bags</option></select></div>
+                <div class="ss-field"><label>Type</label><select class="ss-select" id="npSub" style="width:100%;"><option value="casual">Casual</option><option value="formal">Formal</option><option value="sports">Sports</option><option value="daily-use">Daily Use</option><option value="semi-formal">Semi Formal</option></select></div>
+                <div class="ss-field"><label>Price (₹ INR) *</label><input class="ss-input" type="number" id="npPrice" required min="100" placeholder="1899" /></div>
+                <div class="ss-field"><label>Stock quantity *</label><input class="ss-input" type="number" id="npStock" required min="0" value="10" /></div>
+                <div class="ss-field"><label>Colour</label><input class="ss-input" id="npColor" placeholder="Tan" /></div>
+                <div class="ss-field ss-form-full"><label>Image URL or relative path</label><input class="ss-input" id="npImg" value="assets/images/bestseller-1.jpg" /></div>
+                <div class="ss-field ss-form-full"><label>Short description</label><textarea class="ss-textarea" id="npDesc" rows="3"></textarea></div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="margin-top:16px;">Add product to catalog</button>
+            </form>`;
+          document.getElementById('addProdForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const prod = StepStore.addOwnerProduct({
+              name: document.getElementById('npName').value.trim(),
+              brand: document.getElementById('npBrand').value.trim(),
+              category: document.getElementById('npCat').value,
+              subcategory: document.getElementById('npSub').value,
+              price: document.getElementById('npPrice').value,
+              stock: document.getElementById('npStock').value,
+              color: document.getElementById('npColor').value.trim() || 'Tan',
+              image: document.getElementById('npImg').value.trim(),
+              description: document.getElementById('npDesc').value.trim(),
+            });
+            StepStore.showToast(`Added "${prod.name}" (${StepStore.fmtINR(prod.priceINR)})`, 'success');
+            e.target.reset();
+          });
+        }
+      }
+
+      document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; render(); }));
+      render();
+    })();
+  </script>
+</body>
+</html>

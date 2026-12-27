@@ -3,478 +3,318 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ELITE SHOE GALLERY — Luxury Footwear, Leather Goods & Athletic Performance</title>
-  <meta name="description" content="ELITE SHOE GALLERY curates handcrafted footwear for Men, Women, Kids, and Unisex, alongside Italian leather Belts, Bags, Supplementary care, and Sports Mode On athletic shoes." />
+  <title>Elite Shoe Gallery — Footwear for Women, Men and Kids</title>
+  <meta name="description" content="Shop curated footwear for Women, Men and Kids — heels, flats, sneakers, formals, sandals and sports shoes. All prices in ₹ (INR)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="store-ui.css" />
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 </head>
-<body>
-  <!-- ========== OPENING 3D SCROLL HERO WITH OVERLAID NAVIGATION ========== -->
-  <div class="hero-scroll-track" id="heroScrollTrack">
-    <header class="hero-wrapper hero-stage-snp" id="top">
-      <nav class="navbar navbar-light-hero" id="navbar" aria-label="Primary Navigation">
-        <div class="nav-inner">
-          <a href="#top" class="brand-logo" id="brandLogo">
-            <img src="assets/images/elite-logo.png" alt="ELITE SHOE GALLERY" class="brand-logo-img" />
-          </a>
-
-          <ul class="nav-links" id="navLinks">
-            <li><a href="category.html?cat=men" class="nav-link" id="nav-men">Men</a></li>
-            <li><a href="category.html?cat=women" class="nav-link" id="nav-women">Women</a></li>
-            <li><a href="category.html?cat=kids" class="nav-link" id="nav-kids">Kids</a></li>
-            <li><a href="category.html?cat=unisex" class="nav-link" id="nav-unisex">Unisex</a></li>
-            <li><a href="category.html?cat=belts" class="nav-link" id="nav-belts">Belts</a></li>
-            <li><a href="category.html?cat=bags" class="nav-link" id="nav-bags">Bags</a></li>
-            <li><a href="category.html?cat=supplementary" class="nav-link" id="nav-supplementary">Supplementary</a></li>
-            <li><a href="#store-locations" class="nav-link" id="nav-locations">Store Locations</a></li>
-          </ul>
-
-          <div class="nav-actions">
-            <form class="ss-nav-search" action="search.html" role="search">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="search" name="q" id="ssHomeSearchInput" placeholder="Search shoes, brands..." autocomplete="off" aria-label="Search shoes" />
-              <div class="ss-search-dropdown" id="ssHomeSearchDropdown"></div>
-            </form>
-            <button class="icon-btn" id="searchToggleBtn" aria-label="Search catalog">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            </button>
-            <a href="wishlist.html" class="icon-btn ss-icon-link" aria-label="Wishlist">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              <span class="bag-count ss-wish-badge" style="display:none;">0</span>
-            </a>
-            <a href="account.html" class="icon-btn ss-icon-link" aria-label="My account">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            </a>
-            <button class="icon-btn bag-btn" id="bagToggleBtn" aria-label="Open shopping bag">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-              <span class="bag-count" id="bagCount">0</span>
-            </button>
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
-              <span></span>
-              <span></span>
-              <span></span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Mobile Drawer Menu -->
-        <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-          <ul class="mobile-nav-list">
-            <li><a href="category.html?cat=men" class="mobile-nav-link">Men</a></li>
-            <li><a href="category.html?cat=women" class="mobile-nav-link">Women</a></li>
-            <li><a href="category.html?cat=kids" class="mobile-nav-link">Kids</a></li>
-            <li><a href="category.html?cat=unisex" class="mobile-nav-link">Unisex</a></li>
-            <li><a href="category.html?cat=belts" class="mobile-nav-link">Belts</a></li>
-            <li><a href="category.html?cat=bags" class="mobile-nav-link">Bags</a></li>
-            <li><a href="category.html?cat=supplementary" class="mobile-nav-link">Supplementary</a></li>
-            <li><a href="shop.html" class="mobile-nav-link">Shop All Footwear</a></li>
-            <li><a href="wishlist.html" class="mobile-nav-link">Wishlist</a></li>
-            <li><a href="cart.html" class="mobile-nav-link">Shopping Cart</a></li>
-            <li><a href="account.html" class="mobile-nav-link">My Account</a></li>
-            <li><a href="about.html" class="mobile-nav-link">About &amp; Contact</a></li>
-            <li><a href="#store-locations" class="mobile-nav-link" id="mobileLocationsLink">Store Locations</a></li>
-          </ul>
-        </div>
-      </nav>
-
-      <!-- Backdrop radial tints per category -->
-      <div class="snp-hero-bg-layer" id="snpHeroBg" aria-hidden="true"></div>
-
-      <!-- View-Only 3D Scroll Hero: Category Word Above + Transparent Cutout Shoe -->
-      <div class="snp-hero-stage" id="snpHeroStage">
-        <div class="snp-word-layer" aria-hidden="true">
-          <span class="snp-cat-word" data-hero-word="0" data-word-tone="sports">SPORTS?</span>
-          <span class="snp-cat-word" data-hero-word="1" data-word-tone="formals">FORMALS?</span>
-          <span class="snp-cat-word" data-hero-word="2" data-word-tone="kids">KIDS?</span>
-        </div>
-
-        <div class="snp-hero-float" id="snpHeroFloat">
-          <div class="snp-hero-tilt" id="snpHeroTilt">
-            <img src="assets/images/hero-sports.png" alt="Sports — Apex Carbon Marathon" class="snp-hero-shoe" data-hero-shoe="0" draggable="false" />
-            <img src="assets/images/hero-formals.png" alt="Formals — Brera Chelsea Boot" class="snp-hero-shoe" data-hero-shoe="1" draggable="false" />
-            <img src="assets/images/hero-kids.png" alt="Kids — Junior Velocity Runner" class="snp-hero-shoe" data-hero-shoe="2" draggable="false" />
-          </div>
-          <span class="snp-hero-floor" id="snpHeroFloor" aria-hidden="true"></span>
-        </div>
-      </div>
-
-      <a href="#best-sellers" class="scroll-cue scroll-cue-dark" aria-label="Scroll to explore">
-        <span>SCROLL</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-      </a>
-    </header>
-  </div>
+<body data-page="home">
+  <!-- 1. Thin Offer Bar + 2. Header -->
+  <div id="ssHeaderMount"></div>
 
   <main>
-    <!-- ========== 1. BEST SELLING PRODUCTS (HORIZONTAL SLIDER) ========== -->
-    <section class="section best-sellers-section" id="best-sellers" aria-labelledby="bestSellersHeading">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-eyebrow">MOST COVETED</span>
-            <h2 class="section-title" id="bestSellersHeading">Best Selling Products</h2>
+    <!-- 3. Wide Hero Banner Slider (max 3 slides, one headline + Shop now) -->
+    <section class="mall-hero" aria-label="Featured collections">
+      <div class="mall-hero-track" id="mallHeroTrack">
+        <div class="mall-hero-slide">
+          <div class="mall-hero-copy">
+            <h1>Everyday pace, refined</h1>
+            <a href="shop.html?sub=sports" class="btn btn-primary">Shop now</a>
           </div>
-          <div class="slider-controls">
-            <span class="slider-counter" id="bestSellerCounter">01 / 06</span>
-            <button class="slider-arrow" id="bestSellerPrev" aria-label="Previous best sellers">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-            </button>
-            <button class="slider-arrow" id="bestSellerNext" aria-label="Next best sellers">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
+          <div class="mall-hero-visual">
+            <img src="assets/images/hero-sports.png" alt="Performance running shoe" />
+            <div class="mall-floor-reflection" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="mall-hero-slide">
+          <div class="mall-hero-copy">
+            <h1>Crafted for formal hours</h1>
+            <a href="shop.html?sub=formal" class="btn btn-primary">Shop now</a>
+          </div>
+          <div class="mall-hero-visual">
+            <img src="assets/images/hero-formals.png" alt="Formal leather Chelsea boot" />
+            <div class="mall-floor-reflection" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="mall-hero-slide">
+          <div class="mall-hero-copy">
+            <h1>Made for growing feet</h1>
+            <a href="shop.html?cat=kids" class="btn btn-primary">Shop now</a>
+          </div>
+          <div class="mall-hero-visual">
+            <img src="assets/images/hero-kids.png" alt="Kids lightweight everyday sneaker" />
+            <div class="mall-floor-reflection" aria-hidden="true"></div>
           </div>
         </div>
       </div>
 
-      <div class="slider-viewport">
-        <div class="horizontal-slider" id="bestSellerTrack" tabindex="0" role="region" aria-label="Best selling products carousel">
-          <!-- Populated dynamically by app.js for clean data-driven interaction -->
-        </div>
-      </div>
-
-      <div class="container">
-        <div class="slider-progress-track" aria-hidden="true">
-          <div class="slider-progress-fill" id="bestSellerProgress"></div>
-        </div>
+      <div class="mall-hero-dots" id="mallHeroDots" aria-label="Hero slides">
+        <button type="button" class="mall-hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+        <button type="button" class="mall-hero-dot" data-slide="1" aria-label="Slide 2"></button>
+        <button type="button" class="mall-hero-dot" data-slide="2" aria-label="Slide 3"></button>
       </div>
     </section>
 
-    <!-- ========== 2. PICTURED RECTANGLE: FOR HIM / FOR HER ========== -->
-    <section class="section split-gender-section" id="for-him-her" aria-label="For Him and For Her Collections">
+    <!-- 4. Round Category Shortcuts -->
+    <section class="mall-section" aria-label="Quick categories">
       <div class="container">
-        <div class="split-rectangle">
-          <!-- Left Side: FOR HIM -->
-          <a href="category.html?cat=men" class="split-panel split-him" id="splitForHim">
-            <img
-              src="assets/images/for-him.jpg"
-              alt="For Him — tailored charcoal trousers paired with cognac leather minimalist sneakers"
-              class="split-img"
-              loading="lazy"
-            />
-            <div class="split-overlay"></div>
-            <div class="split-caption">
-              <span class="split-tag">MENSWEAR EDIT</span>
-              <h2 class="split-heading">For Him</h2>
-              <p class="split-desc">Hand-burnished boots, suede loafers &amp; court icons.</p>
-              <span class="split-cta">
-                Shop Men's Collection
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </span>
-            </div>
+        <div class="mall-rounds">
+          <a href="shop.html?cat=women&sub=formal" class="mall-round-card">
+            <div class="mall-round-img"><img src="assets/images/for-her.jpg" alt="Heels" loading="lazy" /></div>
+            <span>Heels</span>
           </a>
-
-          <!-- Right Side: FOR HER -->
-          <a href="category.html?cat=women" class="split-panel split-her" id="splitForHer">
-            <img
-              src="assets/images/for-her.jpg"
-              alt="For Her — ivory linen trousers with sculptural cream leather mules and trainers"
-              class="split-img"
-              loading="lazy"
-            />
-            <div class="split-overlay"></div>
-            <div class="split-caption">
-              <span class="split-tag">WOMENSWEAR EDIT</span>
-              <h2 class="split-heading">For Her</h2>
-              <p class="split-desc">Sculptural heels, supple mules &amp; refined runners.</p>
-              <span class="split-cta">
-                Shop Women's Collection
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </span>
-            </div>
+          <a href="shop.html?cat=women&sub=casual" class="mall-round-card">
+            <div class="mall-round-img"><img src="assets/images/bestseller-3.jpg" alt="Flats" loading="lazy" /></div>
+            <span>Flats</span>
+          </a>
+          <a href="shop.html?sub=casual" class="mall-round-card">
+            <div class="mall-round-img"><img src="assets/images/bestseller-1.jpg" alt="Sneakers" loading="lazy" /></div>
+            <span>Sneakers</span>
+          </a>
+          <a href="shop.html?sub=formal" class="mall-round-card">
+            <div class="mall-round-img"><img src="assets/images/bestseller-2.jpg" alt="Formals" loading="lazy" /></div>
+            <span>Formals</span>
+          </a>
+          <a href="shop.html?sub=daily-use" class="mall-round-card">
+            <div class="mall-round-img"><img src="assets/images/bestseller-6.jpg" alt="Sandals" loading="lazy" /></div>
+            <span>Sandals</span>
+          </a>
+          <a href="shop.html?sub=sports" class="mall-round-card">
+            <div class="mall-round-img"><img src="assets/images/runner-1.jpg" alt="Sports" loading="lazy" /></div>
+            <span>Sports</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- ========== 3. SPORTS MODE ON & DYNAMIC SUBCATEGORY SHOWCASE ========== -->
-    <section class="section sports-mode-section" id="sports-mode" data-mode-theme="sports" aria-labelledby="sportsModeHeading">
+    <!-- 5. The Storefronts (3 gently arched cards) -->
+    <section class="mall-section mall-section-beige" aria-labelledby="storefrontsHeading">
       <div class="container">
-        <div class="section-header sports-header">
+        <div class="mall-head">
           <div>
-            <div class="sports-status-row">
-              <span class="pulse-indicator" aria-hidden="true"></span>
-              <span class="sports-eyebrow" id="sportsModeEyebrow">HIGH VELOCITY &bull; FAST MOVING</span>
-            </div>
-            <h2 class="sports-title" id="sportsModeHeading">SPORTS MODE ON</h2>
-            <p class="sports-subtitle" id="sportsModeSubtitle">
-              Our fastest-moving athletic silhouettes — engineered for marathon pace, trail grip, and explosive court agility.
-            </p>
-          </div>
-          <div class="slider-controls sports-controls">
-            <button class="slider-arrow dark-arrow" id="sportsPrev" aria-label="Previous shoes in this subcategory">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-            </button>
-            <button class="slider-arrow dark-arrow" id="sportsNext" aria-label="Next shoes in this subcategory">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
+            <span class="mall-eyebrow">Browse by department</span>
+            <h2 class="mall-title" id="storefrontsHeading">The Storefronts</h2>
           </div>
         </div>
-
-        <!-- Horizontal Subcategory Switcher (scroll horizontally or click to switch mode, heading & colours) -->
-        <div class="mode-subcat-bar" aria-label="Switch shoe subcategory">
-          <button type="button" class="mode-subcat-nav" id="modePrevSubcat" aria-label="Previous subcategory">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <div class="mode-subcat-rail" id="modeSubcatRail" role="tablist" aria-label="Subcategories">
-            <!-- Populated dynamically by app.js -->
-          </div>
-          <button type="button" class="mode-subcat-nav" id="modeNextSubcat" aria-label="Next subcategory">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-          <a href="subcategory.html?sub=sports" class="mode-view-all" id="modeViewAllLink">
-            Explore All
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        <div class="mall-storefronts">
+          <a href="shop.html?cat=women" class="mall-arch-card">
+            <div class="mall-arch-media"><img src="assets/images/for-her.jpg" alt="Women footwear storefront" loading="lazy" /></div>
+            <div class="mall-arch-body">
+              <h3>Women</h3>
+              <span>Explore collection</span>
+            </div>
+          </a>
+          <a href="shop.html?cat=men" class="mall-arch-card">
+            <div class="mall-arch-media"><img src="assets/images/for-him.jpg" alt="Men footwear storefront" loading="lazy" /></div>
+            <div class="mall-arch-body">
+              <h3>Men</h3>
+              <span>Explore collection</span>
+            </div>
+          </a>
+          <a href="shop.html?cat=kids" class="mall-arch-card">
+            <div class="mall-arch-media"><img src="assets/images/runner-2.jpg" alt="Kids footwear storefront" loading="lazy" /></div>
+            <div class="mall-arch-body">
+              <h3>Kids</h3>
+              <span>Explore collection</span>
+            </div>
           </a>
         </div>
       </div>
+    </section>
 
-      <div class="slider-viewport">
-        <div class="horizontal-slider sports-slider" id="sportsTrack" tabindex="0" role="region" aria-label="Subcategory best sellers carousel">
-          <!-- Populated dynamically by app.js -->
+    <!-- 6. Best Sellers Carousel -->
+    <section class="mall-section" aria-labelledby="bestSellersHeading">
+      <div class="container">
+        <div class="mall-head">
+          <div>
+            <span class="mall-eyebrow">Popular in store</span>
+            <h2 class="mall-title" id="bestSellersHeading">Best Sellers</h2>
+          </div>
+          <a href="shop.html" class="mall-link">View all</a>
+        </div>
+        <div class="mall-carousel" id="mallBestSellers"></div>
+      </div>
+    </section>
+
+    <!-- 7. Shop by Occasion -->
+    <section class="mall-section mall-section-beige" aria-labelledby="occasionHeading">
+      <div class="container">
+        <div class="mall-head">
+          <div>
+            <span class="mall-eyebrow">Curated edits</span>
+            <h2 class="mall-title" id="occasionHeading">Shop by Occasion</h2>
+          </div>
+        </div>
+        <div class="mall-occasions">
+          <a href="shop.html?sub=formal" class="mall-occ-card">
+            <img src="assets/images/bestseller-2.jpg" alt="Office footwear" loading="lazy" />
+            <span class="mall-occ-label">Office</span>
+          </a>
+          <a href="shop.html?sub=casual" class="mall-occ-card">
+            <img src="assets/images/bestseller-1.jpg" alt="Casual footwear" loading="lazy" />
+            <span class="mall-occ-label">Casual</span>
+          </a>
+          <a href="shop.html?sub=semi-formal" class="mall-occ-card">
+            <img src="assets/images/bestseller-3.jpg" alt="Festive footwear" loading="lazy" />
+            <span class="mall-occ-label">Festive</span>
+          </a>
+          <a href="shop.html?sub=formal" class="mall-occ-card">
+            <img src="assets/images/bestseller-4.jpg" alt="Wedding footwear" loading="lazy" />
+            <span class="mall-occ-label">Wedding</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- ========== CATEGORY HIGHLIGHTS ========== -->
-    <section class="section" id="category-highlights" aria-labelledby="catHighlightsHeading" style="padding-bottom: 1.5rem;">
+    <!-- 8. New Arrivals Grid -->
+    <section class="mall-section" aria-labelledby="newArrivalsHeading">
       <div class="container">
-        <div class="section-header">
+        <div class="mall-head">
           <div>
-            <span class="section-eyebrow">SHOP BY CATEGORY</span>
-            <h2 class="section-title" id="catHighlightsHeading">Explore Every Stride</h2>
+            <span class="mall-eyebrow">Fresh on the shelves</span>
+            <h2 class="mall-title" id="newArrivalsHeading">New Arrivals</h2>
           </div>
-          <a href="shop.html" class="btn btn-outline-dark">View All 130+ Pairs →</a>
+          <a href="shop.html?sort=newest" class="mall-link">See all</a>
         </div>
-        <div class="ss-cat-highlights-grid">
-          <a href="category.html?cat=men" class="ss-cat-chip-card"><img src="assets/images/for-him.jpg" alt="Men" loading="lazy" /><span>Men</span></a>
-          <a href="category.html?cat=women" class="ss-cat-chip-card"><img src="assets/images/for-her.jpg" alt="Women" loading="lazy" /><span>Women</span></a>
-          <a href="category.html?cat=kids" class="ss-cat-chip-card"><img src="assets/images/runner-2.jpg" alt="Kids" loading="lazy" /><span>Kids</span></a>
-          <a href="subcategory.html?sub=sports" class="ss-cat-chip-card"><img src="assets/images/runner-1.jpg" alt="Sports" loading="lazy" /><span>Sports</span></a>
-          <a href="subcategory.html?sub=casual" class="ss-cat-chip-card"><img src="assets/images/bestseller-1.jpg" alt="Casual" loading="lazy" /><span>Casual</span></a>
-          <a href="subcategory.html?sub=daily-use" class="ss-cat-chip-card"><img src="assets/images/bestseller-6.jpg" alt="Sneakers" loading="lazy" /><span>Sneakers</span></a>
-          <a href="subcategory.html?sub=formal" class="ss-cat-chip-card"><img src="assets/images/bestseller-2.jpg" alt="Formal" loading="lazy" /><span>Formal</span></a>
+        <div class="ss-new-grid" id="mallNewArrivals"></div>
+      </div>
+    </section>
+
+    <!-- 9. Brands We Stock -->
+    <section class="mall-section mall-section-beige" aria-labelledby="brandsHeading">
+      <div class="container">
+        <div class="mall-head">
+          <div>
+            <span class="mall-eyebrow">Authorized retail stock</span>
+            <h2 class="mall-title" id="brandsHeading">Brands we stock</h2>
+          </div>
+        </div>
+        <div class="mall-brands" id="mallBrands"></div>
+      </div>
+    </section>
+
+    <!-- 10. Visit Our Store -->
+    <section class="mall-section" id="visit-store" aria-labelledby="visitHeading">
+      <div class="container">
+        <div class="mall-head">
+          <div>
+            <span class="mall-eyebrow">Local retail flagship</span>
+            <h2 class="mall-title" id="visitHeading">Visit Our Store</h2>
+          </div>
+        </div>
+        <div class="mall-visit-grid">
+          <div class="mall-visit-photo">
+            <img src="assets/images/storefront.jpg" alt="Elite Shoe Gallery storefront at Rajaji Avenue, Arcot Road, Valasaravakkam, Chennai" loading="lazy" />
+          </div>
+          <div class="mall-visit-info">
+            <h3 style="font-family:var(--font-serif);font-size:28px;font-weight:600;" id="visitShopName">Elite Shoe Gallery</h3>
+            <p style="font-size:14px;color:var(--ink-soft);" id="visitAddress"></p>
+            <p style="font-size:14px;color:var(--ink-soft);" id="visitHours"></p>
+            <p style="font-size:14px;color:var(--ink-soft);" id="visitPhone"></p>
+            <div class="mall-map-frame" id="visitMap">Add your Google Maps embed URL in store-config.js</div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px;">
+              <a href="contact.html" class="btn btn-tan" id="visitWhatsAppBtn">Message on WhatsApp</a>
+              <a href="contact.html" class="btn btn-outline-dark">Contact store</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ========== NEW ARRIVALS ========== -->
-    <section class="section" id="new-arrivals" aria-labelledby="newArrivalsHeading" style="padding-top: 2rem;">
-      <div class="container">
-        <div class="section-header">
+    <!-- 11. Trust Strip -->
+    <section class="container" aria-label="Store assurances">
+      <div class="mall-trust">
+        <div class="mall-trust-item">
+          <span class="mall-trust-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>
           <div>
-            <span class="section-eyebrow">JUST DROPPED</span>
-            <h2 class="section-title" id="newArrivalsHeading">New Arrivals</h2>
+            <h4>Reliable local &amp; pan-India delivery</h4>
+            <p id="trustDelivery">Free delivery on orders above ₹1,499</p>
           </div>
-          <a href="shop.html?sort=newest" class="btn btn-outline-dark">Shop New Drops →</a>
         </div>
-        <div class="ss-new-grid" id="newArrivalsGrid"></div>
-      </div>
-    </section>
-
-    <!-- ========== BRAND SHOWCASE ========== -->
-    <section class="section" id="brand-showcase" aria-labelledby="brandShowcaseHeading" style="background: var(--ss-stone);">
-      <div class="container">
-        <div class="section-header">
+        <div class="mall-trust-item">
+          <span class="mall-trust-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span>
           <div>
-            <span class="section-eyebrow">OFFICIAL &amp; CURATED</span>
-            <h2 class="section-title" id="brandShowcaseHeading">Top Brands</h2>
+            <h4>Easy size exchanges</h4>
+            <p id="trustReturns">7-day unworn exchange at the store or online</p>
           </div>
-          <a href="shop.html" class="btn btn-outline-dark">All Brands →</a>
         </div>
-        <div class="ss-brand-strip">
-          <a href="shop.html?brand=Nike" class="ss-brand-tile">Nike</a>
-          <a href="shop.html?brand=Adidas" class="ss-brand-tile">Adidas</a>
-          <a href="shop.html?brand=Puma" class="ss-brand-tile">Puma</a>
-          <a href="shop.html?brand=ASICS" class="ss-brand-tile">ASICS</a>
-          <a href="shop.html?brand=Skechers" class="ss-brand-tile">Skechers</a>
-          <a href="shop.html?brand=Reebok" class="ss-brand-tile">Reebok</a>
-          <a href="shop.html?brand=Converse" class="ss-brand-tile">Converse</a>
-          <a href="shop.html?brand=Vans" class="ss-brand-tile">Vans</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== 4. STORE LOCATIONS ========== -->
-    <section class="section locations-section" id="store-locations" aria-labelledby="locationsHeading">
-      <div class="container">
-        <div class="section-header">
+        <div class="mall-trust-item">
+          <span class="mall-trust-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
           <div>
-            <span class="section-eyebrow">VISIT OUR GALLERIES</span>
-            <h2 class="section-title" id="locationsHeading">Store Locations</h2>
+            <h4>Secure payments</h4>
+            <p>UPI, card and cash on delivery supported</p>
           </div>
-          <p class="locations-note">Complimentary bespoke fitting &amp; leather conditioning at every flagship.</p>
-        </div>
-
-        <div class="locations-grid">
-          <article class="location-card">
-            <div class="location-city">NEW YORK &bull; SOHO</div>
-            <h3 class="location-name">142 Mercer Street Gallery</h3>
-            <p class="location-address">142 Mercer St, New York, NY 10012</p>
-            <p class="location-hours">Mon–Sat 10:00–20:00 &middot; Sun 11:00–18:00</p>
-            <button class="location-btn" data-store="New York SoHo — 142 Mercer St">Book Private Fitting</button>
-          </article>
-
-          <article class="location-card">
-            <div class="location-city">LONDON &bull; MAYFAIR</div>
-            <h3 class="location-name">28 Mount Street Salon</h3>
-            <p class="location-address">28 Mount St, Mayfair, London W1K 2TH</p>
-            <p class="location-hours">Mon–Sat 10:00–19:30 &middot; Sun 12:00–17:30</p>
-            <button class="location-btn" data-store="London Mayfair — 28 Mount St">Book Private Fitting</button>
-          </article>
-
-          <article class="location-card">
-            <div class="location-city">MUMBAI &bull; KALA GHODA</div>
-            <h3 class="location-name">Heritage Arch Flagship</h3>
-            <p class="location-address">19 Rope Walk Lane, Fort, Mumbai 400001</p>
-            <p class="location-hours">Daily 10:30–21:00</p>
-            <button class="location-btn" data-store="Mumbai Kala Ghoda — 19 Rope Walk Lane">Book Private Fitting</button>
-          </article>
-
-          <article class="location-card">
-            <div class="location-city">MILAN &bull; BRERA</div>
-            <h3 class="location-name">Via Solferino Atelier</h3>
-            <p class="location-address">Via Solferino 18, 20121 Milano MI</p>
-            <p class="location-hours">Tue–Sun 10:30–19:30</p>
-            <button class="location-btn" data-store="Milan Brera — Via Solferino 18">Book Private Fitting</button>
-          </article>
-        </div>
-      </div>
-    </section>
-    <!-- ========== NEWSLETTER SIGNUP ========== -->
-    <section class="section" id="newsletter" style="padding-top: 1rem;">
-      <div class="container">
-        <div class="ss-newsletter-card">
-          <div>
-            <span class="section-eyebrow" style="color: #ff8b6b;">FIRST ACCESS &amp; 10% OFF</span>
-            <h2>Join the StepStyle Drop List</h2>
-            <p>Get early access to limited sneaker drops, restocks, and subscriber-only USD offers. Use code <strong>STEP10</strong> at checkout today.</p>
-          </div>
-          <form class="ss-newsletter-form" id="newsletterForm">
-            <input type="email" id="newsletterEmail" placeholder="Enter your email address" required aria-label="Email address" />
-            <button type="submit">Subscribe</button>
-          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ========== FOOTER ========== -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <div class="brand-logo footer-logo">
-          <span class="brand-mark">ESG</span>
-          <span class="brand-text">ELITE SHOE GALLERY</span>
-        </div>
-        <p class="footer-tagline">
-          Curated footwear, architectural leather goods, and high-performance athletic silhouettes.
-        </p>
-      </div>
-
-      <div class="footer-col">
-        <h4>Categories</h4>
-        <ul>
-          <li><a href="category.html?cat=men" class="footer-link">Men</a></li>
-          <li><a href="category.html?cat=women" class="footer-link">Women</a></li>
-          <li><a href="category.html?cat=kids" class="footer-link">Kids</a></li>
-          <li><a href="category.html?cat=unisex" class="footer-link">Unisex</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Accessories &amp; Care</h4>
-        <ul>
-          <li><a href="category.html?cat=belts" class="footer-link">Belts</a></li>
-          <li><a href="category.html?cat=bags" class="footer-link">Bags</a></li>
-          <li><a href="category.html?cat=supplementary" class="footer-link">Supplementary</a></li>
-          <li><a href="#sports-mode" class="footer-link">Sports Mode On</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Client Services</h4>
-        <ul>
-          <li><a href="shop.html" class="footer-link">Shop All</a></li>
-          <li><a href="cart.html" class="footer-link">Shopping Cart</a></li>
-          <li><a href="wishlist.html" class="footer-link">Wishlist</a></li>
-          <li><a href="account.html" class="footer-link">My Account &amp; Orders</a></li>
-          <li><a href="about.html" class="footer-link">About &amp; Contact</a></li>
-          <li><a href="#store-locations" class="footer-link">Store Locations</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <span>&copy; 2026 ELITE SHOE GALLERY. All rights reserved.</span>
-      <span>Crafted with precision.</span>
-    </div>
-  </footer>
-
-  <!-- ========== CATEGORY / SEARCH MODAL ========== -->
-  <div class="modal-backdrop" id="collectionModal" aria-hidden="true">
-    <div class="collection-modal" role="dialog" aria-modal="true" aria-labelledby="modalCategoryTitle">
-      <div class="modal-header">
-        <div>
-          <span class="section-eyebrow" id="modalCategoryEyebrow">CURATED COLLECTION</span>
-          <h3 class="modal-title" id="modalCategoryTitle">Collection</h3>
-        </div>
-        <div class="modal-header-right">
-          <input
-            type="search"
-            id="modalSearchInput"
-            class="modal-search-input"
-            placeholder="Search shoes, belts, bags..."
-            aria-label="Search products"
-          />
-          <button class="close-btn" id="closeCollectionModal" aria-label="Close collection">&times;</button>
-        </div>
-      </div>
-
-      <div class="modal-filter-pills" id="modalFilterPills">
-        <button class="filter-pill" data-category="all">All</button>
-        <button class="filter-pill" data-category="men">Men</button>
-        <button class="filter-pill" data-category="women">Women</button>
-        <button class="filter-pill" data-category="kids">Kids</button>
-        <button class="filter-pill" data-category="unisex">Unisex</button>
-        <button class="filter-pill" data-category="belts">Belts</button>
-        <button class="filter-pill" data-category="bags">Bags</button>
-        <button class="filter-pill" data-category="supplementary">Supplementary</button>
-      </div>
-
-      <div class="modal-product-grid" id="modalProductGrid"></div>
-    </div>
-  </div>
-
-  <!-- ========== SHOPPING BAG SLIDE-OVER DRAWER ========== -->
-  <div class="bag-backdrop" id="bagDrawerBackdrop" aria-hidden="true">
-    <aside class="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="bagDrawerTitle">
-      <div class="bag-header">
-        <h3 id="bagDrawerTitle">Your Gallery Bag</h3>
-        <button class="close-btn" id="closeBagBtn" aria-label="Close bag">&times;</button>
-      </div>
-      <div class="bag-items" id="bagItemsContainer"></div>
-      <div class="bag-footer">
-        <div class="bag-subtotal-row">
-          <span>Subtotal</span>
-          <strong id="bagSubtotal">$0.00</strong>
-        </div>
-        <p class="bag-shipping-note">Complimentary express shipping on orders $100+ &bull; All prices in USD.</p>
-        <div class="ss-drawer-btns">
-          <a href="cart.html" class="btn btn-outline-dark full-width">View Cart</a>
-          <a href="checkout.html" class="btn btn-primary full-width" id="checkoutBtn">Checkout</a>
-        </div>
-      </div>
-    </aside>
-  </div>
-
-  <!-- ========== TOAST NOTIFICATION ========== -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- 12. Footer with Policies and Contact -->
+  <div id="ssFooterMount"></div>
 
   <script src="data.js"></script>
+  <script src="store-config.js"></script>
   <script src="store-core.js"></script>
-  <script src="app.js"></script>
+  <script>
+    (function () {
+      const cfg = window.SHOP_CONFIG;
+
+      // Hero Slider (gentle, reduced-motion safe)
+      const track = document.getElementById('mallHeroTrack');
+      const dots = document.querySelectorAll('#mallHeroDots .mall-hero-dot');
+      let slide = 0;
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function goSlide(idx) {
+        slide = ((idx % 3) + 3) % 3;
+        if (track) track.style.transform = `translateX(-${slide * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === slide));
+      }
+      dots.forEach((d) => d.addEventListener('click', () => goSlide(Number(d.dataset.slide))));
+      if (!prefersReduced) {
+        setInterval(() => goSlide(slide + 1), 5500);
+      }
+
+      // Best Sellers Carousel
+      const bs = document.getElementById('mallBestSellers');
+      if (bs) {
+        PRODUCTS.filter((p) => p.bestSeller).slice(0, 10).forEach((p) => bs.appendChild(StepStore.createStoreProductCard(p)));
+      }
+
+      // New Arrivals Grid (8 items = 2 rows of 4 on desktop, 4 rows of 2 on mobile)
+      const na = document.getElementById('mallNewArrivals');
+      if (na) {
+        PRODUCTS.slice(0, 8).forEach((p) => na.appendChild(StepStore.createStoreProductCard(p)));
+      }
+
+      // Brands we stock
+      const br = document.getElementById('mallBrands');
+      if (br) {
+        const list = cfg.brands || [];
+        br.innerHTML = list.map((b) => `<a href="shop.html?brand=${encodeURIComponent(b)}" class="mall-brand-tile">${b}</a>`).join('');
+      }
+
+      // Visit Our Store (driven strictly by SHOP_CONFIG)
+      document.getElementById('visitShopName').textContent = cfg.name;
+      document.getElementById('visitAddress').textContent = 'Address: ' + cfg.address;
+      document.getElementById('visitHours').textContent = 'Hours: ' + cfg.hours;
+      document.getElementById('visitPhone').textContent = 'Phone / WhatsApp: ' + cfg.phone;
+      const waBtn = document.getElementById('visitWhatsAppBtn');
+      if (cfg.whatsapp) {
+        waBtn.href = `https://wa.me/${cfg.whatsapp}`;
+        waBtn.target = '_blank';
+        waBtn.rel = 'noopener';
+      }
+      if (cfg.mapEmbedUrl) {
+        document.getElementById('visitMap').innerHTML = `<iframe title="${cfg.name} map" src="${cfg.mapEmbedUrl}" width="100%" height="100%" style="border:0;" loading="lazy"></iframe>`;
+      }
+      document.getElementById('trustDelivery').textContent = `Free delivery on orders above ${StepStore.fmtINR(cfg.freeShippingThreshold)}`;
+      document.getElementById('trustReturns').textContent = `${cfg.returnWindowDays}-day unworn exchange at the store or online`;
+    })();
+  </script>
 </body>
 </html>

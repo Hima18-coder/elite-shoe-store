@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Elite Shoe Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="store-ui.css" />
+</head>
+<body data-page="contact">
+  <div id="ssHeaderMount"></div>
+  <main class="ss-page-main">
+    <header class="ss-page-hero">
+      <div class="container">
+        <nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Contact</span></nav>
+        <h1>Contact Our Store</h1>
+        <p>Questions about sizes, stock or orders? Reach us directly.</p>
+      </div>
+    </header>
+    <div class="container ss-two-col">
+      <form class="ss-panel" id="contactForm" style="display:flex;flex-direction:column;gap:12px;">
+        <h2>Send a message</h2>
+        <div class="ss-field"><label>Name *</label><input class="ss-input" required /></div>
+        <div class="ss-field"><label>Phone or email *</label><input class="ss-input" required /></div>
+        <div class="ss-field"><label>Message *</label><textarea class="ss-textarea" rows="4" required></textarea></div>
+        <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Send</button>
+      </form>
+      <div class="ss-panel" id="storeContactDetails"></div>
+    </div>
+  </main>
+  <div id="ssFooterMount"></div>
+  <script src="data.js"></script>
+  <script src="store-config.js"></script>
+  <script src="store-core.js"></script>
+  <script>
+    const c = window.SHOP_CONFIG;
+    document.getElementById('storeContactDetails').innerHTML = `
+      <h2>Store details</h2>
+      <p style="font-size:14px;color:var(--ink-soft);margin-bottom:8px;"><strong>${c.name}</strong></p>
+      <p style="font-size:14px;color:var(--ink-soft);margin-bottom:6px;">${c.address}</p>
+      <p style="font-size:14px;color:var(--ink-soft);margin-bottom:6px;">Hours: ${c.hours}</p>
+      <p style="font-size:14px;color:var(--ink-soft);margin-bottom:6px;">Phone / WhatsApp: ${c.phone}</p>
+      <p style="font-size:14px;color:var(--ink-soft);margin-bottom:14px;">Email: ${c.email}</p>
+      ${c.whatsapp ? `<a href="https://wa.me/${c.whatsapp}" target="_blank" rel="noopener" class="btn btn-tan">Chat on WhatsApp</a>` : ''}`;
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault(); e.target.reset(); StepStore.showToast('Message received', 'success');
+    });
+  </script>
+</body>
+</html>

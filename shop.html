@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shop All Footwear | StepStyle · ELITE SHOE GALLERY</title>
+  <title>Shop | Elite Shoe Gallery</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="store-ui.css" />
 </head>
@@ -16,9 +16,9 @@
   <main class="ss-page-main">
     <header class="ss-page-hero">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Shop All</span></nav>
-        <h1>All Footwear &amp; Essentials</h1>
-        <p>Filter 130+ curated pairs by category, brand, US size, color, and price in USD ($).</p>
+        <nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><span id="shopCrumb">Shop</span></nav>
+        <h1 id="shopHeading">All Footwear</h1>
+        <p>Filter by size (UK/India), price in ₹, colour and brand.</p>
       </div>
     </header>
 
@@ -26,59 +26,46 @@
       <aside class="ss-filter-card" aria-label="Filters">
         <div class="ss-filter-head">
           <strong>Filters</strong>
-          <button type="button" id="resetFiltersBtn" style="font-size:0.8rem;color:var(--ss-accent);font-weight:700;">Reset All</button>
+          <button type="button" id="resetFiltersBtn" style="font-size:12px;color:var(--tan-dark);font-weight:600;">Reset</button>
         </div>
 
         <div class="ss-filter-group">
-          <h4>Gender / Collection</h4>
+          <h4>Department</h4>
           <div class="ss-chip-wrap" id="filterCategory"></div>
         </div>
 
         <div class="ss-filter-group">
-          <h4>Footwear Type</h4>
-          <div class="ss-chip-wrap" id="filterSubcategory"></div>
-        </div>
-
-        <div class="ss-filter-group">
-          <h4>Brand</h4>
-          <select class="ss-select" id="filterBrand" style="width:100%;">
-            <option value="">All Brands</option>
-          </select>
-        </div>
-
-        <div class="ss-filter-group">
-          <h4>US Size</h4>
+          <h4>Size (UK/India)</h4>
           <div class="ss-chip-wrap" id="filterSize"></div>
         </div>
 
         <div class="ss-filter-group">
-          <h4>Color</h4>
-          <select class="ss-select" id="filterColor" style="width:100%;">
-            <option value="">All Colors</option>
-          </select>
+          <h4>Brand</h4>
+          <select class="ss-select" id="filterBrand" style="width:100%;"><option value="">All brands</option></select>
         </div>
 
         <div class="ss-filter-group">
-          <h4>Max Price (USD): <strong id="priceMaxLabel">$250</strong></h4>
-          <input type="range" id="filterPriceMax" min="30" max="250" step="5" value="250" style="width:100%;accent-color:var(--ss-ink);" />
-          <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--ss-ink-muted);margin-top:0.25rem;">
-            <span>$30</span><span>$250</span>
-          </div>
+          <h4>Colour</h4>
+          <select class="ss-select" id="filterColor" style="width:100%;"><option value="">All colours</option></select>
+        </div>
+
+        <div class="ss-filter-group">
+          <h4>Max price: <strong id="priceMaxLabel">₹4,000</strong></h4>
+          <input type="range" id="filterPriceMax" min="500" max="4000" step="100" value="4000" style="width:100%;accent-color:var(--ink);" />
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-muted);margin-top:4px;"><span>₹500</span><span>₹4,000</span></div>
         </div>
       </aside>
 
       <section>
         <div class="ss-shop-toolbar">
-          <div id="resultCount" style="font-size:0.9rem;font-weight:700;">Loading catalog...</div>
-          <div style="display:flex;align-items:center;gap:0.65rem;">
-            <label for="sortSelect" style="font-size:0.82rem;color:var(--ss-ink-muted);font-weight:600;">Sort by</label>
+          <div id="resultCount" style="font-size:13px;font-weight:500;">Loading...</div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <label for="sortSelect" style="font-size:12px;color:var(--ink-muted);">Sort</label>
             <select id="sortSelect" class="ss-select">
               <option value="featured">Featured</option>
-              <option value="popular">Popularity</option>
-              <option value="newest">Newest Arrivals</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-              <option value="rating">Highest Rated</option>
+              <option value="price-asc">Price: Low to high</option>
+              <option value="price-desc">Price: High to low</option>
+              <option value="newest">Newest</option>
             </select>
           </div>
         </div>
@@ -91,24 +78,30 @@
 
   <div id="ssFooterMount"></div>
   <script src="data.js"></script>
+  <script src="store-config.js"></script>
   <script src="store-core.js"></script>
   <script>
     (function () {
-      const PER_PAGE = 12;
+      const PER_PAGE = 16;
       const params = new URLSearchParams(window.location.search);
       const state = {
         cat: params.get('cat') || '',
         sub: params.get('sub') || '',
         brand: params.get('brand') || '',
-        size: params.get('size') || '',
-        color: params.get('color') || '',
-        maxPrice: 250,
+        size: '',
+        color: '',
+        maxPrice: 4000,
         sort: params.get('sort') || 'featured',
         page: 1,
       };
 
+      const ACCESSORY_CATS = ['belts', 'bags', 'supplementary'];
+      if (state.cat === 'women') { document.getElementById('shopHeading').textContent = 'Women'; document.getElementById('shopCrumb').textContent = 'Women'; document.body.dataset.page = 'women'; }
+      else if (state.cat === 'men') { document.getElementById('shopHeading').textContent = 'Men'; document.getElementById('shopCrumb').textContent = 'Men'; document.body.dataset.page = 'men'; }
+      else if (state.cat === 'kids') { document.getElementById('shopHeading').textContent = 'Kids'; document.getElementById('shopCrumb').textContent = 'Kids'; document.body.dataset.page = 'kids'; }
+      else if (state.cat === 'accessories') { document.getElementById('shopHeading').textContent = 'Accessories'; document.getElementById('shopCrumb').textContent = 'Accessories'; document.body.dataset.page = 'accessories'; }
+
       const catWrap = document.getElementById('filterCategory');
-      const subWrap = document.getElementById('filterSubcategory');
       const sizeWrap = document.getElementById('filterSize');
       const brandSel = document.getElementById('filterBrand');
       const colorSel = document.getElementById('filterColor');
@@ -119,33 +112,30 @@
       const pagination = document.getElementById('shopPagination');
       const countEl = document.getElementById('resultCount');
 
-      const cats = [
-        ['', 'All'], ['men', 'Men'], ['women', 'Women'], ['kids', 'Kids'], ['unisex', 'Unisex'],
-        ['belts', 'Belts'], ['bags', 'Bags'], ['supplementary', 'Care'],
-      ];
-      catWrap.innerHTML = cats.map(([k, l]) => `<button type="button" class="ss-filter-chip ${state.cat === k ? 'active' : ''}" data-cat="${k}">${l}</button>`).join('');
+      [['', 'All'], ['women', 'Women'], ['men', 'Men'], ['kids', 'Kids'], ['unisex', 'Unisex'], ['accessories', 'Accessories']].forEach(([k, l]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ss-filter-chip' + (state.cat === k ? ' active' : '');
+        b.dataset.cat = k; b.textContent = l;
+        catWrap.appendChild(b);
+      });
 
-      const subs = [
-        ['', 'All'], ['sports', 'Sports'], ['formal', 'Formal'], ['casual', 'Casual'],
-        ['daily-use', 'Daily Use'], ['ergonomic', 'Ergonomic'], ['semi-formal', 'Semi Formal'],
-      ];
-      subWrap.innerHTML = subs.map(([k, l]) => `<button type="button" class="ss-filter-chip ${state.sub === k ? 'active' : ''}" data-sub="${k}">${l}</button>`).join('');
+      ['', 'UK 5', 'UK 6', 'UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'].forEach((s) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ss-filter-chip' + (state.size === s ? ' active' : '');
+        b.dataset.size = s; b.textContent = s || 'Any';
+        sizeWrap.appendChild(b);
+      });
 
-      const usSizes = ['', 'US 6', 'US 7', 'US 8', 'US 9', 'US 10', 'US 11', 'US 12'];
-      sizeWrap.innerHTML = usSizes.map((s) => `<button type="button" class="ss-filter-chip ${state.size === s ? 'active' : ''}" data-size="${s}">${s || 'Any'}</button>`).join('');
-
-      const brands = [...new Set(PRODUCTS.map((p) => p.brand).filter(Boolean))].sort();
-      brands.forEach((b) => {
-        const opt = document.createElement('option');
-        opt.value = b; opt.textContent = b;
+      [...new Set(PRODUCTS.map((p) => p.brand).filter(Boolean))].sort().forEach((b) => {
+        const opt = document.createElement('option'); opt.value = b; opt.textContent = b;
         if (state.brand.toLowerCase() === b.toLowerCase()) { opt.selected = true; state.brand = b; }
         brandSel.appendChild(opt);
       });
 
-      const colors = [...new Set(PRODUCTS.map((p) => p.color).filter(Boolean))].sort();
-      colors.forEach((c) => {
-        const opt = document.createElement('option');
-        opt.value = c; opt.textContent = c;
+      [...new Set(PRODUCTS.map((p) => p.color).filter(Boolean))].sort().forEach((c) => {
+        const opt = document.createElement('option'); opt.value = c; opt.textContent = c;
         colorSel.appendChild(opt);
       });
 
@@ -153,64 +143,44 @@
 
       function getFiltered() {
         let list = PRODUCTS.filter((p) => {
-          if (state.cat && p.category !== state.cat) return false;
+          if (state.cat === 'accessories') { if (!ACCESSORY_CATS.includes(p.category)) return false; }
+          else if (state.cat && p.category !== state.cat) return false;
           if (state.sub && p.subcategory !== state.sub) return false;
           if (state.brand && p.brand !== state.brand) return false;
           if (state.color && p.color !== state.color) return false;
-          if (p.priceUSD > state.maxPrice) return false;
-          if (state.size && !p.usSizes.some((s) => s.usLabel === state.size)) return false;
+          if (p.priceINR > state.maxPrice) return false;
+          if (state.size && !(p.ukSizes || []).some((s) => s.displayLabel === state.size)) return false;
           return true;
         });
-
-        if (state.sort === 'price-asc') list.sort((a, b) => a.priceUSD - b.priceUSD);
-        else if (state.sort === 'price-desc') list.sort((a, b) => b.priceUSD - a.priceUSD);
-        else if (state.sort === 'rating') list.sort((a, b) => b.rating - a.rating);
-        else if (state.sort === 'popular') list.sort((a, b) => b.popularity - a.popularity);
+        if (state.sort === 'price-asc') list.sort((a, b) => a.priceINR - b.priceINR);
+        else if (state.sort === 'price-desc') list.sort((a, b) => b.priceINR - a.priceINR);
         else if (state.sort === 'newest') list.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
         return list;
       }
 
-      function render(showSkeleton = false) {
-        if (showSkeleton) {
-          grid.innerHTML = Array(6).fill('<div class="ss-skeleton"></div>').join('');
-          setTimeout(() => render(false), 160);
-          return;
-        }
-
+      function render() {
         const list = getFiltered();
         const totalPages = Math.max(1, Math.ceil(list.length / PER_PAGE));
         if (state.page > totalPages) state.page = 1;
         const slice = list.slice((state.page - 1) * PER_PAGE, state.page * PER_PAGE);
-
-        countEl.textContent = `Showing ${slice.length} of ${list.length} products`;
+        countEl.textContent = `${list.length} item${list.length === 1 ? '' : 's'}`;
         grid.innerHTML = '';
 
         if (slice.length === 0) {
-          grid.innerHTML = `
-            <div class="ss-empty-state" style="grid-column:1/-1;">
-              <div class="ss-empty-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div>
-              <h3>No shoes match those filters</h3>
-              <p style="color:var(--ss-ink-muted);margin:0.4rem 0 1rem;">Try widening your price range or clearing a filter.</p>
-              <button type="button" class="btn btn-primary" onclick="document.getElementById('resetFiltersBtn').click()">Reset Filters</button>
-            </div>`;
+          grid.innerHTML = `<div class="ss-empty-state" style="grid-column:1/-1;"><h3>No footwear matches these filters</h3><p style="color:var(--ink-muted);margin:8px 0 16px;">Try clearing a filter or adjusting the price range</p><button type="button" class="btn btn-primary" id="emptyResetBtn">Reset filters</button></div>`;
+          document.getElementById('emptyResetBtn').addEventListener('click', () => document.getElementById('resetFiltersBtn').click());
           pagination.innerHTML = '';
           return;
         }
-
         slice.forEach((p) => grid.appendChild(StepStore.createStoreProductCard(p)));
 
         pagination.innerHTML = '';
         if (totalPages > 1) {
           for (let i = 1; i <= totalPages; i++) {
             const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'ss-page-btn' + (i === state.page ? ' active' : '');
+            btn.type = 'button'; btn.className = 'ss-page-btn' + (i === state.page ? ' active' : '');
             btn.textContent = String(i);
-            btn.addEventListener('click', () => {
-              state.page = i;
-              render(true);
-              window.scrollTo({ top: 180, behavior: 'smooth' });
-            });
+            btn.addEventListener('click', () => { state.page = i; render(); window.scrollTo({ top: 140, behavior: 'smooth' }); });
             pagination.appendChild(btn);
           }
         }
@@ -220,39 +190,26 @@
         const b = e.target.closest('[data-cat]'); if (!b) return;
         state.cat = b.dataset.cat; state.page = 1;
         catWrap.querySelectorAll('.ss-filter-chip').forEach((x) => x.classList.toggle('active', x === b));
-        render(true);
-      });
-      subWrap.addEventListener('click', (e) => {
-        const b = e.target.closest('[data-sub]'); if (!b) return;
-        state.sub = b.dataset.sub; state.page = 1;
-        subWrap.querySelectorAll('.ss-filter-chip').forEach((x) => x.classList.toggle('active', x === b));
-        render(true);
+        render();
       });
       sizeWrap.addEventListener('click', (e) => {
         const b = e.target.closest('[data-size]'); if (!b) return;
         state.size = b.dataset.size; state.page = 1;
         sizeWrap.querySelectorAll('.ss-filter-chip').forEach((x) => x.classList.toggle('active', x === b));
-        render(true);
+        render();
       });
-      brandSel.addEventListener('change', () => { state.brand = brandSel.value; state.page = 1; render(true); });
-      colorSel.addEventListener('change', () => { state.color = colorSel.value; state.page = 1; render(true); });
-      sortSel.addEventListener('change', () => { state.sort = sortSel.value; state.page = 1; render(true); });
-      priceInput.addEventListener('input', () => {
-        state.maxPrice = Number(priceInput.value);
-        priceLabel.textContent = '$' + state.maxPrice;
-        state.page = 1;
-        render(false);
-      });
+      brandSel.addEventListener('change', () => { state.brand = brandSel.value; state.page = 1; render(); });
+      colorSel.addEventListener('change', () => { state.color = colorSel.value; state.page = 1; render(); });
+      sortSel.addEventListener('change', () => { state.sort = sortSel.value; state.page = 1; render(); });
+      priceInput.addEventListener('input', () => { state.maxPrice = Number(priceInput.value); priceLabel.textContent = StepStore.fmtINR(state.maxPrice); state.page = 1; render(); });
       document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-        state.cat = ''; state.sub = ''; state.brand = ''; state.size = ''; state.color = ''; state.maxPrice = 250; state.sort = 'featured'; state.page = 1;
-        brandSel.value = ''; colorSel.value = ''; sortSel.value = 'featured'; priceInput.value = 250; priceLabel.textContent = '$250';
+        state.cat = ''; state.sub = ''; state.brand = ''; state.size = ''; state.color = ''; state.maxPrice = 4000; state.sort = 'featured'; state.page = 1;
+        brandSel.value = ''; colorSel.value = ''; sortSel.value = 'featured'; priceInput.value = 4000; priceLabel.textContent = '₹4,000';
         catWrap.querySelectorAll('.ss-filter-chip').forEach((x, i) => x.classList.toggle('active', i === 0));
-        subWrap.querySelectorAll('.ss-filter-chip').forEach((x, i) => x.classList.toggle('active', i === 0));
         sizeWrap.querySelectorAll('.ss-filter-chip').forEach((x, i) => x.classList.toggle('active', i === 0));
-        render(true);
+        render();
       });
-
-      render(false);
+      render();
     })();
   </script>
 </body>
