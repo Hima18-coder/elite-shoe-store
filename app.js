@@ -58,6 +58,9 @@ mobileMenuBtn.addEventListener('click', () => {
 // RENDER HORIZONTAL SLIDERS
 // ============================================================
 function createStandardCard(product) {
+  if (window.StepStore && window.StepStore.createStoreProductCard) {
+    return window.StepStore.createStoreProductCard(product, { className: 'ss-card product-card' });
+  }
   const card = document.createElement('article');
   card.className = 'product-card';
   const href = `product.html?id=${encodeURIComponent(product.id)}`;
@@ -106,6 +109,25 @@ function createSportsCard(product) {
 function renderHomeSliders() {
   const bestSellers = PRODUCTS.filter((p) => p.bestSeller);
   bestSellers.forEach((p) => bestSellerTrack.appendChild(createStandardCard(p)));
+
+  const newArrivalsGrid = document.getElementById('newArrivalsGrid');
+  if (newArrivalsGrid && window.StepStore) {
+    const newDrops = PRODUCTS.filter((p) => p.isNew).slice(0, 8);
+    newArrivalsGrid.innerHTML = '';
+    newDrops.forEach((p) => newArrivalsGrid.appendChild(window.StepStore.createStoreProductCard(p)));
+  }
+
+  const newsletterForm = document.getElementById('newsletterForm');
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newsletterEmail');
+      if (input && input.value.trim()) {
+        showToast('Subscribed. Use code STEP10 for 10% off your first pair');
+        input.value = '';
+      }
+    });
+  }
 }
 
 // ============================================================
@@ -396,7 +418,7 @@ checkoutBtn.addEventListener('click', () => {
   saveSharedBag(bag);
   renderBag();
   bagDrawerBackdrop.classList.remove('open');
-  showToast('Thank you! Your ELITE SHOE GALLERY order request has been placed.');
+  showToast('Order request placed');
 });
 
 // Store Locations booking interaction

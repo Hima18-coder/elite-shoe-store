@@ -2130,50 +2130,38 @@ a {
 .snp-hero-stage {
   position: relative;
   z-index: 2;
-  width: min(1160px, 94vw);
-  height: min(76vh, 640px);
-  min-height: 440px;
+  width: min(1220px, 94vw);
+  height: min(82vh, 720px);
+  min-height: 460px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 1.25rem;
   container-type: inline-size;
 }
 
-.snp-hero-aesthetic-kicker {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 4;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--accent-cognac);
-  white-space: nowrap;
-}
-
 .snp-word-layer {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  width: 100%;
+  height: clamp(4.8rem, 15cqw, 12.5rem);
+  flex-shrink: 0;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  padding-top: 3.5%;
   pointer-events: none;
   user-select: none;
-  z-index: 1;
+  z-index: 2;
   overflow: hidden;
 }
 
 .snp-cat-word {
   position: absolute;
   font-family: var(--font-sans);
-  font-size: clamp(4.2rem, 15.5cqw, 13rem);
+  font-size: clamp(4.4rem, 15.8cqw, 13.4rem);
   font-weight: 700;
   letter-spacing: -0.04em;
-  line-height: 0.95;
+  line-height: 0.92;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -2193,9 +2181,9 @@ a {
 .snp-hero-float {
   position: relative;
   z-index: 2;
-  width: min(560px, 78vw);
-  height: min(400px, 48vh);
-  margin-top: 4.5rem;
+  width: min(650px, 84vw);
+  height: min(440px, 50vh);
+  margin-top: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2223,31 +2211,16 @@ a {
 
 .snp-hero-floor {
   position: absolute;
-  bottom: 13%;
+  bottom: -2%;
   left: 50%;
   transform: translateX(-50%);
-  width: min(380px, 56vw);
-  height: 36px;
+  width: min(430px, 60vw);
+  height: 34px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(20, 20, 20, 0.24), transparent);
+  background: radial-gradient(closest-side, rgba(20, 20, 20, 0.22), transparent);
   filter: blur(8px);
-  z-index: 1;
+  z-index: -1;
   pointer-events: none;
-}
-
-.snp-hero-aesthetic-caption {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 4;
-  max-width: 520px;
-  width: 90%;
-  text-align: center;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  letter-spacing: 0.01em;
 }
 
 .scroll-cue-dark {

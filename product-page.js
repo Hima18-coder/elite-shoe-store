@@ -187,7 +187,7 @@
       skuChipEl.textContent = `SKU: ${selectedSize.sku || product.baseSku || product.id}`;
     }
     if (ctaSizeEl) {
-      ctaSizeEl.textContent = selectedSize.label;
+      ctaSizeEl.textContent = window.StepStore ? window.StepStore.usSizeLabel(selectedSize.label) : selectedSize.label;
     }
     if (addToBagBtn) {
       addToBagBtn.disabled = selectedSize.stock <= 0;
@@ -202,7 +202,7 @@
       btn.className = 'pd-size-bubble';
       btn.dataset.sizeLabel = sz.label;
       btn.disabled = sz.stock <= 0;
-      btn.textContent = sz.label;
+      btn.textContent = window.StepStore ? window.StepStore.usSizeLabel(sz.label) : sz.label;
       btn.addEventListener('click', () => {
         selectedSize = sz;
         renderSizeSelection();
@@ -231,7 +231,100 @@
   }
 
   document.getElementById('pdTaxNote').textContent =
-    `Inclusive of ${product.gstPct || 18}% GST • ${product.qualifiesForReturns !== false ? 'Easy returns available' : 'Final sale'}`;
+    `Free express shipping on orders $100+ • ${product.qualifiesForReturns !== false ? '30-day easy returns' : 'Final sale'} • Prices in USD`;
+
+  // Quantity Selector, Buy Now, Wishlist & Customer Reviews
+  let pdQty = 1;
+  const qtyValEl = document.getElementById('pdQtyVal');
+  document.getElementById('pdQtyDec')?.addEventListener('click', () => {
+    pdQty = Math.max(1, pdQty - 1);
+    if (qtyValEl) qtyValEl.textContent = String(pdQty);
+  });
+  document.getElementById('pdQtyInc')?.addEventListener('click', () => {
+    pdQty = Math.min(10, pdQty + 1);
+    if (qtyValEl) qtyValEl.textContent = String(pdQty);
+  });
+
+  document.getElementById('pdBuyNowBtn')?.addEventListener('click', () => {
+    if (window.StepStore) {
+      window.StepStore.addToCart(product.id, { size: selectedSize.label, color: product.color, qty: pdQty, silent: true });
+      window.location.href = 'checkout.html';
+    }
+  });
+
+  const wishBtn = document.getElementById('pdWishlistBtn');
+  function syncWishBtn() {
+    if (!wishBtn || !window.StepStore) return;
+    const active = window.StepStore.isWishlisted(product.id);
+    wishBtn.textContent = active ? 'Saved' : 'Save';
+    wishBtn.style.borderColor = active ? 'var(--ss-accent)' : '';
+    wishBtn.style.color = active ? 'var(--ss-accent)' : '';
+  }
+  if (wishBtn) {
+    syncWishBtn();
+    wishBtn.addEventListener('click', () => {
+      if (window.StepStore) {
+        window.StepStore.toggleWishlist(product.id);
+        syncWishBtn();
+      }
+    });
+  }
+
+  // Reviews rendering & live submission
+  function renderReviews() {
+    const listEl = document.getElementById('pdReviewsList');
+    const avgEl = document.getElementById('pdAvgRating');
+    const avgStarsEl = document.getElementById('pdAvgStars');
+    const countTextEl = document.getElementById('pdReviewCountText');
+    const barsEl = document.getElementById('pdRatingBars');
+    if (!listEl || !window.StepStore) return;
+
+    const reviews = window.StepStore.getReviews(product.id);
+    if (avgEl) avgEl.textContent = (product.rating || 4.6).toFixed(1);
+    if (avgStarsEl) avgStarsEl.innerHTML = window.StepStore.renderStarsHTML(product.rating || 4.6);
+    if (countTextEl) countTextEl.textContent = `Based on ${product.reviewCount + Math.max(0, reviews.length - 3)} verified reviews`;
+
+    if (barsEl) {
+      const dist = [72, 18, 6, 3, 1];
+      barsEl.innerHTML = [5, 4, 3, 2, 1].map((stars, i) => `
+        <div class="ss-rating-bar-row">
+          <span>${stars} star</span>
+          <div class="ss-rating-bar-track"><div class="ss-rating-bar-fill" style="width:${dist[i]}%"></div></div>
+          <span style="width:32px;text-align:right;color:var(--ss-ink-muted);">${dist[i]}%</span>
+        </div>
+      `).join('');
+    }
+
+    listEl.innerHTML = reviews.map((r) => `
+      <article class="ss-review-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <div>
+            <strong>${r.author}</strong>
+            ${r.verified ? `<span style="font-size:0.72rem;color:var(--ss-green);margin-left:0.4rem;font-weight:700;">✓ Verified Buyer</span>` : ''}
+          </div>
+          <span style="font-size:0.78rem;color:var(--ss-ink-muted);">${r.date}</span>
+        </div>
+        <div style="margin-bottom:0.35rem;">${window.StepStore.renderStarsHTML(r.rating)}</div>
+        <h4 style="font-size:0.96rem;margin-bottom:0.25rem;">${r.title}</h4>
+        <p style="font-size:0.9rem;color:var(--ss-ink-soft);">${r.body}</p>
+      </article>
+    `).join('');
+  }
+  renderReviews();
+
+  document.getElementById('pdReviewForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!window.StepStore) return;
+    window.StepStore.addReview(product.id, {
+      author: document.getElementById('revAuthor').value.trim(),
+      rating: document.getElementById('revRating').value,
+      title: document.getElementById('revTitle').value.trim(),
+      body: document.getElementById('revBody').value.trim(),
+    });
+    e.target.reset();
+    renderReviews();
+    window.StepStore.showToast('Review published', 'success');
+  });
 
   const colorDot = document.getElementById('pdColorDot');
   if (colorDot) colorDot.style.backgroundColor = product.colorHex || '#1A1A1A';

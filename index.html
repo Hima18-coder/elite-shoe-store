@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="store-ui.css" />
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 </head>
 <body>
@@ -33,9 +34,21 @@
           </ul>
 
           <div class="nav-actions">
+            <form class="ss-nav-search" action="search.html" role="search">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" name="q" id="ssHomeSearchInput" placeholder="Search shoes, brands..." autocomplete="off" aria-label="Search shoes" />
+              <div class="ss-search-dropdown" id="ssHomeSearchDropdown"></div>
+            </form>
             <button class="icon-btn" id="searchToggleBtn" aria-label="Search catalog">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             </button>
+            <a href="wishlist.html" class="icon-btn ss-icon-link" aria-label="Wishlist">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <span class="bag-count ss-wish-badge" style="display:none;">0</span>
+            </a>
+            <a href="account.html" class="icon-btn ss-icon-link" aria-label="My account">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </a>
             <button class="icon-btn bag-btn" id="bagToggleBtn" aria-label="Open shopping bag">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
               <span class="bag-count" id="bagCount">0</span>
@@ -58,6 +71,11 @@
             <li><a href="category.html?cat=belts" class="mobile-nav-link">Belts</a></li>
             <li><a href="category.html?cat=bags" class="mobile-nav-link">Bags</a></li>
             <li><a href="category.html?cat=supplementary" class="mobile-nav-link">Supplementary</a></li>
+            <li><a href="shop.html" class="mobile-nav-link">Shop All Footwear</a></li>
+            <li><a href="wishlist.html" class="mobile-nav-link">Wishlist</a></li>
+            <li><a href="cart.html" class="mobile-nav-link">Shopping Cart</a></li>
+            <li><a href="account.html" class="mobile-nav-link">My Account</a></li>
+            <li><a href="about.html" class="mobile-nav-link">About &amp; Contact</a></li>
             <li><a href="#store-locations" class="mobile-nav-link" id="mobileLocationsLink">Store Locations</a></li>
           </ul>
         </div>
@@ -66,17 +84,13 @@
       <!-- Backdrop radial tints per category -->
       <div class="snp-hero-bg-layer" id="snpHeroBg" aria-hidden="true"></div>
 
-      <!-- View-Only 3D Scroll Hero: Category Word in Upper Space + Transparent Cutout Shoe -->
+      <!-- View-Only 3D Scroll Hero: Category Word Above + Transparent Cutout Shoe -->
       <div class="snp-hero-stage" id="snpHeroStage">
-        <p class="snp-hero-aesthetic-kicker">ELITE SHOE GALLERY &middot; CURATED FOOTWEAR</p>
-
         <div class="snp-word-layer" aria-hidden="true">
           <span class="snp-cat-word" data-hero-word="0" data-word-tone="sports">SPORTS?</span>
           <span class="snp-cat-word" data-hero-word="1" data-word-tone="formals">FORMALS?</span>
           <span class="snp-cat-word" data-hero-word="2" data-word-tone="kids">KIDS?</span>
         </div>
-
-        <span class="snp-hero-floor" id="snpHeroFloor" aria-hidden="true"></span>
 
         <div class="snp-hero-float" id="snpHeroFloat">
           <div class="snp-hero-tilt" id="snpHeroTilt">
@@ -84,11 +98,8 @@
             <img src="assets/images/hero-formals.png" alt="Formals — Brera Chelsea Boot" class="snp-hero-shoe" data-hero-shoe="1" draggable="false" />
             <img src="assets/images/hero-kids.png" alt="Kids — Junior Velocity Runner" class="snp-hero-shoe" data-hero-shoe="2" draggable="false" />
           </div>
+          <span class="snp-hero-floor" id="snpHeroFloor" aria-hidden="true"></span>
         </div>
-
-        <p class="snp-hero-aesthetic-caption">
-          Crafted for every stride &mdash; from track velocity to tailored formals and playful everyday kicks.
-        </p>
       </div>
 
       <a href="#best-sellers" class="scroll-cue scroll-cue-dark" aria-label="Scroll to explore">
@@ -228,6 +239,65 @@
       </div>
     </section>
 
+    <!-- ========== CATEGORY HIGHLIGHTS ========== -->
+    <section class="section" id="category-highlights" aria-labelledby="catHighlightsHeading" style="padding-bottom: 1.5rem;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">SHOP BY CATEGORY</span>
+            <h2 class="section-title" id="catHighlightsHeading">Explore Every Stride</h2>
+          </div>
+          <a href="shop.html" class="btn btn-outline-dark">View All 130+ Pairs →</a>
+        </div>
+        <div class="ss-cat-highlights-grid">
+          <a href="category.html?cat=men" class="ss-cat-chip-card"><img src="assets/images/for-him.jpg" alt="Men" loading="lazy" /><span>Men</span></a>
+          <a href="category.html?cat=women" class="ss-cat-chip-card"><img src="assets/images/for-her.jpg" alt="Women" loading="lazy" /><span>Women</span></a>
+          <a href="category.html?cat=kids" class="ss-cat-chip-card"><img src="assets/images/runner-2.jpg" alt="Kids" loading="lazy" /><span>Kids</span></a>
+          <a href="subcategory.html?sub=sports" class="ss-cat-chip-card"><img src="assets/images/runner-1.jpg" alt="Sports" loading="lazy" /><span>Sports</span></a>
+          <a href="subcategory.html?sub=casual" class="ss-cat-chip-card"><img src="assets/images/bestseller-1.jpg" alt="Casual" loading="lazy" /><span>Casual</span></a>
+          <a href="subcategory.html?sub=daily-use" class="ss-cat-chip-card"><img src="assets/images/bestseller-6.jpg" alt="Sneakers" loading="lazy" /><span>Sneakers</span></a>
+          <a href="subcategory.html?sub=formal" class="ss-cat-chip-card"><img src="assets/images/bestseller-2.jpg" alt="Formal" loading="lazy" /><span>Formal</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== NEW ARRIVALS ========== -->
+    <section class="section" id="new-arrivals" aria-labelledby="newArrivalsHeading" style="padding-top: 2rem;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">JUST DROPPED</span>
+            <h2 class="section-title" id="newArrivalsHeading">New Arrivals</h2>
+          </div>
+          <a href="shop.html?sort=newest" class="btn btn-outline-dark">Shop New Drops →</a>
+        </div>
+        <div class="ss-new-grid" id="newArrivalsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ========== BRAND SHOWCASE ========== -->
+    <section class="section" id="brand-showcase" aria-labelledby="brandShowcaseHeading" style="background: var(--ss-stone);">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">OFFICIAL &amp; CURATED</span>
+            <h2 class="section-title" id="brandShowcaseHeading">Top Brands</h2>
+          </div>
+          <a href="shop.html" class="btn btn-outline-dark">All Brands →</a>
+        </div>
+        <div class="ss-brand-strip">
+          <a href="shop.html?brand=Nike" class="ss-brand-tile">Nike</a>
+          <a href="shop.html?brand=Adidas" class="ss-brand-tile">Adidas</a>
+          <a href="shop.html?brand=Puma" class="ss-brand-tile">Puma</a>
+          <a href="shop.html?brand=ASICS" class="ss-brand-tile">ASICS</a>
+          <a href="shop.html?brand=Skechers" class="ss-brand-tile">Skechers</a>
+          <a href="shop.html?brand=Reebok" class="ss-brand-tile">Reebok</a>
+          <a href="shop.html?brand=Converse" class="ss-brand-tile">Converse</a>
+          <a href="shop.html?brand=Vans" class="ss-brand-tile">Vans</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ========== 4. STORE LOCATIONS ========== -->
     <section class="section locations-section" id="store-locations" aria-labelledby="locationsHeading">
       <div class="container">
@@ -274,6 +344,22 @@
         </div>
       </div>
     </section>
+    <!-- ========== NEWSLETTER SIGNUP ========== -->
+    <section class="section" id="newsletter" style="padding-top: 1rem;">
+      <div class="container">
+        <div class="ss-newsletter-card">
+          <div>
+            <span class="section-eyebrow" style="color: #ff8b6b;">FIRST ACCESS &amp; 10% OFF</span>
+            <h2>Join the StepStyle Drop List</h2>
+            <p>Get early access to limited sneaker drops, restocks, and subscriber-only USD offers. Use code <strong>STEP10</strong> at checkout today.</p>
+          </div>
+          <form class="ss-newsletter-form" id="newsletterForm">
+            <input type="email" id="newsletterEmail" placeholder="Enter your email address" required aria-label="Email address" />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ========== FOOTER ========== -->
@@ -312,9 +398,12 @@
       <div class="footer-col">
         <h4>Client Services</h4>
         <ul>
+          <li><a href="shop.html" class="footer-link">Shop All</a></li>
+          <li><a href="cart.html" class="footer-link">Shopping Cart</a></li>
+          <li><a href="wishlist.html" class="footer-link">Wishlist</a></li>
+          <li><a href="account.html" class="footer-link">My Account &amp; Orders</a></li>
+          <li><a href="about.html" class="footer-link">About &amp; Contact</a></li>
           <li><a href="#store-locations" class="footer-link">Store Locations</a></li>
-          <li><a href="#best-sellers" class="footer-link">Best Sellers</a></li>
-          <li><a href="#for-him-her" class="footer-link">For Him &amp; For Her</a></li>
         </ul>
       </div>
     </div>
@@ -372,8 +461,11 @@
           <span>Subtotal</span>
           <strong id="bagSubtotal">$0.00</strong>
         </div>
-        <p class="bag-shipping-note">Complimentary express shipping &amp; dust bags included.</p>
-        <button class="btn btn-primary full-width" id="checkoutBtn">Proceed to Checkout</button>
+        <p class="bag-shipping-note">Complimentary express shipping on orders $100+ &bull; All prices in USD.</p>
+        <div class="ss-drawer-btns">
+          <a href="cart.html" class="btn btn-outline-dark full-width">View Cart</a>
+          <a href="checkout.html" class="btn btn-primary full-width" id="checkoutBtn">Checkout</a>
+        </div>
       </div>
     </aside>
   </div>
@@ -382,6 +474,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
+  <script src="store-core.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
