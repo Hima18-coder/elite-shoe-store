@@ -115,23 +115,8 @@ const SUBCATEGORIES = [
   },
 ];
 
-const USD_DIVISOR = 18;
-
-function toUSD(inrAmount) {
-  const num = Number(inrAmount || 0);
-  if (!num) return 0;
-  return Math.max(15, Math.round(num / USD_DIVISOR));
-}
-
-function formatUSD(usdAmount) {
-  return '$' + Number(usdAmount || 0).toLocaleString('en-US', {
-    minimumFractionDigits: Number(usdAmount || 0) % 1 === 0 ? 0 : 2,
-    maximumFractionDigits: 2,
-  });
-}
-
 function formatINR(amount) {
-  return formatUSD(toUSD(amount));
+  return '₹' + Number(amount || 0).toLocaleString('en-IN');
 }
 
 const PRODUCTS = [
